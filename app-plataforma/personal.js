@@ -3,6 +3,8 @@
    La carga sesion.js junto con edicion.js; el personal normal nunca la descarga.
    - La lista se pide por páginas de 50 al servidor (nunca las 1.830 filas) y solo
      la primera vez que se abre el Panel Admin.
+   - Búsqueda en cédula, nombre, grupo, proceso y entidad (cada palabra debe aparecer).
+   - Filtros tipo Excel en «Registro», «Grupo» y «Entidad» (se aplican en el servidor).
    - El detalle de una persona se pide al hacer clic en su fila.
    Todo se inserta con textContent, nunca con innerHTML.
    ===================================================================== */
@@ -16,23 +18,40 @@
   if (!vista) return;
 
   var ETIQUETA_ROL = { admin: 'Administrador/a', editor: 'Editor/a', usuario: 'Personal' };
-  var pagina = 1, total = 0, porPagina = 50, busqueda = '', pedido = 0, temporizador, iniciado = false;
+  var SIN_GRUPO = '__sin_grupo__';
+  var pagina = 1, busqueda = '', pedido = 0, temporizador, iniciado = false;
+  // Valores elegidos en cada filtro; vacío = sin filtro.
+  var filtros = { registro: [], grupo: [], entidad: [] };
+  var opciones = { registro: [{ v: 'si', t: 'Registrado' }, { v: 'no', t: 'No registrado aún' }], grupo: null, entidad: null };
+  var botonesFiltro = {};
 
-  var buscador = h('input', { type: 'search', placeholder: 'Buscar por nombre o cédula…', 'aria-label': 'Buscar persona por nombre o cédula', maxlength: 60 });
-  var resumen = h('p', { class: 'ss-nota', role: 'status' });
+  /* ---------- Estructura ---------- */
+  var buscador = h('input', { type: 'search', class: 'ss-buscar-campo', placeholder: 'Buscar por nombre, cédula, grupo, proceso o entidad', 'aria-label': 'Buscar persona', maxlength: 120, autocomplete: 'off' });
+  var limpiarTodo = h('button', { type: 'button', class: 'ss-limpiar-filtros', hidden: true }, 'Quitar filtros');
   var cuerpo = h('tbody');
   var anterior = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, '← Anterior');
   var siguiente = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, 'Siguiente →');
   var indicador = h('span', { class: 'ss-nota' });
 
+  function encabezado(titulo, clave) {
+    if (!clave) return h('th', { scope: 'col' }, titulo);
+    var b = h('button', { type: 'button', class: 'ss-filtro-btn', 'aria-haspopup': 'dialog', 'aria-label': 'Filtrar por ' + titulo }, h('span', {}, titulo), h('span', { class: 'ss-flecha', 'aria-hidden': 'true' }, '▾'));
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); abrirFiltro(clave, titulo, b); });
+    botonesFiltro[clave] = b;
+    return h('th', { scope: 'col' }, b);
+  }
+
   var tabla = h('table', { class: 'ss-tabla' },
     h('thead', {}, h('tr', {},
-      ['Cédula', 'Nombre', 'Registro en el aplicativo', 'Grupo', 'Proceso', 'Entidad'].map(function (t) { return h('th', { scope: 'col' }, t); }))),
+      encabezado('Cédula'), encabezado('Nombre'), encabezado('Registro en el aplicativo', 'registro'),
+      encabezado('Grupo', 'grupo'), encabezado('Proceso'), encabezado('Entidad', 'entidad'))),
     cuerpo);
 
   var panel = h('div', { class: 'panel ss-personal' },
     h('h2', {}, '👥 Personal'),
-    h('div', { class: 'ss-personal-barra' }, buscador, resumen),
+    h('div', { class: 'ss-personal-barra' },
+      h('label', { class: 'ss-buscar' }, h('span', { class: 'ss-buscar-icono', 'aria-hidden': 'true' }, '🔍'), buscador),
+      limpiarTodo),
     h('div', { class: 'ss-tabla-caja' }, tabla),
     h('div', { class: 'ss-paginacion' }, anterior, indicador, siguiente));
 
@@ -41,7 +60,8 @@
   var vacio = vista.querySelector('[data-vacio="panel-admin"]');
   if (vacio) vacio.hidden = true;
 
-  function celda(texto, clase) { return h('td', { class: clase || '' }, texto || '—'); }
+  /* ---------- Tabla ---------- */
+  function celda(texto) { return h('td', {}, texto || '—'); }
 
   function pintarFila(f) {
     var fila = h('tr', { class: 'ss-fila-clic', tabindex: '0', role: 'button', 'aria-label': 'Ver resumen de ' + f.nombre },
@@ -54,25 +74,120 @@
     return fila;
   }
 
+  function hayFiltros() { return Object.keys(filtros).some(function (k) { return filtros[k].length; }); }
+
+  function pintarEstadoFiltros() {
+    Object.keys(botonesFiltro).forEach(function (k) {
+      botonesFiltro[k].classList.toggle('ss-activo', filtros[k].length > 0);
+    });
+    limpiarTodo.hidden = !hayFiltros();
+  }
+
   function cargar() {
     var este = ++pedido;
-    var ruta = 'admin/personas?pagina=' + pagina + (busqueda ? '&q=' + encodeURIComponent(busqueda) : '');
-    resumen.textContent = 'Cargando…';
-    api('GET', ruta).then(function (r) {
+    var p = new URLSearchParams();
+    p.set('pagina', pagina);
+    if (busqueda) p.set('q', busqueda);
+    Object.keys(filtros).forEach(function (k) { filtros[k].forEach(function (v) { p.append(k, v); }); });
+    pintarEstadoFiltros();
+    cuerpo.classList.add('ss-cargando');
+    api('GET', 'admin/personas?' + p.toString()).then(function (r) {
       if (este !== pedido) return; // llegó una respuesta vieja
-      total = r.total; porPagina = r.porPagina;
-      var paginas = Math.max(1, Math.ceil(total / porPagina));
+      cuerpo.classList.remove('ss-cargando');
+      var paginas = Math.max(1, Math.ceil(r.total / r.porPagina));
       if (pagina > paginas) { pagina = paginas; return cargar(); }
-      var desde = total ? (pagina - 1) * porPagina + 1 : 0;
-      resumen.textContent = total + (busqueda ? ' coincidencias' : ' personas') + (total ? ' · mostrando ' + desde + '–' + (desde + r.filas.length - 1) : '');
       cuerpo.replaceChildren.apply(cuerpo, r.filas.length ? r.filas.map(pintarFila)
-        : [h('tr', {}, h('td', { colspan: '6', class: 'ss-vacio' }, 'Nadie coincide con la búsqueda.'))]);
+        : [h('tr', {}, h('td', { colspan: '6', class: 'ss-vacio' }, 'Nadie coincide con la búsqueda o los filtros.'))]);
       indicador.textContent = 'Página ' + pagina + ' de ' + paginas;
       anterior.disabled = pagina <= 1;
       siguiente.disabled = pagina >= paginas;
-    }).catch(function (e) { if (este === pedido) { resumen.textContent = ''; avisar(e.message, false); } });
+    }).catch(function (e) { if (este === pedido) { cuerpo.classList.remove('ss-cargando'); avisar(e.message, false); } });
   }
 
+  /* ---------- Filtro tipo Excel ---------- */
+  var abierto = null; // { caja, boton }
+
+  function cerrarFiltro() {
+    if (!abierto) return;
+    abierto.caja.remove();
+    abierto.boton.setAttribute('aria-expanded', 'false');
+    abierto = null;
+  }
+
+  function abrirFiltro(clave, titulo, boton) {
+    var mismo = abierto && abierto.boton === boton;
+    cerrarFiltro();
+    if (mismo) return;
+    var lista = opciones[clave];
+    if (!lista) { avisar('Las opciones del filtro aún se están cargando.', false); return; }
+    var marcadas = filtros[clave].length ? filtros[clave].slice() : lista.map(function (o) { return o.v; });
+
+    var busca = lista.length > 8 ? h('input', { type: 'search', class: 'ss-filtro-busca', placeholder: 'Buscar…', 'aria-label': 'Buscar en las opciones' }) : null;
+    var todo = h('input', { type: 'checkbox' });
+    var cajas = lista.map(function (o) {
+      var c = h('input', { type: 'checkbox' });
+      c.checked = marcadas.indexOf(o.v) >= 0;
+      c.addEventListener('change', function () {
+        var i = marcadas.indexOf(o.v);
+        if (c.checked && i < 0) marcadas.push(o.v);
+        if (!c.checked && i >= 0) marcadas.splice(i, 1);
+        sincronizar();
+      });
+      return { o: o, c: c, fila: h('label', { class: 'ss-filtro-op' }, c, h('span', {}, o.t)) };
+    });
+    var aplicar = h('button', { type: 'button', class: 'btn btn-sm' }, 'Aplicar');
+    var limpiar = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, 'Limpiar');
+
+    function visibles() { return cajas.filter(function (x) { return !x.fila.hidden; }); }
+    function sincronizar() {
+      var v = visibles();
+      var marcadasVisibles = v.filter(function (x) { return x.c.checked; }).length;
+      todo.checked = v.length > 0 && marcadasVisibles === v.length;
+      todo.indeterminate = marcadasVisibles > 0 && marcadasVisibles < v.length;
+      aplicar.disabled = marcadas.length === 0;
+    }
+    todo.addEventListener('change', function () {
+      visibles().forEach(function (x) {
+        x.c.checked = todo.checked;
+        var i = marcadas.indexOf(x.o.v);
+        if (todo.checked && i < 0) marcadas.push(x.o.v);
+        if (!todo.checked && i >= 0) marcadas.splice(i, 1);
+      });
+      sincronizar();
+    });
+    if (busca) busca.addEventListener('input', function () {
+      var q = busca.value.trim().toLowerCase();
+      cajas.forEach(function (x) { x.fila.hidden = q && x.o.t.toLowerCase().indexOf(q) < 0; });
+      sincronizar();
+    });
+    aplicar.addEventListener('click', function () {
+      // Todo marcado equivale a no filtrar.
+      filtros[clave] = marcadas.length === lista.length ? [] : marcadas.slice();
+      cerrarFiltro(); pagina = 1; cargar();
+    });
+    limpiar.addEventListener('click', function () { filtros[clave] = []; cerrarFiltro(); pagina = 1; cargar(); });
+
+    var caja = h('div', { class: 'ss-filtro', role: 'dialog', 'aria-label': 'Filtrar por ' + titulo },
+      busca, h('label', { class: 'ss-filtro-op ss-filtro-todo' }, todo, h('span', {}, '(Seleccionar todo)')),
+      h('div', { class: 'ss-filtro-lista' }, cajas.map(function (x) { return x.fila; })),
+      h('div', { class: 'ss-filtro-pie' }, limpiar, aplicar));
+    document.body.append(caja);
+    var r = boton.getBoundingClientRect();
+    caja.style.top = (r.bottom + 6) + 'px';
+    caja.style.left = Math.max(8, Math.min(r.left, window.innerWidth - caja.offsetWidth - 8)) + 'px';
+    boton.setAttribute('aria-expanded', 'true');
+    abierto = { caja: caja, boton: boton };
+    sincronizar();
+    (busca || todo).focus();
+  }
+
+  document.addEventListener('click', function (ev) { if (abierto && !abierto.caja.contains(ev.target)) cerrarFiltro(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && abierto) { var b = abierto.boton; cerrarFiltro(); b.focus(); } });
+  window.addEventListener('resize', cerrarFiltro);
+  window.addEventListener('scroll', cerrarFiltro, { passive: true });
+  window.addEventListener('hashchange', cerrarFiltro);
+
+  /* ---------- Detalle ---------- */
   function dato(etiqueta, valor) {
     return h('div', { class: 'ss-dato' }, h('dt', {}, etiqueta), h('dd', {}, valor || '—'));
   }
@@ -97,9 +212,14 @@
     }).catch(function (e) { m.cerrar(); avisar(e.message, false); });
   }
 
+  /* ---------- Eventos y arranque ---------- */
   buscador.addEventListener('input', function () {
     clearTimeout(temporizador);
     temporizador = setTimeout(function () { busqueda = buscador.value.trim(); pagina = 1; cargar(); }, 300);
+  });
+  limpiarTodo.addEventListener('click', function () {
+    filtros = { registro: [], grupo: [], entidad: [] };
+    pagina = 1; cargar();
   });
   anterior.addEventListener('click', function () { pagina--; cargar(); });
   siguiente.addEventListener('click', function () { pagina++; cargar(); });
@@ -109,6 +229,10 @@
     if (iniciado || vista.hidden) return;
     iniciado = true;
     cargar();
+    api('GET', 'admin/personas/filtros').then(function (f) {
+      opciones.grupo = [{ v: SIN_GRUPO, t: '(Sin grupo)' }].concat(f.grupos.map(function (g) { return { v: g, t: g }; }));
+      opciones.entidad = f.entidades.map(function (e) { return { v: e, t: e }; });
+    }).catch(function (e) { avisar(e.message, false); });
   }
   new MutationObserver(alMostrar).observe(vista, { attributes: true, attributeFilter: ['hidden'] });
   alMostrar();

@@ -549,16 +549,50 @@ async function rutasTextos(request, env, usuario, partes) {
    Lista paginada en el servidor (50 por página) y detalle bajo demanda: nunca se envían las 1.830 filas.
    La cuenta se relaciona por cédula: usuarios.usuario = personas.cedula (UNIQUE, con índice). */
 const PERSONAS_POR_PAGINA = 50;
+const SIN_GRUPO = '__sin_grupo__'; // valor del filtro de grupo para quien aún no se registra
 
 async function rutasPersonas(env, url, partes) {
+  // Opciones de los filtros por columna (se piden una sola vez al abrir el panel).
+  if (partes.length === 1 && partes[0] === 'filtros') {
+    const [gr, en] = await env.DB.batch([
+      env.DB.prepare('SELECT nombre FROM grupos ORDER BY orden'),
+      env.DB.prepare("SELECT DISTINCT entidad FROM personas WHERE entidad <> '' ORDER BY entidad"),
+    ]);
+    return json({ grupos: gr.results.map((r) => r.nombre), entidades: en.results.map((r) => r.entidad) });
+  }
   if (partes.length === 0) {
-    const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
     const pagina = Math.max(1, Math.min(Number(url.searchParams.get('pagina')) || 1, 1000));
-    const filtro = q ? "WHERE p.nombre LIKE ? ESCAPE '\\' OR p.cedula LIKE ? ESCAPE '\\'" : '';
-    const patron = '%' + q.replace(/[\\%_]/g, '\\$&') + '%';
-    const args = q ? [patron, patron] : [];
+    // Búsqueda: cada palabra debe aparecer en alguna de estas columnas (cédula, nombre, grupo, proceso o entidad).
+    // Tope de variables por consulta en D1: 100 (5 palabras x 5 columnas + 13 grupos + 40 entidades + límite y desplazamiento).
+    const conds = [];
+    const args = [];
+    const palabras = (url.searchParams.get('q') ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
+    for (const palabra of palabras) {
+      const patron = '%' + palabra.slice(0, 40).replace(/[\\%_]/g, '\\$&') + '%';
+      conds.push("(p.nombre LIKE ? ESCAPE '\\' OR p.cedula LIKE ? ESCAPE '\\' OR g.nombre LIKE ? ESCAPE '\\' OR p.proceso LIKE ? ESCAPE '\\' OR p.entidad LIKE ? ESCAPE '\\')");
+      args.push(patron, patron, patron, patron, patron);
+    }
+    // Filtros por columna (como en Excel): valores exactos elegidos; vacío = sin filtro.
+    const registro = url.searchParams.getAll('registro');
+    if (registro.includes('si') !== registro.includes('no')) conds.push(registro.includes('si') ? 'u.id IS NOT NULL' : 'u.id IS NULL');
+    const grupos = url.searchParams.getAll('grupo').slice(0, 13);
+    if (grupos.length) {
+      const nombres = grupos.filter((g) => g !== SIN_GRUPO);
+      const partesGrupo = [];
+      if (grupos.includes(SIN_GRUPO)) partesGrupo.push('g.nombre IS NULL');
+      if (nombres.length) { partesGrupo.push(`g.nombre IN (${nombres.map(() => '?').join(',')})`); args.push(...nombres); }
+      conds.push('(' + partesGrupo.join(' OR ') + ')');
+    }
+    const entidades = url.searchParams.getAll('entidad').slice(0, 40);
+    if (entidades.length) { conds.push(`p.entidad IN (${entidades.map(() => '?').join(',')})`); args.push(...entidades); }
+    const filtro = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
     const [total, lista] = await env.DB.batch([
-      env.DB.prepare(`SELECT COUNT(*) AS n FROM personas p ${filtro}`).bind(...args),
+      env.DB.prepare(
+        `SELECT COUNT(*) AS n FROM personas p
+           LEFT JOIN usuarios u ON u.usuario = p.cedula
+           LEFT JOIN grupos g ON g.id = u.grupo_id
+           ${filtro}`
+      ).bind(...args),
       env.DB.prepare(
         `SELECT p.cedula, p.nombre, p.proceso, p.entidad, u.id AS usuario_id, g.nombre AS grupo
            FROM personas p
