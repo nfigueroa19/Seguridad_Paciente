@@ -176,3 +176,22 @@ body.ss-curso-editando{padding-bottom:150px;}
 .ss-fb-muestra{width:20px; height:20px; padding:0; border:1px solid rgba(0,0,0,.18); border-radius:50%; cursor:pointer;}
 .ss-fb-muestra:hover{transform:scale(1.18); border-color:#1F2A24;}
 .ss-rico ul,.ss-rico ol{margin:.35em 0 .35em 1.3em; padding:0;}
+
+/* ---------- Tabla de personal (Panel Admin) ---------- */
+.ss-personal-barra{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px;}
+.ss-personal-barra input{max-width:340px; margin:0;}
+.ss-tabla-caja{overflow-x:auto; border:1px solid var(--borde); border-radius:var(--radio-md);}
+.ss-tabla{width:100%; border-collapse:collapse; font-size:.92rem;}
+.ss-tabla th, .ss-tabla td{padding:8px 12px; text-align:left; border-bottom:1px solid var(--borde); vertical-align:top;}
+.ss-tabla th{position:sticky; top:0; background:var(--blanco); font-weight:700; white-space:nowrap;}
+.ss-fila-clic{cursor:pointer;}
+.ss-fila-clic:hover, .ss-fila-clic:focus-visible{background:rgba(0,0,0,.04); outline:none;}
+.ss-ins-si, .ss-ins-no{display:inline-block; padding:2px 8px; border-radius:999px; font-size:.8rem; white-space:nowrap;}
+.ss-ins-si{background:#DDF3E6; color:#145A32;}
+.ss-ins-no{background:#EEE; color:#555;}
+.ss-vacio{text-align:center; padding:20px;}
+.ss-paginacion{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:12px;}
+.ss-datos{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px 16px; margin:0 0 14px;}
+.ss-dato dt{font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; opacity:.7;}
+.ss-dato dd{margin:0; font-weight:600;}
+.ss-cursos-asig{margin:0 0 8px; padding-left:20px;}

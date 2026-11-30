@@ -545,6 +545,61 @@ async function rutasTextos(request, env, usuario, partes) {
   return error(405, 'Método no permitido.');
 }
 
+/* ---------- Personal (editor y admin; solo lectura) ----------
+   Lista paginada en el servidor (50 por página) y detalle bajo demanda: nunca se envían las 1.830 filas.
+   La cuenta se relaciona por cédula: usuarios.usuario = personas.cedula (UNIQUE, con índice). */
+const PERSONAS_POR_PAGINA = 50;
+
+async function rutasPersonas(env, url, partes) {
+  if (partes.length === 0) {
+    const q = (url.searchParams.get('q') ?? '').trim().slice(0, 60);
+    const pagina = Math.max(1, Math.min(Number(url.searchParams.get('pagina')) || 1, 1000));
+    const filtro = q ? "WHERE p.nombre LIKE ? ESCAPE '\\' OR p.cedula LIKE ? ESCAPE '\\'" : '';
+    const patron = '%' + q.replace(/[\\%_]/g, '\\$&') + '%';
+    const args = q ? [patron, patron] : [];
+    const [total, lista] = await env.DB.batch([
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM personas p ${filtro}`).bind(...args),
+      env.DB.prepare(
+        `SELECT p.cedula, p.nombre, p.proceso, p.entidad, u.id AS usuario_id, g.nombre AS grupo
+           FROM personas p
+           LEFT JOIN usuarios u ON u.usuario = p.cedula
+           LEFT JOIN grupos g ON g.id = u.grupo_id
+           ${filtro}
+          ORDER BY p.nombre, p.cedula
+          LIMIT ? OFFSET ?`
+      ).bind(...args, PERSONAS_POR_PAGINA, (pagina - 1) * PERSONAS_POR_PAGINA),
+    ]);
+    return json({
+      total: total.results[0].n,
+      pagina,
+      porPagina: PERSONAS_POR_PAGINA,
+      filas: lista.results.map((f) => ({ cedula: f.cedula, nombre: f.nombre, proceso: f.proceso, entidad: f.entidad, registrado: f.usuario_id != null, grupo: f.grupo })),
+    });
+  }
+  if (partes.length === 1) {
+    const persona = await env.DB.prepare(
+      `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
+              u.id AS usuario_id, u.rol, u.activo, u.creado, g.nombre AS grupo
+         FROM personas p
+         LEFT JOIN usuarios u ON u.usuario = p.cedula
+         LEFT JOIN grupos g ON g.id = u.grupo_id
+        WHERE p.cedula = ?`
+    ).bind(partes[0]).first();
+    if (!persona) return error(404, 'Persona no encontrada.');
+    let cursos = [];
+    if (persona.usuario_id != null) {
+      cursos = (await env.DB.prepare(
+        `SELECT c.id, c.titulo, a.fecha
+           FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id
+          WHERE a.usuario_id = ? ORDER BY c.orden, c.titulo`
+      ).bind(persona.usuario_id).all()).results;
+    }
+    const { usuario_id, ...datos } = persona;
+    return json({ ...datos, registrado: usuario_id != null, cursos });
+  }
+  return error(404, 'No encontrado.');
+}
+
 /* ---------- Usuarios (solo admin) ---------- */
 async function nuevaClave(clave) {
   const sal = aHex(crypto.getRandomValues(new Uint8Array(16)));
@@ -885,6 +940,7 @@ export default {
       if (seccion === 'textos') return await rutasTextos(request, env, usuario, partes);
       if (seccion === 'tarjetas') return await rutasTarjetas(request, env, usuario, partes);
       if (seccion === 'zonas' && request.method === 'GET') return json(Object.entries(ZONAS).map(([zona, nombre]) => ({ zona, nombre })));
+      if (seccion === 'personas' && request.method === 'GET') return await rutasPersonas(env, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);
       if (seccion === 'videos' && request.method === 'GET') return json(await listarVideos(env));
