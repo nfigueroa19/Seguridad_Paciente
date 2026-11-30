@@ -192,24 +192,72 @@
     return h('div', { class: 'ss-dato' }, h('dt', {}, etiqueta), h('dd', {}, valor || '—'));
   }
 
-  function detalle(cedula, nombre) {
-    var m = modal(nombre, 'ss-ancho');
-    m.cuerpo.append(h('p', { class: 'ss-nota' }, 'Cargando…'));
-    api('GET', 'admin/personas/' + encodeURIComponent(cedula)).then(function (p) {
+  // Casillas de cursos: los obligatorios aparecen marcados y bloqueados (los ve todo el personal);
+  // el resto se marca o desmarca y se guarda con «Guardar cursos».
+  function bloqueCursos(p, recargar) {
+    if (!p.registrado) return h('p', { class: 'ss-nota' }, 'Esta persona aún no se registra: podrás asignarle cursos cuando cree su cuenta.');
+    if (!p.catalogo.length) return h('p', { class: 'ss-nota' }, 'Todavía no hay cursos creados.');
+    var asignados = p.cursos.map(function (c) { return c.id; });
+    var elegidos = asignados.slice();
+    var guardar = h('button', { type: 'button', class: 'btn btn-sm', disabled: true }, 'Guardar cursos');
+    var filas = p.catalogo.map(function (c) {
+      var caja = h('input', { type: 'checkbox' });
+      caja.checked = c.obligatorio || asignados.indexOf(c.id) >= 0;
+      caja.disabled = c.obligatorio;
+      caja.addEventListener('change', function () {
+        var i = elegidos.indexOf(c.id);
+        if (caja.checked && i < 0) elegidos.push(c.id);
+        if (!caja.checked && i >= 0) elegidos.splice(i, 1);
+        guardar.disabled = elegidos.slice().sort().join('|') === asignados.slice().sort().join('|');
+      });
+      return h('label', { class: 'ss-curso-op' }, caja, h('span', {}, c.titulo),
+        c.obligatorio ? h('small', { class: 'ss-etq' }, 'Obligatorio para todos') : null,
+        c.publicado ? null : h('small', { class: 'ss-etq ss-etq-gris' }, 'Oculto'));
+    });
+    guardar.addEventListener('click', function () {
+      S.accion(guardar, function () {
+        return api('PUT', 'admin/personas/' + encodeURIComponent(p.cedula) + '/cursos', { cursos: elegidos }).then(function (r) {
+          avisar(r.agregados || r.quitados ? 'Cursos actualizados: ' + r.agregados + ' agregados, ' + r.quitados + ' quitados.' : 'Sin cambios.');
+          recargar();
+        });
+      });
+    });
+    return h('div', {}, h('div', { class: 'ss-cursos-lista' }, filas), h('div', { class: 'ss-fila' }, guardar));
+  }
+
+  function bloqueHistorial(p) {
+    if (!p.registrado) return null;
+    return [h('h3', {}, 'Historial de cursos'),
+      p.historial.length
+        ? h('ul', { class: 'ss-historial' }, p.historial.map(function (e) {
+          return h('li', {}, h('span', { class: e.accion === 'agregar' ? 'ss-hist-mas' : 'ss-hist-menos' }, e.accion === 'agregar' ? 'Agregado' : 'Quitado'),
+            ' ' + e.curso, h('small', {}, ' · ' + (e.fecha || '').slice(0, 16).replace('T', ' ') + (e.por ? ' · por ' + e.por : '')));
+        }))
+        : h('p', { class: 'ss-nota' }, 'Aún no se ha agregado ni quitado ningún curso.')];
+  }
+
+  function pintarDetalle(m, cedula) {
+    return api('GET', 'admin/personas/' + encodeURIComponent(cedula)).then(function (p) {
       var cuenta = p.registrado
         ? [dato('Registro', 'Registrado' + (p.activo ? '' : ' (cuenta desactivada)')), dato('Rol', ETIQUETA_ROL[p.rol] || p.rol),
           dato('Grupo', p.grupo), dato('Registrado desde', (p.creado || '').slice(0, 10))]
         : [dato('Registro', 'No registrado aún')];
-      m.cuerpo.replaceChildren(
+      var bloques = [
         h('dl', { class: 'ss-datos' }, dato('Cédula', p.cedula), dato('Área', p.area), dato('Cargo', p.cargo),
           dato('Perfil', p.perfil), dato('Proceso', p.proceso), dato('Entidad', p.entidad)),
         h('h3', {}, 'Cuenta en el aplicativo'),
         h('dl', { class: 'ss-datos' }, cuenta),
-        h('h3', {}, 'Cursos asignados (' + p.cursos.length + ')'),
-        p.cursos.length
-          ? h('ul', { class: 'ss-cursos-asig' }, p.cursos.map(function (c) { return h('li', {}, c.titulo, h('small', {}, ' · desde ' + (c.fecha || '').slice(0, 10))); }))
-          : h('p', { class: 'ss-nota' }, p.registrado ? 'Aún no tiene cursos asignados.' : 'Sin cursos asignados: la persona todavía no se registra.'));
-    }).catch(function (e) { m.cerrar(); avisar(e.message, false); });
+        h('h3', {}, 'Cursos asignados'),
+        bloqueCursos(p, function () { pintarDetalle(m, cedula).catch(function (e) { avisar(e.message, false); }); })
+      ].concat(bloqueHistorial(p) || []);
+      m.cuerpo.replaceChildren.apply(m.cuerpo, bloques);
+    });
+  }
+
+  function detalle(cedula, nombre) {
+    var m = modal(nombre, 'ss-ancho');
+    m.cuerpo.append(h('p', { class: 'ss-nota' }, 'Cargando…'));
+    pintarDetalle(m, cedula).catch(function (e) { m.cerrar(); avisar(e.message, false); });
   }
 
   /* ---------- Eventos y arranque ---------- */

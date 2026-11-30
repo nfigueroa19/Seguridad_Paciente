@@ -145,9 +145,14 @@ async function logout(request, env) {
 }
 
 /* ---------- Lectura pública ---------- */
-async function listarCursos(env, soloPublicados) {
+// usuarioId: si se indica (rol `usuario`), solo los cursos obligatorios y los que le asignaron; null = todos (editor y admin).
+async function listarCursos(env, soloPublicados, usuarioId = null) {
+  const donde = [];
+  const args = [];
+  if (soloPublicados) donde.push('publicado = 1');
+  if (usuarioId != null) { donde.push('(obligatorio = 1 OR id IN (SELECT curso_id FROM curso_asignaciones WHERE usuario_id = ?))'); args.push(usuarioId); }
   const [cursos, parrafos, docs, vids] = await env.DB.batch([
-    env.DB.prepare(`SELECT id, titulo, resumen, orden, publicado, video_id FROM cursos ${soloPublicados ? 'WHERE publicado = 1' : ''} ORDER BY orden, id`),
+    env.DB.prepare(`SELECT id, titulo, resumen, orden, publicado, obligatorio, video_id FROM cursos ${donde.length ? 'WHERE ' + donde.join(' AND ') : ''} ORDER BY orden, id`).bind(...args),
     env.DB.prepare('SELECT curso_id, texto FROM curso_parrafos ORDER BY curso_id, orden, id'),
     env.DB.prepare('SELECT curso_id, titulo, url FROM curso_documentos ORDER BY curso_id, orden, id'),
     env.DB.prepare('SELECT curso_id, video_id, titulo, descripcion, documentos FROM curso_videos ORDER BY curso_id, orden, id'),
@@ -158,6 +163,7 @@ async function listarCursos(env, soloPublicados) {
     resumen: c.resumen,
     orden: c.orden,
     publicado: c.publicado === 1,
+    obligatorio: c.obligatorio === 1,
     video: c.video_id,
     texto: parrafos.results.filter((p) => p.curso_id === c.id).map((p) => p.texto),
     documentos: docs.results.filter((x) => x.curso_id === c.id).map((x) => ({ titulo: x.titulo, archivo: x.url })),
@@ -308,7 +314,7 @@ async function guardarCurso(env, usuario, id, d, nuevo) {
   d = await limpiarCamposCurso(d);
   const error_ = validarCurso(d);
   if (error_) return error(400, error_);
-  const existe = await env.DB.prepare('SELECT id FROM cursos WHERE id = ?').bind(id).first();
+  const existe = await env.DB.prepare('SELECT id, obligatorio FROM cursos WHERE id = ?').bind(id).first();
   if (nuevo && existe) return error(409, 'Ya existe un curso con ese identificador.');
   if (!nuevo && !existe) return error(404, 'Curso no encontrado.');
 
@@ -336,13 +342,15 @@ async function guardarCurso(env, usuario, id, d, nuevo) {
     }
   }
   const principal = lista ? (lista[0]?.video ?? null) : (d.video ?? null);
+  // Si el formulario no envía `obligatorio` (editores antiguos), se conserva el valor actual.
+  const obligatorio = d.obligatorio === undefined ? (existe?.obligatorio ?? 0) : (d.obligatorio === true ? 1 : 0);
 
   const sentencias = [
     nuevo
-      ? env.DB.prepare('INSERT INTO cursos (id, titulo, resumen, orden, publicado, video_id) VALUES (?, ?, ?, ?, ?, ?)')
-          .bind(id, d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, principal)
-      : env.DB.prepare(`UPDATE cursos SET titulo = ?, resumen = ?, orden = ?, publicado = ?, video_id = ?, actualizado = datetime('now') WHERE id = ?`) // SQLITE: datetime
-          .bind(d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, principal, id),
+      ? env.DB.prepare('INSERT INTO cursos (id, titulo, resumen, orden, publicado, obligatorio, video_id) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, obligatorio, principal)
+      : env.DB.prepare(`UPDATE cursos SET titulo = ?, resumen = ?, orden = ?, publicado = ?, obligatorio = ?, video_id = ?, actualizado = datetime('now') WHERE id = ?`) // SQLITE: datetime
+          .bind(d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, obligatorio, principal, id),
     env.DB.prepare('DELETE FROM curso_parrafos WHERE curso_id = ?').bind(id),
     env.DB.prepare('DELETE FROM curso_documentos WHERE curso_id = ?').bind(id),
   ];
@@ -429,10 +437,13 @@ async function rutasCursos(request, env, usuario, partes) {
     if (metodo === 'PUT') return guardarCurso(env, usuario, id, await leerJson(request), false);
     if (metodo === 'DELETE') {
       const r = await env.DB.batch([
+        // Antes de borrar: queda en el historial de cada persona que el curso se le quitó.
+        env.DB.prepare(`INSERT INTO curso_asignaciones_historial (usuario_id, curso_id, curso_titulo, accion, por)
+                        SELECT a.usuario_id, c.id, c.titulo, 'quitar', ? FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id WHERE c.id = ?`).bind(usuario.id, id),
         env.DB.prepare('DELETE FROM cursos WHERE id = ?').bind(id), // parrafos y documentos caen por ON DELETE CASCADE
         stmtAuditoria(env, usuario.id, 'borrar', 'curso', id, null),
       ]);
-      return r[0].meta.changes ? json({ ok: true }) : error(404, 'Curso no encontrado.');
+      return r[1].meta.changes ? json({ ok: true }) : error(404, 'Curso no encontrado.');
     }
   }
   return error(405, 'Método no permitido.');
@@ -551,16 +562,17 @@ async function rutasTextos(request, env, usuario, partes) {
 const PERSONAS_POR_PAGINA = 50;
 const SIN_GRUPO = '__sin_grupo__'; // valor del filtro de grupo para quien aún no se registra
 
-async function rutasPersonas(env, url, partes) {
+async function rutasPersonas(request, env, usuario, url, partes) {
+  const metodo = request.method;
   // Opciones de los filtros por columna (se piden una sola vez al abrir el panel).
-  if (partes.length === 1 && partes[0] === 'filtros') {
+  if (metodo === 'GET' && partes.length === 1 && partes[0] === 'filtros') {
     const [gr, en] = await env.DB.batch([
       env.DB.prepare('SELECT nombre FROM grupos ORDER BY orden'),
       env.DB.prepare("SELECT DISTINCT entidad FROM personas WHERE entidad <> '' ORDER BY entidad"),
     ]);
     return json({ grupos: gr.results.map((r) => r.nombre), entidades: en.results.map((r) => r.entidad) });
   }
-  if (partes.length === 0) {
+  if (metodo === 'GET' && partes.length === 0) {
     const pagina = Math.max(1, Math.min(Number(url.searchParams.get('pagina')) || 1, 1000));
     // Búsqueda: cada palabra debe aparecer en alguna de estas columnas (cédula, nombre, grupo, proceso o entidad).
     // Tope de variables por consulta en D1: 100 (5 palabras x 5 columnas + 13 grupos + 40 entidades + límite y desplazamiento).
@@ -610,7 +622,7 @@ async function rutasPersonas(env, url, partes) {
       filas: lista.results.map((f) => ({ cedula: f.cedula, nombre: f.nombre, proceso: f.proceso, entidad: f.entidad, registrado: f.usuario_id != null, grupo: f.grupo })),
     });
   }
-  if (partes.length === 1) {
+  if (metodo === 'GET' && partes.length === 1) {
     const persona = await env.DB.prepare(
       `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
               u.id AS usuario_id, u.rol, u.activo, u.creado, g.nombre AS grupo
@@ -621,15 +633,59 @@ async function rutasPersonas(env, url, partes) {
     ).bind(partes[0]).first();
     if (!persona) return error(404, 'Persona no encontrada.');
     let cursos = [];
+    let historial = [];
     if (persona.usuario_id != null) {
-      cursos = (await env.DB.prepare(
-        `SELECT c.id, c.titulo, a.fecha
-           FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id
-          WHERE a.usuario_id = ? ORDER BY c.orden, c.titulo`
-      ).bind(persona.usuario_id).all()).results;
+      const [asig, hist] = await env.DB.batch([
+        env.DB.prepare(
+          `SELECT c.id, c.titulo, a.fecha
+             FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id
+            WHERE a.usuario_id = ? ORDER BY c.orden, c.titulo`
+        ).bind(persona.usuario_id),
+        env.DB.prepare(
+          `SELECT h.curso_titulo AS curso, h.accion, h.fecha, u.usuario AS por
+             FROM curso_asignaciones_historial h LEFT JOIN usuarios u ON u.id = h.por
+            WHERE h.usuario_id = ? ORDER BY h.id DESC LIMIT 30`
+        ).bind(persona.usuario_id),
+      ]);
+      cursos = asig.results;
+      historial = hist.results;
     }
+    // Catálogo para las casillas: se pide junto al detalle para que nunca quede desactualizado.
+    const catalogo = (await env.DB.prepare('SELECT id, titulo, publicado, obligatorio FROM cursos ORDER BY orden, id').all()).results
+      .map((c) => ({ id: c.id, titulo: c.titulo, publicado: c.publicado === 1, obligatorio: c.obligatorio === 1 }));
     const { usuario_id, ...datos } = persona;
-    return json({ ...datos, registrado: usuario_id != null, cursos });
+    return json({ ...datos, registrado: usuario_id != null, cursos, historial, catalogo });
+  }
+  // Asignar o quitar cursos: se envía la lista completa y el servidor calcula qué se agregó y qué se quitó.
+  if (metodo === 'PUT' && partes.length === 2 && partes[1] === 'cursos') {
+    const d = await leerJson(request);
+    if (!d || !Array.isArray(d.cursos) || d.cursos.length > 200 || d.cursos.some((x) => typeof x !== 'string')) return error(400, 'Lista de cursos inválida.');
+    const cuenta = await env.DB.prepare('SELECT id FROM usuarios WHERE usuario = ? AND EXISTS (SELECT 1 FROM personas WHERE cedula = ?)').bind(partes[0], partes[0]).first();
+    if (!cuenta) return error(409, 'Esa persona aún no se registra: no se le pueden asignar cursos.');
+    const [catalogo, actuales] = await env.DB.batch([
+      env.DB.prepare('SELECT id, titulo FROM cursos'),
+      env.DB.prepare('SELECT curso_id FROM curso_asignaciones WHERE usuario_id = ?').bind(cuenta.id),
+    ]);
+    const titulos = new Map(catalogo.results.map((c) => [c.id, c.titulo]));
+    const quiere = new Set(d.cursos);
+    if ([...quiere].some((id) => !titulos.has(id))) return error(400, 'Uno de los cursos no existe.');
+    const tiene = new Set(actuales.results.map((r) => r.curso_id));
+    const agregar = [...quiere].filter((id) => !tiene.has(id));
+    const quitar = [...tiene].filter((id) => !quiere.has(id));
+    const sentencias = [];
+    for (const id of agregar) {
+      sentencias.push(env.DB.prepare('INSERT INTO curso_asignaciones (usuario_id, curso_id, asignado_por) VALUES (?, ?, ?)').bind(cuenta.id, id, usuario.id));
+      sentencias.push(env.DB.prepare(`INSERT INTO curso_asignaciones_historial (usuario_id, curso_id, curso_titulo, accion, por) VALUES (?, ?, ?, 'agregar', ?)`).bind(cuenta.id, id, titulos.get(id), usuario.id));
+    }
+    for (const id of quitar) {
+      sentencias.push(env.DB.prepare('DELETE FROM curso_asignaciones WHERE usuario_id = ? AND curso_id = ?').bind(cuenta.id, id));
+      sentencias.push(env.DB.prepare(`INSERT INTO curso_asignaciones_historial (usuario_id, curso_id, curso_titulo, accion, por) VALUES (?, ?, ?, 'quitar', ?)`).bind(cuenta.id, id, titulos.get(id), usuario.id));
+    }
+    if (sentencias.length) {
+      sentencias.push(stmtAuditoria(env, usuario.id, 'editar', 'asignaciones', partes[0], `+${agregar.length} -${quitar.length}`));
+      await env.DB.batch(sentencias);
+    }
+    return json({ ok: true, agregados: agregar.length, quitados: quitar.length });
   }
   return error(404, 'No encontrado.');
 }
@@ -960,7 +1016,7 @@ export default {
       if (recurso === 'yo' && request.method === 'GET') return json(usuario);
       if (recurso === 'clave' && request.method === 'POST') return await cambiarClavePropia(request, env, usuario);
       if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPublico(env));
-      if (recurso === 'cursos' && request.method === 'GET') return json(await listarCursos(env, true));
+      if (recurso === 'cursos' && request.method === 'GET') return json(await listarCursos(env, true, usuario.rol === 'usuario' ? usuario.id : null));
       if (recurso === 'videos' && request.method === 'GET') return json((await listarVideos(env)).filter((v) => v.estado === 'listo'));
       if (recurso === 'textos' && request.method === 'GET') {
         return json(Object.fromEntries((await listarTextos(env)).map((t) => [t.clave, t.valor])));
@@ -974,7 +1030,7 @@ export default {
       if (seccion === 'textos') return await rutasTextos(request, env, usuario, partes);
       if (seccion === 'tarjetas') return await rutasTarjetas(request, env, usuario, partes);
       if (seccion === 'zonas' && request.method === 'GET') return json(Object.entries(ZONAS).map(([zona, nombre]) => ({ zona, nombre })));
-      if (seccion === 'personas' && request.method === 'GET') return await rutasPersonas(env, url, partes);
+      if (seccion === 'personas') return await rutasPersonas(request, env, usuario, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);
       if (seccion === 'videos' && request.method === 'GET') return json(await listarVideos(env));

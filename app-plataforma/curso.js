@@ -55,13 +55,19 @@
 
   // Primero la API de contenido (lo que editan en /admin); si no responde o no es JSON válido,
   // el archivo estático de respaldo.
-  function pedirConRespaldo(api, respaldo) {
+  // `soloEditores`: el respaldo estático trae TODOS los cursos; el personal (rol usuario) solo ve los suyos,
+  // así que si la API falla no se le muestra el respaldo.
+  function pedirConRespaldo(api, respaldo, soloEditores) {
     return fetch(api, { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
-      .catch(function () { return pedirJson(respaldo); });
+      .catch(function () {
+        var yo = window.Susana && window.Susana.yo;
+        if (soloEditores && !(yo && (yo.rol === 'editor' || yo.rol === 'admin'))) return [];
+        return pedirJson(respaldo);
+      });
   }
 
   /* ---------- Lista de cursos ---------- */
@@ -103,7 +109,7 @@
     aviso.hidden = false;
     aviso.textContent = 'Cargando cursos…';
 
-    promesaDatos = Promise.all([pedirConRespaldo('/api/cursos', CURSOS), pedirConRespaldo('/api/videos', CATALOGO)])
+    promesaDatos = Promise.all([pedirConRespaldo('/api/cursos', CURSOS, true), pedirConRespaldo('/api/videos', CATALOGO)])
       .then(function (r) {
         var items = r[0];
         r[1].forEach(function (v) { videos[v.id] = v; });

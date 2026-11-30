@@ -344,13 +344,14 @@
 
   function formularioCurso(curso, videos, breve) {
     var nuevo = !curso;
-    var c = curso || { titulo: '', resumen: '', orden: 0, publicado: true, video: null, texto: [], documentos: [] };
+    var c = curso || { titulo: '', resumen: '', orden: 0, publicado: true, obligatorio: false, video: null, texto: [], documentos: [] };
     var m = modal(nuevo ? 'Nuevo curso' : 'Editar curso', breve ? 'ss-chico' : 'ss-ancho');
 
     var titulo = h('input', { value: c.titulo, maxlength: 200, required: true });
     var resumen = h('textarea', { maxlength: 500 }); resumen.value = c.resumen;
     var orden = h('input', { type: 'number', value: String(c.orden) });
     var publicado = h('input', { type: 'checkbox' }); publicado.checked = c.publicado;
+    var obligatorio = h('input', { type: 'checkbox' }); obligatorio.checked = !!c.obligatorio;
     var video = h('select', {}, h('option', { value: '' }, '— Sin video —'),
       videos.map(function (v) { return h('option', { value: v.id }, v.titulo + (v.estado !== 'listo' ? ' (' + v.estado + ')' : '')); }));
     video.value = c.video || '';
@@ -395,6 +396,7 @@
           h('label', {}, h('span', {}, 'Resumen ', h('small', {}, '(se ve en la tarjeta del curso)')), resumen),
           h('div', { class: 'ss-cols' }, h('label', {}, 'Orden', orden), h('label', {}, 'Video', video)),
           h('label', { class: 'ss-check' }, publicado, 'Publicado (visible para todo el personal)'),
+          h('label', { class: 'ss-check' }, obligatorio, 'Obligatorio para todo el personal (lo ven todos sin asignarlo uno por uno)'),
           h('h3', {}, 'Texto del curso'), listaTexto,
           h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { agregarParrafo(); } }, '+ Párrafo'),
           h('h3', { class: 'ss-sep' }, 'Documentos'), listaDocs,
@@ -407,7 +409,7 @@
         titulo: titulo.value.trim(), resumen: resumen.value, orden: parseInt(orden.value, 10) || 0,
         publicado: c.publicado, video: c.video || null, texto: c.texto, documentos: c.documentos
       } : {
-        titulo: titulo.value.trim(), resumen: resumen.value, orden: parseInt(orden.value, 10) || 0, publicado: publicado.checked,
+        titulo: titulo.value.trim(), resumen: resumen.value, orden: parseInt(orden.value, 10) || 0, publicado: publicado.checked, obligatorio: obligatorio.checked,
         video: video.value || null,
         texto: [].map.call(listaTexto.querySelectorAll('textarea'), function (t) { return t.value.trim(); }).filter(Boolean),
         documentos: [].map.call(listaDocs.querySelectorAll('.ss-bloque'), function (b) {
@@ -732,9 +734,10 @@
     var guardar = h('button', { type: 'button', class: 'ss-mb-guardar' }, 'Guardar curso');
     var descartar = h('button', { type: 'button' }, 'Descartar cambios');
     var visible = h('input', { type: 'checkbox' }); visible.checked = c.publicado;
+    var oblig = h('input', { type: 'checkbox' }); oblig.checked = !!c.obligatorio;
     var borrar = h('button', { type: 'button', class: 'ss-mb-peligro' }, 'Borrar curso');
     var barra = h('div', { class: 'ss-minibarra ss-barra-curso', role: 'group', 'aria-label': 'Guardar el curso' },
-      guardar, descartar, h('label', { class: 'ss-mb-check' }, visible, 'Visible'), borrar);
+      guardar, descartar, h('label', { class: 'ss-mb-check' }, visible, 'Visible'), h('label', { class: 'ss-mb-check', title: 'Lo ve todo el personal sin asignarlo' }, oblig, 'Obligatorio'), borrar);
     document.body.append(barra);
     document.body.classList.add('ss-curso-editando');
     if (botonDetalle) botonDetalle.hidden = true;
@@ -765,7 +768,7 @@
       var titulo = tituloEl.textContent.replace(/\s+/g, ' ').trim();
       if (!titulo) { avisar('El curso necesita un título.', false); return tituloEl.focus(); }
       var cuerpo = {
-        titulo: titulo, resumen: original.resumen, orden: original.orden, publicado: visible.checked,
+        titulo: titulo, resumen: original.resumen, orden: original.orden, publicado: visible.checked, obligatorio: oblig.checked,
         videos: fichas.map(function (f) {
           return { video: f.it.video, titulo: limpio(f.tit), descripcion: F.valor(f.desc),
             documentos: [].map.call(f.ul.querySelectorAll('li.ss-doc'), function (li) {
@@ -784,7 +787,7 @@
           cerrar();
           avisar(aConvertir ? 'Curso guardado. El video se está convirtiendo; aparecerá en el curso en unos minutos.' : 'Curso guardado.');
           if (cuerpo.publicado !== original.publicado) return recargarConservandoVista(); // cambia la lista de cursos
-          var nuevo = { id: original.id, titulo: cuerpo.titulo, resumen: original.resumen, orden: original.orden, publicado: cuerpo.publicado,
+          var nuevo = { id: original.id, titulo: cuerpo.titulo, resumen: original.resumen, orden: original.orden, publicado: cuerpo.publicado, obligatorio: cuerpo.obligatorio,
             video: cuerpo.videos.length ? cuerpo.videos[0].video : null, videos: cuerpo.videos, texto: cuerpo.texto, documentos: cuerpo.documentos };
           if (window.SusanaCurso) window.SusanaCurso.refrescar(nuevo, videosListos());
         });

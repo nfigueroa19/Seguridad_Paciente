@@ -214,3 +214,15 @@ body.ss-curso-editando{padding-bottom:150px;}
 .ss-filtro-op input{width:auto; margin:0;}
 .ss-filtro-todo{font-weight:700;}
 .ss-filtro-pie{display:flex; gap:8px; justify-content:flex-end;}
+
+/* Asignación de cursos e historial (detalle de personal) */
+.ss-cursos-lista{display:grid; gap:4px; margin-bottom:10px; max-height:260px; overflow-y:auto; border:1px solid var(--borde); border-radius:var(--radio-md); padding:6px;}
+.ss-curso-op{display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; margin:0;}
+.ss-curso-op:hover{background:rgba(0,0,0,.05);}
+.ss-curso-op input{width:auto; margin:0;}
+.ss-etq{margin-left:auto; padding:1px 8px; border-radius:999px; background:#DDF3E6; color:#145A32; font-size:.75rem; white-space:nowrap;}
+.ss-etq-gris{background:#EEE; color:#555; margin-left:6px;}
+.ss-curso-op .ss-etq + .ss-etq-gris{margin-left:6px;}
+.ss-historial{list-style:none; margin:0; padding:0; display:grid; gap:6px; max-height:200px; overflow-y:auto; font-size:.9rem;}
+.ss-hist-mas{color:#145A32; font-weight:700;}
+.ss-hist-menos{color:#9B2C2C; font-weight:700;}
