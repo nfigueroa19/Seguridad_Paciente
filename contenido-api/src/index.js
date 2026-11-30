@@ -660,10 +660,86 @@ const TIPOS_DOC = {
 };
 const CONVERTIBLES_PDF = new Set(['docx', 'doc', 'pptx', 'ppt']);
 const MAX_DOC = 25 * 1024 * 1024;
-const MAX_VIDEO = 100 * 1024 * 1024; // tope de una solicitud en el plan gratuito de Workers
+const MAX_VIDEO = 100 * 1024 * 1024; // tope de una solicitud en el plan gratuito de Workers (subida en una sola petición)
+// Los videos grandes suben por partes (multipart de R2): cada parte es una petición pequeña, así que el tope de 100 MB
+// de Workers ya no aplica al video completo. Tope de un video: 400 MB.
+const MAX_VIDEO_PARTES = 400 * 1024 * 1024;
+const PARTE_VIDEO = 16 * 1024 * 1024;     // tamaño de cada parte (R2 exige partes iguales salvo la última, mínimo 5 MiB)
+const MAX_PARTE_VIDEO = 32 * 1024 * 1024;
+const ID_VIDEO = /^[a-z0-9-]{1,120}$/;
 // Tope propio de almacenamiento para no pasar de los 10 GB gratuitos de R2: originales + convertidos (≈ el doble).
 // Al llegar al tope las subidas se rechazan con un mensaje claro; nunca se genera un cobro.
 const CUPO_VIDEOS_BYTES = 4 * 1024 * 1024 * 1024;
+
+// Comprueba que cabe un video más en el cupo gratuito (solo cuando los videos van a la nube).
+async function excedeCupo(env, largo) {
+  if (!env.VIDEOS_URL) return false;
+  const { usado } = await env.DB.prepare(`SELECT COALESCE(SUM(bytes), 0) AS usado FROM videos WHERE en_nube = 1`).first();
+  return usado + largo > CUPO_VIDEOS_BYTES;
+}
+const MSG_CUPO = 'Se alcanzó el cupo de almacenamiento gratuito para videos. Para subir otro hay que liberar espacio o ampliar el plan.';
+
+// Subida de videos grandes por partes: iniciar → parte (n veces) → completar (o abortar).
+async function subirVideoPorPartes(request, env, usuario, url, accion, huella) {
+  const q = url.searchParams;
+  if (accion === 'iniciar') {
+    const nombre = (q.get('nombre') || '').slice(0, 200);
+    if (!/\.mp4$/i.test(nombre)) return error(400, 'El video debe ser un archivo MP4.');
+    const tam = Number(q.get('tam'));
+    if (!Number.isFinite(tam) || tam <= 0) return error(400, 'Tamaño de video inválido.');
+    if (tam > MAX_VIDEO_PARTES) return error(413, 'El video supera los 400 MB que admite la plataforma. Comprímelo antes de subirlo.');
+    if (huella) {
+      const repetido = await videoPorHuella(env, huella);
+      if (repetido) return json({ ...repetido, repetido: true });
+    }
+    if (await excedeCupo(env, tam)) return error(507, MSG_CUPO);
+    const id = `${slug(nombre.replace(/\.[^.]*$/, '').trim())}-${crypto.randomUUID().slice(0, 8)}`;
+    const mp = await env.MEDIA.createMultipartUpload(`entrada/${id}.mp4`, { httpMetadata: { contentType: 'video/mp4' } });
+    return json({ id, uploadId: mp.uploadId, parte: PARTE_VIDEO }, 201);
+  }
+  const id = q.get('id') || '';
+  const uploadId = q.get('uploadId') || '';
+  if (!ID_VIDEO.test(id) || !uploadId) return error(400, 'Datos de subida inválidos.');
+  const clave = `entrada/${id}.mp4`;
+  const mp = env.MEDIA.resumeMultipartUpload(clave, uploadId);
+  try {
+    if (accion === 'parte') {
+      const n = Number(q.get('n'));
+      const largo = Number(request.headers.get('content-length'));
+      if (!Number.isInteger(n) || n < 1 || n > 10000) return error(400, 'Número de parte inválido.');
+      if (!largo || largo > MAX_PARTE_VIDEO || !request.body) return error(400, 'Parte vacía o demasiado grande.');
+      const p = await mp.uploadPart(n, request.body);
+      return json({ n: p.partNumber, etag: p.etag });
+    }
+    if (accion === 'abortar') {
+      await mp.abort();
+      return json({ ok: true });
+    }
+    if (accion === 'completar') {
+      const d = await request.json().catch(() => null);
+      if (!d || !Array.isArray(d.partes) || d.partes.length < 1 || d.partes.length > 10000) return error(400, 'Lista de partes inválida.');
+      const partes = d.partes.map((p) => ({ partNumber: Number(p.n), etag: String(p.etag) }));
+      await mp.complete(partes);
+      const cab = await env.MEDIA.head(clave);
+      const largo = cab ? cab.size : 0;
+      if (!largo || largo > MAX_VIDEO_PARTES || await excedeCupo(env, largo)) {
+        await env.MEDIA.delete(clave);
+        return largo > MAX_VIDEO_PARTES ? error(413, 'El video supera los 400 MB que admite la plataforma.') : error(507, MSG_CUPO);
+      }
+      const base = String(d.nombre || '').slice(0, 200).replace(/\.[^.]*$/, '').trim();
+      const titulo = (base || 'Video nuevo').slice(0, 200);
+      await env.DB.batch([
+        env.DB.prepare(`INSERT INTO videos (id, titulo, estado, huella, en_nube, bytes) VALUES (?, ?, 'subido', ?, ?, ?)`).bind(id, titulo, huella || null, env.VIDEOS_URL ? 1 : 0, largo),
+        stmtAuditoria(env, usuario.id, 'crear', 'video', id, titulo),
+      ]);
+      return json({ id, titulo, estado: 'subido' }, 201);
+    }
+  } catch (e) {
+    console.error(e);
+    return error(400, 'No se pudo completar la subida del video. Vuelve a intentarlo.');
+  }
+  return error(400, 'Acción desconocida.');
+}
 
 async function subirArchivo(request, env, usuario, url) {
   const huella = (url.searchParams.get('huella') || '').toLowerCase();
@@ -672,6 +748,8 @@ async function subirArchivo(request, env, usuario, url) {
   if (request.method === 'GET') return json(huella ? await videoPorHuella(env, huella) : null);
   if (request.method !== 'POST') return error(405, 'Método no permitido.');
   const tipo = url.searchParams.get('tipo');
+  const accion = url.searchParams.get('accion');
+  if (tipo === 'video' && accion) return await subirVideoPorPartes(request, env, usuario, url, accion, huella);
   const nombre = (url.searchParams.get('nombre') || '').slice(0, 200);
   const largo = Number(request.headers.get('content-length'));
   if (!largo || !request.body) return error(411, 'Archivo vacío o sin tamaño.');

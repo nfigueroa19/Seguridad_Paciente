@@ -64,6 +64,9 @@ jobs:
             --endpoint-url "$R2_ENDPOINT" --no-progress
 
       - name: Convertir a HLS
+        # veryfast: con videos de 150-400 MB el preset medium puede acercarse al tope de 45 min del ejecutor de 2 núcleos.
+        env:
+          PRESET: veryfast
         run: FORZAR=1 bash herramientas/video/procesar-videos.sh trabajo/entrada trabajo/salida
 
       - name: Subir al bucket de videos

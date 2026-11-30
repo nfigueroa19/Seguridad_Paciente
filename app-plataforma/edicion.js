@@ -449,6 +449,56 @@
     });
   }
 
+  // Videos grandes: se suben en partes de 16 MB (cada una es una petición corta con reintento) y luego se unen en el servidor.
+  var UMBRAL_PARTES = 64 * 1024 * 1024;
+  function subirParte(ruta, trozo, alAvance) {
+    return new Promise(function (ok, fallo) {
+      var x = new XMLHttpRequest();
+      x.open('POST', '/api/' + ruta);
+      x.setRequestHeader('content-type', 'application/octet-stream');
+      x.upload.onprogress = function (e) { if (e.lengthComputable) alAvance(e.loaded); };
+      x.onload = function () {
+        var d = null;
+        try { d = JSON.parse(x.responseText); } catch (e) { /* sin cuerpo */ }
+        if (x.status === 401) return fallo(Object.assign(new Error('Tu sesión terminó. Inicia sesión de nuevo.'), { definitivo: true }));
+        if (x.status >= 200 && x.status < 300) ok(d);
+        else fallo(Object.assign(new Error((d && d.error) || 'Error ' + x.status), { definitivo: x.status >= 400 && x.status < 500 }));
+      };
+      x.onerror = function () { fallo(new Error('Se cortó la conexión.')); };
+      x.send(trozo);
+    });
+  }
+  function subirVideoPartes(archivo, alProgreso, huella) {
+    var q = 'admin/archivos?tipo=video&nombre=' + encodeURIComponent(archivo.name) + (huella ? '&huella=' + huella : '');
+    return api('POST', q + '&accion=iniciar&tam=' + archivo.size).then(function (ini) {
+      if (ini.repetido) return ini;
+      var tam = ini.parte, total = Math.ceil(archivo.size / tam), partes = [], hecho = 0;
+      var base = q + '&id=' + ini.id + '&uploadId=' + encodeURIComponent(ini.uploadId);
+      function una(n, intento) {
+        var trozo = archivo.slice((n - 1) * tam, n * tam);
+        return subirParte(base + '&accion=parte&n=' + n, trozo, function (cargado) {
+          alProgreso(Math.min(99, Math.round((hecho + cargado) * 100 / archivo.size)));
+        }).catch(function (e) {
+          if (e.definitivo || intento >= 3) throw e;
+          return new Promise(function (r) { setTimeout(r, 1500 * intento); }).then(function () { return una(n, intento + 1); });
+        });
+      }
+      var cadena = Promise.resolve();
+      for (var n = 1; n <= total; n++) (function (n) {
+        cadena = cadena.then(function () {
+          return una(n, 1).then(function (r) { partes.push({ n: r.n, etag: r.etag }); hecho += Math.min(tam, archivo.size - (n - 1) * tam); alProgreso(Math.min(99, Math.round(hecho * 100 / archivo.size))); });
+        });
+      })(n);
+      return cadena.then(function () {
+        return api('POST', base + '&accion=completar', { partes: partes, nombre: archivo.name });
+      }).catch(function (e) {
+        // Se libera lo subido a medias para no ocupar espacio.
+        api('POST', base + '&accion=abortar').catch(function () { /* nada */ });
+        throw e;
+      });
+    });
+  }
+
   // Panel típico de subida: arrastrar y soltar, o clic para elegir. opc: { icono, titulo, ayuda, aceptar, multiple, subir, alTerminar }
   function zonaSubida(opc) {
     var entrada = h('input', { type: 'file', accept: opc.aceptar, class: 'ss-drop-entrada', tabindex: '-1' });
@@ -628,21 +678,33 @@
     inicial.forEach(agregarFicha);
 
     // Huella del archivo: si ese mismo video ya se subió, se reutiliza y no se convierte otra vez.
+    // Hasta 64 MB se calcula sobre el archivo completo; en los grandes, sobre el tamaño más tres trozos de 4 MB
+    // (inicio, centro y final), para no cargar cientos de MB en la memoria del navegador.
     function huellaDe(archivo) {
       if (!window.crypto || !window.crypto.subtle) return Promise.resolve(null);
-      return archivo.arrayBuffer().then(function (b) { return window.crypto.subtle.digest('SHA-256', b); }).then(function (buf) {
+      var T = 4 * 1024 * 1024, material;
+      if (archivo.size <= UMBRAL_PARTES) material = archivo.arrayBuffer();
+      else {
+        var medio = Math.floor(archivo.size / 2) - T / 2;
+        material = new Blob([
+          new TextEncoder().encode('ligera:' + archivo.size + ':'),
+          archivo.slice(0, T), archivo.slice(medio, medio + T), archivo.slice(archivo.size - T)
+        ]).arrayBuffer();
+      }
+      return material.then(function (b) { return window.crypto.subtle.digest('SHA-256', b); }).then(function (buf) {
         return [].map.call(new Uint8Array(buf), function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
       }).catch(function () { return null; });
     }
     var dropVideo = zonaSubida({
       icono: '🎬', titulo: 'Arrastra un video MP4 aquí o haz clic para elegirlo',
-      ayuda: 'Solo MP4 · hasta 100 MB en esta versión de prueba · puedes agregar varios', aceptar: 'video/mp4,.mp4', multiple: true,
+      ayuda: 'Solo MP4 · hasta 400 MB (los grandes se suben por partes) · puedes agregar varios', aceptar: 'video/mp4,.mp4', multiple: true,
       subir: function (f, p) {
+        function enviar(huella) { return f.size > UMBRAL_PARTES ? subirVideoPartes(f, p, huella) : subirArchivo('video', f, p, huella); }
         return limpieza.then(function () { return huellaDe(f); }).then(function (huella) {
-          if (!huella) return subirArchivo('video', f, p);
+          if (!huella) return enviar(null);
           return api('GET', 'admin/archivos?huella=' + huella).then(function (ya) {
             if (ya) { ya.repetido = true; return ya; }
-            return subirArchivo('video', f, p, huella);
+            return enviar(huella);
           });
         });
       },
