@@ -169,7 +169,10 @@
       puntos = { retos: {} };
       hTitulo.textContent = p.titulo;
       escenario.style.setProperty('--pi-prop', p.proporcion || 16 / 9);
-      if (!dlg.open) dlg.showModal();
+      if (!dlg.open) {
+        dlg.showModal();
+        if (window.SusanaHistoria) fichaHistoria = window.SusanaHistoria.abrir(function () { dlg.close(); });
+      }
       ir(0, true);
       bSig.focus();
     }).catch(function () {
@@ -177,7 +180,11 @@
     });
   }
 
+  var fichaHistoria = null; // entrada del historial de la ventana abierta (script.js)
+
   function alCerrar() {
+    if (window.SusanaHistoria) window.SusanaHistoria.cerrado(fichaHistoria);
+    fichaHistoria = null;
     limpiarDiapositiva();
     if (dlg.classList.contains('pi-max')) ponerPantalla(false);
     if (origenFoco && document.contains(origenFoco)) origenFoco.focus();

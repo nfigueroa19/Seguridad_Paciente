@@ -543,17 +543,50 @@
     catalogo.hidden = true;
     raiz.hidden = false;
     mostrarPortada();
+    // El juego tiene su propia entrada en el historial: "Atrás" del navegador lo cierra y vuelve a Simula.
+    if (location.hash !== HASH_JUEGO) {
+      abiertoConEntrada = true;
+      location.hash = HASH_JUEGO;
+    }
   }
 
+  const HASH_JUEGO = '#simula/jugar';
+  let abiertoConEntrada = false;
+
+  // Botón "Salir": deshace la entrada del historial si la añadimos nosotros.
   function salirJuego() {
+    if (!raiz.hidden && abiertoConEntrada) {
+      history.back(); // el hashchange resultante cierra el juego (cerrarJuego)
+    } else {
+      if (location.hash === HASH_JUEGO) location.replace('#simula');
+      cerrarJuego();
+    }
+  }
+
+  function cerrarJuego() {
+    abiertoConEntrada = false;
+    if (raiz.hidden) return;
     detenerTemporizador();
     ponerMusica(null);
     pausarAudio();
     estado.pantalla = null;
     raiz.hidden = true;
     catalogo.hidden = false;
-    if (ultimoBotonAbrir) ultimoBotonAbrir.focus();
+    if (ultimoBotonAbrir && !vista.hidden) ultimoBotonAbrir.focus();
   }
+
+  // Con el juego abierto, volver a #simula (botón Atrás) lo cierra. Si el hash va a otra
+  // sección, el juego solo se pausa (alCambiarVisibilidad) y se reanuda al volver.
+  function alCambiarHashJuego() {
+    if (raiz.hidden) {
+      // Entrada vieja (reenvío/recarga) a #simula/jugar sin juego abierto: se normaliza.
+      if (location.hash === HASH_JUEGO) location.replace('#simula');
+      return;
+    }
+    if (location.hash === '#simula') cerrarJuego();
+  }
+  window.addEventListener('hashchange', alCambiarHashJuego);
+  alCambiarHashJuego();
 
   /* ---------- Eventos ---------- */
   const ACCIONES = {

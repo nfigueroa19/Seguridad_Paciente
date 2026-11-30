@@ -46,11 +46,56 @@
     }
   }
 
+  // El hash puede llevar un subnivel (#curso/<id>, #simula/jugar): la sección es lo anterior a la "/".
+  function vistaDeHash() {
+    return location.hash.slice(1).split('/')[0];
+  }
+
   // Los hashes que no son secciones (p. ej. #content del enlace "Ir al contenido") no cambian la vista.
   function alCambiarHash() {
-    var id = location.hash.slice(1);
+    var id = vistaDeHash();
     if (existeVista(id)) mostrarVista(id, true);
   }
+
+  /* ---------- Historial para ventanas (presentaciones, visor) ----------
+     Cada ventana modal añade una entrada al historial al abrirse, así "Atrás" la cierra
+     en vez de sacar al usuario de la aplicación. Los subniveles de página (detalle de un
+     curso, juego) usan el hash (#curso/<id>, #simula/jugar) y no pasan por aquí. */
+  var pilaVentanas = [];
+  var ignorarPop = 0;
+  var cerrandoPorAtras = false;
+
+  window.SusanaHistoria = {
+    // Registra una ventana recién abierta; "cerrar" la cierra desde el botón Atrás. Devuelve su ficha.
+    abrir: function (cerrar) {
+      var ficha = { cerrar: cerrar };
+      pilaVentanas.push(ficha);
+      history.pushState({ susanaVentana: pilaVentanas.length }, '');
+      return ficha;
+    },
+    // La ventana se cerró (botón, Esc…): se retira su entrada del historial sin disparar nada más.
+    cerrado: function (ficha) {
+      if (cerrandoPorAtras || !ficha) return;
+      var i = pilaVentanas.indexOf(ficha);
+      if (i === -1) return;
+      var sobrantes = pilaVentanas.length - i;
+      pilaVentanas.length = i;
+      ignorarPop++;
+      history.go(-sobrantes);
+    }
+  };
+
+  window.addEventListener('popstate', function () {
+    if (ignorarPop > 0) { ignorarPop--; return; }
+    var nivel = (history.state && history.state.susanaVentana) || 0;
+    cerrandoPorAtras = true;
+    try {
+      while (pilaVentanas.length > nivel) {
+        var ficha = pilaVentanas.pop();
+        try { ficha.cerrar(); } catch (e) { /* la ventana ya estaba cerrada */ }
+      }
+    } finally { cerrandoPorAtras = false; }
+  });
 
   /* ---------- Menú móvil ---------- */
   function abrirMenu() {
@@ -82,6 +127,6 @@
   /* ---------- Arranque ---------- */
   window.addEventListener('hashchange', alCambiarHash);
 
-  var idInicial = location.hash.slice(1);
+  var idInicial = vistaDeHash();
   mostrarVista(existeVista(idInicial) ? idInicial : VISTA_INICIAL, false);
 })();

@@ -130,7 +130,11 @@
   }
   function alternarPantalla() { ponerPantalla(!dlg._max); }
 
+  var fichaHistoria = null; // entrada del historial de la ventana abierta (script.js)
+
   function cerrarVisor() {
+    if (window.SusanaHistoria) window.SusanaHistoria.cerrado(fichaHistoria);
+    fichaHistoria = null;
     if (dlg && dlg._max) ponerPantalla(false);
     sesion++;
     if (dlg && dlg.open) dlg.close();
@@ -170,7 +174,10 @@
     enlaceDescarga.href = url;
     enlaceDescarga.setAttribute('download', titulo.textContent);
     previoFoco = document.activeElement;
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) {
+      dlg.showModal();
+      if (window.SusanaHistoria) fichaHistoria = window.SusanaHistoria.abrir(cerrarVisor);
+    }
     document.documentElement.classList.add('visor-abierto');
 
     // Word y PowerPoint: se muestran SOLO como PDF (la nube convierte el original al subirlo, <archivo>.pdf).

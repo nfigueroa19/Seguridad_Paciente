@@ -93,13 +93,17 @@
     return boton;
   }
 
+  var promesaDatos = null;
+
+  // Devuelve una promesa que se cumple cuando los cursos ya están cargados (o falló la carga).
   function cargarDatos() {
-    if (datosCargados || cargandoDatos) return;
+    if (datosCargados) return Promise.resolve();
+    if (cargandoDatos) return promesaDatos;
     cargandoDatos = true;
     aviso.hidden = false;
     aviso.textContent = 'Cargando cursos…';
 
-    Promise.all([pedirConRespaldo('/api/cursos', CURSOS), pedirConRespaldo('/api/videos', CATALOGO)])
+    promesaDatos = Promise.all([pedirConRespaldo('/api/cursos', CURSOS), pedirConRespaldo('/api/videos', CATALOGO)])
       .then(function (r) {
         var items = r[0];
         r[1].forEach(function (v) { videos[v.id] = v; });
@@ -118,6 +122,7 @@
         aviso.textContent = 'No se pudieron cargar los cursos. Recarga la página e inténtalo de nuevo.';
       })
       .then(function () { cargandoDatos = false; });
+    return promesaDatos;
   }
 
   /* ---------- Detalle de un curso ---------- */
@@ -428,24 +433,46 @@
   window.SusanaCurso = { refrescar: refrescar };
 
   /* ---------- Eventos ---------- */
+  // Abrir un curso añade una entrada al historial (#curso/<id>): "Atrás" del navegador vuelve a la lista.
+  var abiertoDesdeLista = false;
+
   lista.addEventListener('click', function (evento) {
     var tarjeta = evento.target.closest('.cv-curso');
-    if (tarjeta && cursos[tarjeta.dataset.id]) abrirCurso(cursos[tarjeta.dataset.id]);
+    if (!tarjeta || !cursos[tarjeta.dataset.id]) return;
+    abiertoDesdeLista = true;
+    location.hash = '#curso/' + encodeURIComponent(tarjeta.dataset.id);
   });
 
   detalle.addEventListener('click', function (evento) {
-    if (evento.target.closest('[data-curso="volver"]')) volver();
+    if (!evento.target.closest('[data-curso="volver"]')) return;
+    if (abiertoDesdeLista) history.back();   // deshace la entrada que añadió la tarjeta
+    else location.replace('#curso');         // se llegó con un enlace directo: no hay entrada que deshacer
   });
 
   video.addEventListener('play', iniciarCarga);
 
   /* ---------- Ciclo de vida con la navegación ---------- */
   function alNavegar() {
-    if (location.hash === '#curso') {
-      cargarDatos();
-    } else if (!detalle.hidden) {
-      volver(); // al salir de Curso el video se detiene y se libera
+    var partes = location.hash.slice(1).split('/');
+    if (partes[0] !== 'curso') {
+      if (!detalle.hidden) volver(); // al salir de Curso el video se detiene y se libera
+      return;
     }
+    var id = partes[1] ? decodeURIComponent(partes[1]) : '';
+    if (!id) {
+      abiertoDesdeLista = false;
+      if (!detalle.hidden) volver();
+      cargarDatos();
+      return;
+    }
+    cargarDatos().then(function () {
+      // El hash pudo cambiar mientras cargaban los datos.
+      if (location.hash.slice(1).split('/')[0] !== 'curso') return;
+      var actual = location.hash.slice(1).split('/')[1];
+      if (!actual || decodeURIComponent(actual) !== id) return;
+      if (!cursos[id]) { location.replace('#curso'); return; }
+      if (detalle.hidden || detalle.dataset.id !== id) abrirCurso(cursos[id]);
+    });
   }
 
   window.addEventListener('hashchange', alNavegar);
