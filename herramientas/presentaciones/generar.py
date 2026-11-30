@@ -78,6 +78,16 @@ MODULOS = [
         'descripcion': 'Practica las 4C, SBAR, la comunicación redundante y el Teach-Back con retos de selección.',
     },
     {
+        'id': 'modulo-3', 'curso': 'curso-4', 'pptx': 'modulo-3-medicamentos.pptm',
+        'portada': 1, 'macros': True,
+        'titulo': 'Mejorar la seguridad de los medicamentos',
+        'descripcion': 'Los correctos de formulación y administración, medicamentos de alto riesgo y LASA, alergias, preparación y conciliación, con un juego de unir conceptos con su definición y cinco retos con puntaje.',
+        'puntaje': [{'id': 'concepto', 'nombre': 'Juego', 'max': 6}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Bandeja de piezas del juego de conceptos: posición de las etiquetas X0/Y0 de cada pieza (a donde la macro
+        # «Reiniciar» las devuelve), en % de la diapositiva de 960 x 540 pt (Y0 = 144 pt en todas).
+        'datos': {'concepto': {'y': 26.67, 'x': {'Con_4': 17.25, 'Con_1': 30.3, 'Con_6': 43.35, 'Con_2': 56.4, 'Con_5': 69.45, 'Con_3': 82.5}}},
+    },
+    {
         'id': 'modulo-4', 'curso': 'curso-5', 'pptx': 'modulo-4-cirugia-segura.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Garantizar una cirugía segura',
@@ -542,6 +552,7 @@ JUEGOS = [  # (juego, patrón del nombre que lo identifica, patrón de las forma
     ('detective', r'Det_[BE]', r'(Det_|Boton_Reiniciar$)'),
     ('monitor', r'Mon_Iniciar', r'Mon_'),
     ('candado', r'Can_P_', r'Can_'),
+    ('concepto', r'Def_\d_slot', r'(Con_|Def_|Puntaje_Juego$|Boton_Reiniciar$)'),  # módulo 3: concepto -> definición
     ('clasifica', r'Con_\d', r'(Col_|Con_|Puntaje_Juego$|Boton_Reiniciar$)'),
     ('vf', r'VF_', r'(VF_|Puntaje_VF$|Boton_Reiniciar$)'),
     ('caza', r'Caz_[RS]_', r'(Caz_|Puntaje_Caza$|Boton_Reiniciar$)'),
@@ -699,6 +710,9 @@ def inicial(d, datos):
         d['f'] = VERDE
         d.pop('l', None)
         d.pop('lw', None)
+        bandeja = datos.get('concepto')   # módulo 3: el archivo se guardó con el juego resuelto; se devuelven las piezas a la bandeja
+        if bandeja and n in bandeja['x']:
+            d['x'], d['y'] = bandeja['x'][n], bandeja['y']
     elif n.startswith('VF_'):
         d['f'] = '#FFFFFF'
         _recolorear(d, VERDE)

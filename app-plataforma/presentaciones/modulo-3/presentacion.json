@@ -1,0 +1,2868 @@
+{
+ "id": "modulo-3",
+ "titulo": "Mejorar la seguridad de los medicamentos",
+ "proporcion": 1.7778,
+ "puntaje": [
+  {
+   "id": "concepto",
+   "nombre": "Juego",
+   "max": 6
+  },
+  {
+   "id": "retos",
+   "nombre": "Retos",
+   "max": 5
+  }
+ ],
+ "datos": {
+  "concepto": {
+   "y": 26.67,
+   "x": {
+    "Con_4": 17.25,
+    "Con_1": 30.3,
+    "Con_6": 43.35,
+    "Con_2": 56.4,
+    "Con_5": 69.45,
+    "Con_3": 82.5
+   }
+  }
+ },
+ "diapositivas": [
+  {
+   "img": "d01.webp",
+   "texto": "Mejorar la seguridad de los medicamentos"
+  },
+  {
+   "img": "d02.webp",
+   "texto": "¿Qué es la seguridad en el uso de medicamentos? CONCEPTO CLAVE Son las prácticas que previenen errores en todo el proceso del tratamiento farmacológico. Propósito: que cada paciente reciba el medicamento indicado, en la dosis, vía, horario y condiciones correctas. Prescripción Dispensación Preparación Administración Seguimiento Los protocolos institucionales y los correctos de medicación son barreras fundamentales."
+  },
+  {
+   "img": "d03.webp",
+   "texto": ""
+  },
+  {
+   "img": "d04.webp",
+   "texto": "Los 8 correctos en la formulación PRESCRIPCIÓN SEGURA 1 Paciente Identificación correcta. 2 Alergias e interacciones Revise antecedentes e interacciones. 3 Conciliación Tratamientos habituales y cambios en transiciones. 4 Medicamento Seleccione el fármaco indicado. 5 Vía Establezca la vía de administración. 6 Dosis Defina la cantidad apropiada. 7 Diluyente Especifíquelo cuando corresponda. 8 Frecuencia Establezca los intervalos. Estos controles se complementan con la valoración clínica y los protocolos institucionales."
+  },
+  {
+   "img": "d05.webp",
+   "texto": "Medicamentos de alto riesgo CONCEPTO CLAVE Si se usan incorrectamente, tienen mayor probabilidad de causar daños graves al paciente. Ejemplos según el listado institucional: Anticoagulantes Insulinas Electrolitos concentrados Sedantes Aplique doble verificación independiente cuando lo indique el protocolo institucional. Verifique siempre: prescripción, concentración, dosis, dilución, vía, velocidad y monitorización."
+  },
+  {
+   "img": "d06.webp",
+   "texto": "Medicamentos LASA: se ven o suenan parecido CONCEPTO CLAVE · LOOK-ALIKE, SOUND-ALIKE Tienen nombres, pronunciación, etiquetas o empaques similares y pueden confundirse al seleccionar, dispensar, preparar o administrar. Antes de usarlo, verifique: Nombre completo Concentración Presentación Prescripción Nunca seleccione un medicamento solo por el color, la forma o la apariencia del empaque."
+  },
+  {
+   "img": "d07.webp",
+   "texto": "Identificación de alergias y alertas de seguridad ANTES DE ADMINISTRAR 1 Verifique antecedentes de alergias y alertas en la historia clínica y en los mecanismos institucionales. 2 Si hay una alergia conocida, compruebe el medicamento prescrito. 3 Comunique cualquier posible contraindicación antes de administrar. Las alertas visuales complementan, pero NO reemplazan la verificación activa de alergias."
+  },
+  {
+   "img": "d08.webp",
+   "texto": "Preparación, dilución y rotulación segura PREPARE CON SEGURIDAD Prepare según Indicaciones del fabricante Guías de estabilidad y compatibilidad Protocolos institucionales Verifique Concentración y diluyente Volumen final Vía y velocidad de administración Evite Jeringas, soluciones o mezclas sin rótulo Diluciones basadas en suposiciones Medicamentos con integridad, vigencia o identificación dudosa Toda preparación que lo requiera debe rotularse de forma clara y completa."
+  },
+  {
+   "img": "d09.webp",
+   "texto": "Administración y monitorización segura DURANTE Y DESPUÉS Durante Cumpla los correctos de medicación Higiene de manos Uso adecuado de los dispositivos Después Vigile la respuesta terapéutica Identifique reacciones adversas Registre la administración y hallazgos Ante una reacción, error o condición insegura Proteja al paciente Comunique oportunamente al equipo Realice el reporte correspondiente"
+  },
+  {
+   "img": "d10.webp",
+   "texto": "Conciliación de medicamentos CONCEPTO CLAVE Obtener y verificar la lista completa y actualizada de los medicamentos que conforman el tratamiento farmacológico del paciente, con el fin de compararla con la prescripción médica y garantizar la continuidad y seguridad de la terapia farmacológica. Ingreso Traslado Egreso Identifique y resuelva discrepancias no justificadas: Omisiones Duplicidad terapéutica Interacciones medicamentosas Cambios no confirmados de dosis"
+  },
+  {
+   "img": "d11.webp",
+   "texto": "Riesgos frecuentes y barreras de seguridad LO QUE DEBEMOS PREVENIR · CÓMO LO PREVENIMOS Riesgos Confusión entre medicamentos LASA Errores de dosis, vía o velocidad Diluciones incorrectas Omisión de alergias Medicamentos vencidos Preparaciones sin rotular Fallas en el registro o la conciliación Barreras 12 correctos de administración y 8 de formulación Verificación de medicamentos de alto riesgo Identificación de alergias Rotulación segura Cumplimiento de protocolos Reporte oportuno de incidentes"
+  },
+  {
+   "img": "d12.webp",
+   "texto": "¡Pon a prueba tus conocimientos! 1. HAZ CLIC EN UN CONCEPTO 2. HAZ CLIC EN SU DEFINICIÓN",
+   "juego": "concepto",
+   "formas": [
+    {
+     "n": "Def_1",
+     "x": 17.25,
+     "y": 36.67,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_1_slot",
+     "x": 22.88,
+     "y": 37.73,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_1_txt",
+     "x": 17.99,
+     "y": 44.68,
+     "w": 22.88,
+     "h": 6.92,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Nombres, etiquetas o empaques similares que pueden confundirse.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Def_2",
+     "x": 43.68,
+     "y": 36.67,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_2_slot",
+     "x": 49.31,
+     "y": 37.73,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_2_txt",
+     "x": 44.44,
+     "y": 44.68,
+     "w": 22.88,
+     "h": 6.92,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Mayor probabilidad de daño grave si se usan incorrectamente.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Def_3",
+     "x": 70.13,
+     "y": 36.67,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_3_slot",
+     "x": 75.76,
+     "y": 37.73,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_3_txt",
+     "x": 70.87,
+     "y": 44.68,
+     "w": 22.88,
+     "h": 6.92,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Comparar la lista de medicamentos del paciente con lo prescrito.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Def_4",
+     "x": 17.25,
+     "y": 54.0,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_4_slot",
+     "x": 22.88,
+     "y": 55.07,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_4_txt",
+     "x": 17.99,
+     "y": 61.99,
+     "w": 22.88,
+     "h": 6.94,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Barreras que se verifican al administrar un medicamento.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Def_5",
+     "x": 43.68,
+     "y": 54.0,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_5_slot",
+     "x": 49.31,
+     "y": 55.07,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_5_txt",
+     "x": 44.44,
+     "y": 61.99,
+     "w": 22.88,
+     "h": 6.94,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Controles para una prescripción segura.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Def_6",
+     "x": 70.13,
+     "y": 54.0,
+     "w": 24.38,
+     "h": 15.32,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Def_6_slot",
+     "x": 75.76,
+     "y": 55.07,
+     "w": 13.12,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": []
+      }
+     ],
+     "i": [
+      0.75,
+      0.375,
+      0.75,
+      0.375
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#8DC63F",
+     "lw": 0.13
+    },
+    {
+     "n": "Def_6_txt",
+     "x": 70.87,
+     "y": 61.99,
+     "w": 22.88,
+     "h": 6.94,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Identificar de forma clara y completa toda preparación.",
+         "sz": 1.354,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Con_4",
+     "x": 17.25,
+     "y": 26.67,
+     "w": 11.99,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "12 correctos",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Con_1",
+     "x": 30.3,
+     "y": 26.67,
+     "w": 12.01,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "LASA",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Con_6",
+     "x": 43.35,
+     "y": 26.67,
+     "w": 12.01,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Rotulación",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Con_2",
+     "x": 56.4,
+     "y": 26.67,
+     "w": 11.99,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Alto riesgo",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Con_5",
+     "x": 69.45,
+     "y": 26.67,
+     "w": 11.99,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "8 correctos",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Con_3",
+     "x": 82.5,
+     "y": 26.67,
+     "w": 12.01,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Conciliación",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Puntaje_Juego",
+     "x": 17.25,
+     "y": 71.74,
+     "w": 49.49,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Terminaste! Acertaste 4 de 6 al primer intento",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Boton_Reiniciar",
+     "x": 68.26,
+     "y": 71.74,
+     "w": 14.24,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "↺ Reiniciar",
+         "sz": 1.458,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#196C33",
+     "lw": 0.13
+    }
+   ]
+  },
+  {
+   "img": "d13.webp",
+   "texto": "Reto 1: Los correctos HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Cuál de estas opciones hace parte de los 12 correctos de administración?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "La velocidad correcta es el correcto 6: se verifica la velocidad de infusión cuando corresponda.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 9.38,
+     "y": 39.33,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Diagnóstico correcto",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 10.13,
+     "y": 40.39,
+     "w": 3.59,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.39,
+     "w": 3.61,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 9.38,
+     "y": 49.72,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Turno correcto",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 10.13,
+     "y": 50.81,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.81,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_ok",
+     "x": 9.38,
+     "y": 60.14,
+     "w": 75.0,
+     "h": 8.52,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Velocidad correcta",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 10.13,
+     "y": 61.2,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 74.24,
+     "y": 24.0,
+     "w": 17.25,
+     "h": 5.32,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 79.13,
+    "y": 12.94,
+    "w": 7.5,
+    "h": 7.45
+   }
+  },
+  {
+   "img": "d14.webp",
+   "texto": "Reto 2: Medicamentos LASA HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Dos medicamentos tienen empaques muy parecidos. ¿Qué debe hacer?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Nunca se selecciona un medicamento por el color, la forma o la apariencia del empaque.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 9.38,
+     "y": 39.33,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Elegir por el color del empaque",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 10.13,
+     "y": 40.39,
+     "w": 3.59,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.39,
+     "w": 3.61,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_ok",
+     "x": 9.38,
+     "y": 49.72,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Verificar nombre completo, concentración, presentación y prescripción",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 10.13,
+     "y": 50.81,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.81,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 9.38,
+     "y": 60.14,
+     "w": 75.0,
+     "h": 8.52,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Tomar el que se usa con más frecuencia",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 10.13,
+     "y": 61.2,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 74.24,
+     "y": 24.0,
+     "w": 17.25,
+     "h": 5.32,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 79.13,
+    "y": 12.94,
+    "w": 7.5,
+    "h": 7.45
+   }
+  },
+  {
+   "img": "d15.webp",
+   "texto": "Reto 3: Alto riesgo HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Va a administrar un electrolito concentrado. ¿Qué barrera aplica?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Los medicamentos de alto riesgo requieren doble verificación independiente cuando el protocolo la indica.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 9.38,
+     "y": 39.33,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Doble verificación según el protocolo institucional",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 10.13,
+     "y": 40.39,
+     "w": 3.59,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.39,
+     "w": 3.61,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 9.38,
+     "y": 49.72,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Diluir de acuerdo a la experiencia personal",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 10.13,
+     "y": 50.81,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.81,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 9.38,
+     "y": 60.14,
+     "w": 75.0,
+     "h": 8.52,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Administrarlo rápido para ganar tiempo",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 10.13,
+     "y": 61.2,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 74.24,
+     "y": 24.0,
+     "w": 17.25,
+     "h": 5.32,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 79.13,
+    "y": 12.94,
+    "w": 7.5,
+    "h": 7.45
+   }
+  },
+  {
+   "img": "d16.webp",
+   "texto": "Reto 4: Alergias HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO El paciente tiene una alergia conocida al medicamento prescrito. ¿Qué procede?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 17.41,
+     "y": 72.29,
+     "w": 70.87,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Ante una alergia conocida se comprueba la prescripción y se comunica la contraindicación antes de administrar.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 9.38,
+     "y": 39.33,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Administrarlo y vigilar la reacción",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 10.13,
+     "y": 40.39,
+     "w": 3.59,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.39,
+     "w": 3.61,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 9.38,
+     "y": 49.72,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Confiar solo en la alerta visual",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 10.13,
+     "y": 50.81,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.81,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_ok",
+     "x": 9.38,
+     "y": 60.14,
+     "w": 75.0,
+     "h": 8.52,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "No administrar, verificar la prescripción y comunicar la posible contraindicación",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 10.13,
+     "y": 61.2,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 74.24,
+     "y": 24.0,
+     "w": 17.25,
+     "h": 5.32,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 79.13,
+    "y": 12.94,
+    "w": 7.5,
+    "h": 7.45
+   }
+  },
+  {
+   "img": "d17.webp",
+   "texto": "Reto 5: Conciliación HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿En qué consiste la conciliación de medicamentos?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Permite detectar omisiones, duplicidades, interacciones o cambios incorrectos de dosis.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.34,
+     "w": 70.87,
+     "h": 10.65,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 9.38,
+     "y": 39.33,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Comparar la lista completa de medicamentos que el paciente toma en casa con lo prescrito al ingreso, traslado y egreso",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 10.13,
+     "y": 40.39,
+     "w": 3.59,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.39,
+     "w": 3.61,
+     "h": 6.41,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 9.38,
+     "y": 49.72,
+     "w": 75.0,
+     "h": 8.54,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Revisar solo la fecha de vencimiento",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 10.13,
+     "y": 50.81,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.81,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 9.38,
+     "y": 60.14,
+     "w": 75.0,
+     "h": 8.52,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Registrar la hora de administración",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 10.13,
+     "y": 61.2,
+     "w": 3.59,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.61,
+     "h": 6.39,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 74.24,
+     "y": 24.0,
+     "w": 17.25,
+     "h": 5.32,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 79.13,
+    "y": 12.94,
+    "w": 7.5,
+    "h": 7.45
+   }
+  },
+  {
+   "img": "d18.webp",
+   "texto": "Cierre: antes de administrar, verifica RESPONSABILIDAD COMPARTIDA ANTES DE ADMINISTRAR, VERIFICA. Los correctos de medicación son barreras para prevenir daños. Equipo de salud Cada colaborador verifica la información de su actividad, identifica discrepancias, solicita aclaraciones y aplica las barreras institucionales. Paciente y familia Contribuyen informando sus alergias, sus medicamentos habituales y cualquier reacción inesperada.",
+   "juego": "cierre",
+   "formas": [
+    {
+     "n": "Boton_Puntaje",
+     "x": 17.25,
+     "y": 65.32,
+     "w": 19.49,
+     "h": 8.29,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Ver mi puntaje",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Puntaje_Final",
+     "x": 38.26,
+     "y": 65.32,
+     "w": 44.24,
+     "h": 8.29,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Haz clic en «Ver mi puntaje»",
+         "sz": 1.667,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    }
+   ]
+  }
+ ]
+}

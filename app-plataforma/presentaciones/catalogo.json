@@ -27,6 +27,15 @@
   "actividades": 5
  },
  {
+  "id": "modulo-3",
+  "curso": "curso-4",
+  "titulo": "Mejorar la seguridad de los medicamentos",
+  "descripcion": "Los correctos de formulación y administración, medicamentos de alto riesgo y LASA, alergias, preparación y conciliación, con un juego de unir conceptos con su definición y cinco retos con puntaje.",
+  "portada": "modulo-3/d01.webp",
+  "diapositivas": 18,
+  "actividades": 6
+ },
+ {
   "id": "modulo-4",
   "curso": "curso-5",
   "titulo": "Garantizar una cirugía segura",

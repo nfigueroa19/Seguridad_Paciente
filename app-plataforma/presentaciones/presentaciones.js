@@ -431,6 +431,7 @@
     monitor: /^Mon_(Iniciar|Suspender|Siguiente)$/,
     candado: /^Can_(P_\d|O_[AB]|K_\d|Borrar)$/,
     clasifica: /^(Col_|Con_|Boton_Reiniciar$)/,
+    concepto: /^(Con_\d|Def_\d(_slot|_txt)?|Boton_Reiniciar$)/,
     vf: /^(VF_|Boton_Reiniciar$)/,
     caza: /^(Caz_[RS]_\d|Boton_Reiniciar$)/,
     ahorcado: /^(Tecla_\d+|Ahc_Siguiente)$/,
@@ -911,6 +912,77 @@
               fondo_(nom, COLOR.verde); ocupadoCl = false;
             }, 900);
           }
+        });
+      });
+    }
+
+    /* --- Módulo 3: relaciona cada concepto con su definición (macros SeleccionarConcepto / ColocarConcepto).
+           Como en los demás juegos de unir, se puede elegir primero el concepto o la definición. --- */
+    else if (juego === 'concepto') {
+      var conceptos = nombres(/^Con_\d$/), elegidoC = null, defElegida = null, ubicC = {}, falloC = {}, slotOcupado = {};
+      var totalC = conceptos.length, ubicadosC = 0, primerosC = 0, ocupadoC = false, origenC = {};
+      conceptos.forEach(function (n) { origenC[n] = { x: F[n].f.x, y: F[n].f.y }; F[n].el.classList.add('pi-mueve'); });
+      var defTexto = function (i) { return textoPlano(F['Def_' + i + '_txt'].f); };
+      [1, 2, 3, 4, 5, 6].forEach(function (i) {   // las tres formas de cada definición se anuncian con su texto
+        ['', '_slot', '_txt'].forEach(function (s) { if (F['Def_' + i + s]) F['Def_' + i + s].el.setAttribute('aria-label', 'Definición: ' + defTexto(i)); });
+      });
+      var soltarElegidos = function () {
+        conceptos.forEach(function (n) { if (!ubicC[n]) borde(n, null); });
+        [1, 2, 3, 4, 5, 6].forEach(function (i) { if (!slotOcupado[i]) borde('Def_' + i, null); });
+        elegidoC = null; defElegida = null;
+      };
+      var colocar = function (nom, idx) {
+        var c = F[nom], slot = F['Def_' + idx + '_slot'];
+        soltarElegidos();
+        if (!slot) return;
+        c.el.style.left = (slot.f.x + (slot.f.w - c.f.w) / 2) + '%';
+        c.el.style.top = (slot.f.y + (slot.f.h - c.f.h) / 2) + '%';
+        if (nom.charAt(4) === String(idx)) {
+          ubicC[nom] = true; slotOcupado[idx] = true;
+          fondo_(nom, COLOR.lima);
+          c.el.classList.add('pi-ok'); marca(c.el, true);
+          if (!falloC[nom]) primerosC++;
+          ubicadosC++;
+          anunciar('¡Correcto! ' + textoPlano(c.f) + ' corresponde a esa definición. ' + ubicadosC + ' de ' + totalC + '.');
+          if (ubicadosC >= totalC) {
+            guardar('concepto', primerosC);
+            texto('Puntaje_Juego', '¡Terminaste! Acertaste ' + primerosC + ' de ' + totalC + ' al primer intento'); ver('Puntaje_Juego', true);
+            terminadoJuego = true; terminar();
+          }
+        } else {
+          falloC[nom] = true; ocupadoC = true;
+          fondo_(nom, COLOR.rojo);
+          c.el.classList.add('pi-mal'); marca(c.el, false);
+          anunciar('Incorrecto. ' + textoPlano(c.f) + ' no corresponde a esa definición. Vuelve a intentarlo.');
+          espera(function () {
+            c.el.classList.remove('pi-mal'); var m = c.el.querySelector('.pi-marca'); if (m) m.remove();
+            c.el.style.left = origenC[nom].x + '%'; c.el.style.top = origenC[nom].y + '%';
+            fondo_(nom, COLOR.verde); ocupadoC = false;
+          }, 900);
+        }
+      };
+      conceptos.forEach(function (n) {
+        clic(n, function () {
+          if (ubicC[n] || ocupadoC) return;
+          if (defElegida) { colocar(n, defElegida); return; }
+          var igual = elegidoC === n;
+          soltarElegidos();
+          if (igual) return;
+          borde(n, COLOR.naranja, 4); elegidoC = n;
+          anunciar('Elegiste: ' + textoPlano(F[n].f) + '. Ahora elige su definición.');
+        });
+      });
+      [1, 2, 3, 4, 5, 6].forEach(function (i) {
+        ['', '_slot', '_txt'].forEach(function (s) {
+          clic('Def_' + i + s, function () {
+            if (ocupadoC || slotOcupado[i]) return;
+            if (elegidoC) { colocar(elegidoC, i); return; }
+            var igual = defElegida === i;
+            soltarElegidos();
+            if (igual) return;
+            borde('Def_' + i, COLOR.naranja, 4); defElegida = i;
+            anunciar('Elegiste la definición: ' + defTexto(i) + '. Ahora elige su concepto.');
+          });
         });
       });
     }
