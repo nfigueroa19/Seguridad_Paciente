@@ -75,7 +75,11 @@ button{font:inherit; cursor:pointer;}
 
 /* ---------- Layout ---------- */
 .shell{display:grid; grid-template-columns:var(--sidebar-ancho) minmax(0,1fr); min-height:100vh;}
-.main-wrap{grid-column:2; min-width:0;}
+.main-wrap{grid-column:2; min-width:0; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh;}
+.main-wrap>.content{flex:1 0 auto; width:100%;}
+/* Pie con los sellos de acreditación del hospital (imagen de Comunicaciones), en todas las secciones */
+.app-footer{background:var(--blanco); border-top:1px solid var(--borde); padding:8px 24px; display:flex; justify-content:center;}
+.app-footer img{display:block; width:100%; max-width:1000px; height:auto;}
 
 /* ---------- Sidebar ---------- */
 .sidebar{
@@ -89,8 +93,10 @@ button{font:inherit; cursor:pointer;}
 .sidebar-brand{display:flex; align-items:center; gap:12px; margin:0 6px 32px; color:var(--blanco); text-decoration:none;}
 .sidebar-brand-logo{
   display:grid; place-items:center; flex-shrink:0; width:42px; height:42px; border-radius:var(--radio-md);
-  background:var(--verde); color:var(--naranja); font-size:1.35rem; font-weight:700;
+  background:var(--blanco); padding:5px; box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
+/* El isotipo no se recolorea ni lleva efectos (manual de marca): va sobre placa blanca, sin recortarse. */
+.sidebar-brand-logo img{display:block; width:100%; height:100%; object-fit:contain;}
 .sidebar-brand-txt b{display:block; font-family:var(--fuente-titulos); font-size:1.05rem; letter-spacing:.3px;}
 .sidebar-brand-txt small{display:block; margin-top:2px; font-size:.78rem; color:var(--sidebar-tenue);}
 
@@ -120,6 +126,7 @@ button{font:inherit; cursor:pointer;}
 
 .sidebar-bottom{margin-top:auto; padding:24px 12px 0; font-size:.78rem; line-height:1.6; color:var(--sidebar-tenue);}
 .sidebar-bottom p{margin:4px 0 0;}
+.sidebar-bottom-logo{display:block; width:150px; max-width:100%; height:auto; margin:0 0 10px -4px; opacity:.95;}
 
 .sidebar-backdrop{display:none;}
 
@@ -307,6 +314,7 @@ button{font:inherit; cursor:pointer;}
   .private-label{display:none;}
 }
 @media (max-width:720px){
+  .app-footer{padding:8px 12px;}
   .shell{display:block;}
   .sidebar{transform:translateX(-100%); transition:transform .2s ease; box-shadow:15px 0 30px rgba(20,40,30,.18);}
   .shell.menu-open .sidebar{transform:none;}

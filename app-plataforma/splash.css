@@ -1,0 +1,58 @@
+/* =====================================================================
+   SUSANA SEGURA — pantalla de carga (splash)
+   Diseño propio de esta plataforma: fondo verde profundo (el de la barra lateral y el login),
+   isotipo blanco del hospital con ondas que se expanden (idea de «cuidado que protege»),
+   barra de avance con el naranja de la marca y el logo horizontal del hospital al pie.
+   Se pinta desde el primer momento y se retira al terminar de cargar (script de index.html).
+   Sin JavaScript queda oculta (solo .show la muestra), así nunca bloquea.
+   ===================================================================== */
+.splash{
+  position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  overflow:hidden; color:#fff; opacity:0; visibility:hidden;
+  background:
+    radial-gradient(60vmax 60vmax at 50% 38%, rgba(63,158,119,.45), transparent 62%),
+    linear-gradient(165deg,#1F5C41 0%,#18503A 55%,#134230 100%);
+  transition:opacity .4s ease, visibility 0s linear .4s;
+}
+.splash.show{opacity:1; visibility:visible; transition:opacity .25s ease;}
+html:has(.splash.show){overflow:hidden;}
+
+.splash-centro{position:relative; display:flex; flex-direction:column; align-items:center; padding:24px; text-align:center;}
+
+/* Isotipo con ondas */
+.splash-emblema{position:relative; display:grid; place-items:center; width:min(190px,46vw); aspect-ratio:1; margin-bottom:28px;}
+.splash-emblema::before,.splash-emblema::after{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  border:2px solid rgba(255,255,255,.35); animation:splash-onda 2.6s ease-out infinite;
+}
+.splash-emblema::after{animation-delay:1.3s;}
+.splash-emblema-fondo{
+  position:absolute; inset:8%; border-radius:50%;
+  background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.splash-isotipo{position:relative; width:64%; height:auto; animation:splash-entra .7s cubic-bezier(.2,.8,.2,1) both;}
+
+.splash-titulo{font-family:'Poppins','Inter',system-ui,sans-serif; font-size:clamp(1.5rem,5vw,2rem); font-weight:700; letter-spacing:.08em; line-height:1.1; animation:splash-sube .6s .15s ease both;}
+.splash-sub{margin-top:8px; font-size:.95rem; color:#A9CDB9; animation:splash-sube .6s .25s ease both;}
+
+/* Barra de avance indeterminada */
+.splash-barra{position:relative; width:min(220px,56vw); height:4px; margin-top:30px; border-radius:4px; background:rgba(255,255,255,.16); overflow:hidden;}
+.splash-barra::before{
+  content:""; position:absolute; top:0; bottom:0; width:40%; border-radius:4px; background:#F2994A;
+  animation:splash-barra 1.3s ease-in-out infinite;
+}
+
+/* Pie institucional */
+.splash-pie{position:absolute; left:0; right:0; bottom:max(28px,env(safe-area-inset-bottom)); display:flex; justify-content:center;}
+.splash-pie img{display:block; width:min(230px,58vw); height:auto; opacity:.92;}
+
+@keyframes splash-entra{from{opacity:0; transform:scale(.82);}to{opacity:1; transform:none;}}
+@keyframes splash-sube{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:none;}}
+@keyframes splash-onda{0%{transform:scale(.62); opacity:.9;}100%{transform:scale(1.35); opacity:0;}}
+@keyframes splash-barra{0%{left:-40%;}100%{left:100%;}}
+@media (prefers-reduced-motion:reduce){
+  .splash,.splash.show{transition:none;}
+  .splash-emblema::before,.splash-emblema::after,.splash-isotipo,.splash-titulo,.splash-sub{animation:none;}
+  .splash-barra::before{animation:none; left:30%;}
+}
+.splash .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}

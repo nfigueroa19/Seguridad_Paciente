@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Inicio · Susana Segura</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232E7D5B'/%3E%3Cpath d='M50 18 L78 30 V50 C78 68 66 82 50 88 C34 82 22 68 22 50 V30 Z' fill='%23F2994A'/%3E%3Cpath d='M38 52 L46 60 L64 40' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/logo/icono-192.png">
+<link rel="apple-touch-icon" href="./assets/logo/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./vendor/plyr/plyr.css">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./splash.css?v=logos2">
+<link rel="stylesheet" href="./styles.css?v=logos2">
 <link rel="stylesheet" href="./sesion.css">
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
@@ -25,6 +28,33 @@
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
 </head>
 <body>
+<!-- Pantalla de carga: se pinta desde el primer momento y se retira al terminar de cargar la página
+     (mínimo 1,2 s para que se lea; tope de 8 s por si algo se cuelga). Sin JavaScript queda oculta. -->
+<div class="splash" id="splash" role="status" aria-live="polite">
+  <div class="splash-centro">
+    <div class="splash-emblema" aria-hidden="true">
+      <span class="splash-emblema-fondo"></span>
+      <img class="splash-isotipo" src="./assets/logo/hslv-isotipo-blanco.webp" alt="" width="360" height="293" fetchpriority="high">
+    </div>
+    <div class="splash-titulo">SUSANA SEGURA</div>
+    <div class="splash-sub">Seguridad del Paciente</div>
+    <div class="splash-barra" aria-hidden="true"></div>
+    <span class="sr-only">Cargando…</span>
+  </div>
+  <div class="splash-pie" aria-hidden="true">
+    <img src="./assets/logo/hslv-horizontal-blanco.webp" alt="" width="900" height="224" fetchpriority="high">
+  </div>
+</div>
+<script>
+(function(){
+  var sp=document.getElementById('splash'); sp.classList.add('show');
+  var t0=Date.now(), listo=false;
+  function ocultar(){ if(listo) return; listo=true; sp.classList.remove('show'); setTimeout(function(){ sp.remove(); },500); }
+  function alCargar(){ setTimeout(ocultar, Math.max(0,1200-(Date.now()-t0))); }
+  if(document.readyState==='complete') alCargar(); else window.addEventListener('load',alCargar);
+  setTimeout(ocultar,8000);
+})();
+</script>
 <a class="skip" href="#content">Ir al contenido</a>
 
 <div class="shell">
@@ -32,7 +62,7 @@
   <!-- ================= Sidebar ================= -->
   <aside class="sidebar" id="sidebar" aria-label="Barra lateral">
     <a class="sidebar-brand" href="#inicio">
-      <span class="sidebar-brand-logo" aria-hidden="true">✚</span>
+      <span class="sidebar-brand-logo"><img src="./assets/logo/hslv-isotipo.webp" alt="Hospital Susana López de Valencia" width="420" height="342"></span>
       <span class="sidebar-brand-txt"><b data-texto="barra.marca">SUSANA SEGURA</b><small data-texto="barra.submarca">Seguridad del Paciente · HSLV</small></span>
     </a>
 
@@ -65,6 +95,7 @@
     </div>
 
     <div class="sidebar-bottom">
+      <img class="sidebar-bottom-logo" src="./assets/logo/hslv-horizontal-blanco.webp" alt="Hospital Susana López de Valencia E.S.E." width="900" height="224">
       <span data-texto="barra.acceso">🔒 Acceso privado</span>
       <p data-texto="barra.institucion">Hospital Susana López de Valencia E.S.E.</p>
     </div>
@@ -286,6 +317,8 @@
       </section>
 
     </main>
+
+    <footer class="app-footer"><img src="./assets/logo/pie-logos.webp" alt="Acreditación en Salud, ICONTEC ISO 14001, IQNET, IAMII, Hospirank, Sala Amiga de la Familia Lactante, Red Global de Hospitales Verdes y Saludables, Red Nacional para el Fomento de la Investigación" width="1716" height="194" loading="lazy" decoding="async"></footer>
   </div>
 </div>
 

@@ -36,9 +36,10 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
 .login-marca-cont{position:relative;margin:auto 0}
 .login-logo{
   display:grid;place-items:center;width:64px;height:64px;margin-bottom:22px;border-radius:18px;
-  background:var(--verde);color:var(--naranja);font-size:2rem;font-weight:700;
+  background:#fff;padding:9px;
   box-shadow:0 10px 30px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.14);
 }
+.login-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .login-marca h1{margin:0;font-family:var(--fuente-titulos);font-size:clamp(1.9rem,3.2vw,2.6rem);letter-spacing:.02em;line-height:1.1;color:#fff}
 .login-lema{margin:10px 0 34px;font-size:1.05rem;color:#A9CDB9}
 .login-lista{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -48,10 +49,11 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
   backdrop-filter:blur(2px);
 }
 .login-lista li span{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.12);font-size:1.15rem}
-.login-institucion{position:relative;margin:36px 0 0;font-size:.82rem;color:#A9CDB9}
+.login-institucion{position:relative;margin:36px 0 0}
+.login-logo-horizontal{display:block;width:min(260px,70%);height:auto}
 
 /* ---------- Panel del formulario ---------- */
-.login-panel{display:grid;place-items:center;padding:40px clamp(20px,5vw,64px);background:var(--fondo)}
+.login-panel{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:40px clamp(20px,5vw,64px);background:var(--fondo)}
 .login-tarjeta{
   width:100%;max-width:420px;padding:36px 34px 30px;background:#fff;border:1px solid var(--borde);
   border-radius:20px;box-shadow:var(--sombra-md);animation:subir .35s ease both;
@@ -96,15 +98,20 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
 .login-boton:disabled{opacity:.65;cursor:wait}
 .login-ayuda{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--borde);font-size:.8rem;color:var(--texto-suave);text-align:center}
 
+.login-logo-tarjeta{display:none;width:min(220px,70%);height:auto;margin:0 0 18px}
+.login-pie{width:100%;max-width:560px;margin-top:28px}
+.login-pie img{display:block;width:100%;height:auto}
+
 /* ---------- Pantallas pequeñas ---------- */
 @media (max-width:860px){
   .login{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .login-marca{padding:26px 24px 30px;flex-direction:row;align-items:center;gap:16px}
   .login-marca-cont{display:flex;align-items:center;gap:16px;margin:0}
-  .login-logo{width:48px;height:48px;margin:0;border-radius:14px;font-size:1.5rem}
+  .login-logo{width:48px;height:48px;margin:0;border-radius:14px;padding:6px}
   .login-marca h1{font-size:1.25rem}
   .login-lema{margin:2px 0 0;font-size:.85rem}
   .login-lista,.login-institucion,.login-escudo{display:none}
+  .login-logo-tarjeta{display:block}
   .login-panel{align-items:start;padding:28px 18px 40px}
   .login-tarjeta{padding:28px 22px 24px}
 }
