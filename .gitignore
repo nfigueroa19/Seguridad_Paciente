@@ -7,3 +7,8 @@ node_modules/
 
 # PowerPoint de los módulos descargados de R2 (insumo de herramientas/presentaciones/generar.py)
 insumos-modulos/
+
+# Listas del personal (datos personales: cédulas y nombres). Nunca al repositorio.
+PersonalHSLV*.xlsx
+/Personal*.xlsx
+/personal-unificado-*
