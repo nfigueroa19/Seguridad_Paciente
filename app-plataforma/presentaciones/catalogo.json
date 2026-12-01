@@ -45,6 +45,15 @@
   "actividades": 7
  },
  {
+  "id": "modulo-5",
+  "curso": "modulo-6-reducir-el-riesgo-de-infecciones-asociadas-a-la-ate",
+  "titulo": "Reducir el riesgo de infecciones asociadas a la atención en salud (IAAS)",
+  "descripcion": "Precauciones estándar y de aislamiento, bundles de dispositivos invasivos y limpieza del entorno, con tres juegos (ordenar los 5 momentos de la higiene de manos, memoria de aislamientos y ¿alcohol o agua y jabón?) y cinco retos con puntaje.",
+  "portada": "modulo-5/d01.webp",
+  "diapositivas": 19,
+  "actividades": 8
+ },
+ {
   "id": "modulo-6",
   "curso": "modulo-7-prevencion-de-caidas-en-pacientes",
   "titulo": "Prevención de caídas en pacientes",

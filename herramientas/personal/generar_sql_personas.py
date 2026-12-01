@@ -4,7 +4,7 @@ El SQL contiene datos personales: escríbelo FUERA del repositorio (p. ej. en un
 y bórralo después de cargarlo.
 
 Uso (desde la raíz del proyecto):
-  python -I -X utf8 herramientas/personal/generar_sql_personas.py personal-unificado-<fecha>.csv <salida.sql>
+  python -I -X utf8 herramientas/personal/generar_sql_personas.py datos-personal/personal-unificado-<fecha>.csv <salida.sql>
   npx wrangler d1 execute segpaciente-contenido --local  --file <salida.sql>   # prueba
   npx wrangler d1 execute segpaciente-contenido --remote --file <salida.sql>   # producción
 

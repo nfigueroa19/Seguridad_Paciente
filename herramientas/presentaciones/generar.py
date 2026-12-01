@@ -96,6 +96,31 @@ MODULOS = [
                     {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
     },
     {
+        'id': 'modulo-5', 'curso': 'modulo-6-reducir-el-riesgo-de-infecciones-asociadas-a-la-ate', 'pptx': 'modulo-5-iaas.pptm',
+        'portada': 1, 'macros': True,
+        'titulo': 'Reducir el riesgo de infecciones asociadas a la atención en salud (IAAS)',
+        'descripcion': 'Precauciones estándar y de aislamiento, bundles de dispositivos invasivos y limpieza del entorno, con tres juegos (ordenar los 5 momentos de la higiene de manos, memoria de aislamientos y ¿alcohol o agua y jabón?) y cinco retos con puntaje.',
+        'puntaje': [{'id': 'orden', 'nombre': 'Ordena', 'max': 5}, {'id': 'memoria', 'nombre': 'Memoria', 'max': 4},
+                    {'id': 'metodo', 'nombre': 'Método', 'max': 5}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Transcrito de las macros (Situacion, RespuestaAgua y Explicacion del módulo Interactividad del .pptm).
+        # CORRECCIÓN pedida por el hospital: en la situación 5 (guantes con talco visible) el archivo marcaba
+        # «solución alcohólica» como correcta; lo correcto es «agua y jabón» (el talco visible cuenta como suciedad).
+        # Hay que corregir también el .pptm original (RespuestaAgua y Explicacion 5); aquí ya va corregido.
+        'datos': {
+            'metodo': {'situaciones': [
+                {'t': 'Antes de tocar al paciente; las manos no están visiblemente sucias.', 'agua': False,
+                 'exp': 'Sin suciedad visible, la solución alcohólica es el método preferido.'},
+                {'t': 'Las manos tienen suciedad visible.', 'agua': True,
+                 'exp': 'Con suciedad visible se requiere lavado con agua y jabón.'},
+                {'t': 'Atención de un paciente con sospecha de infección por Clostridioides difficile.', 'agua': True,
+                 'exp': 'En Clostridioides difficile se usa agua y jabón, según las precauciones.'},
+                {'t': 'Después del contacto con el entorno del paciente, sin suciedad visible.', 'agua': False,
+                 'exp': 'Sin suciedad visible, la solución alcohólica es el método preferido.'},
+                {'t': 'Después de retirarse los guantes, con talco visible en las manos.', 'agua': True,   # corregido (el archivo decía alcohol)
+                 'exp': 'El talco visible es suciedad en las manos: se requiere lavado con agua y jabón.'}]},
+        },
+    },
+    {
         'id': 'modulo-6', 'curso': 'modulo-7-prevencion-de-caidas-en-pacientes', 'pptx': 'modulo-6-caidas.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Prevención de caídas en pacientes',
@@ -554,6 +579,9 @@ JUEGOS = [  # (juego, patrón del nombre que lo identifica, patrón de las forma
     ('candado', r'Can_P_', r'Can_'),
     ('concepto', r'Def_\d_slot', r'(Con_|Def_|Puntaje_Juego$|Boton_Reiniciar$)'),  # módulo 3: concepto -> definición
     ('clasifica', r'Con_\d', r'(Col_|Con_|Puntaje_Juego$|Boton_Reiniciar$)'),
+    ('orden', r'Ord_slot_', r'(Ord_|Puntaje_Orden$|Boton_Repetir$)'),          # módulo 5: ordenar los 5 momentos
+    ('memoria', r'Mem_[FB]_', r'(Mem_|Puntaje_Memoria$|Boton_Repetir$)'),       # módulo 5: parejas de aislamientos
+    ('metodo', r'Met_', r'(Met_|Boton_Repetir$)'),                              # módulo 5: ¿alcohol o agua y jabón?
     ('vf', r'VF_', r'(VF_|Puntaje_VF$|Boton_Reiniciar$)'),
     ('caza', r'Caz_[RS]_', r'(Caz_|Puntaje_Caza$|Boton_Reiniciar$)'),
     ('ahorcado', r'Ahc_', r'(Ahc_|Tecla_|Boton_Reiniciar$)'),
@@ -705,6 +733,20 @@ def inicial(d, datos):
         _texto(d, ['_  _  _  _'], color='#7EF09E')
     elif n == 'Can_Estado':
         _texto(d, ['🔒 Cerrado'])
+    # --- Módulo 5: ordenar los momentos, memoria de aislamientos y método de higiene de manos ---
+    elif re.fullmatch(r'Ord_\d', n):
+        d['f'] = VERDE   # el archivo se guardó con las piezas en su sitio; «Reiniciar» las deja verdes en la bandeja
+    elif n.startswith('Mem_F_'):
+        d['f'] = '#FFFFFF'
+    elif n.startswith('Mem_B_'):
+        d.pop('oculto', None)
+        d['x'], d['y'] = datos['_mem'][n.replace('Mem_B_', 'Mem_F_')]   # en el archivo las tapas quedaron corridas 15 % a la izquierda
+    elif n == 'Met_Situacion':
+        _texto(d, [datos['metodo']['situaciones'][0]['t']])
+    elif n == 'Met_Contador':
+        _texto(d, ['Situación 1 de %d' % len(datos['metodo']['situaciones'])])
+    elif n == 'Met_Retro':
+        d['oculto'] = True
     # --- Módulo 4: clasificar y verdadero o falso ---
     elif n.startswith('Con_'):
         d['f'] = VERDE
@@ -870,7 +912,14 @@ def generar_macros(mod, trabajo):
         dia = {'img': nombre, 'texto': texto}
         if d['juego']:
             dia['juego'] = d['juego']
-            dia['formas'] = [inicial(estilo_forma(d['fs'][s], W, H), datos_mod) for s in d['exportar']]
+            datos_j = datos_mod
+            if d['juego'] == 'memoria':   # posición de cada cara: la tapa se coloca exactamente encima
+                datos_j = dict(datos_mod, _mem={f['nombre']: (round(f['caja'][0] * 100, 2), round(f['caja'][1] * 100, 2))
+                                                for f in d['fs'].values() if (f['nombre'] or '').startswith('Mem_F_')})
+            dia['formas'] = [inicial(estilo_forma(d['fs'][s], W, H), datos_j) for s in d['exportar']]
+            for f in dia['formas']:
+                if f['n'] == 'Boton_Repetir':   # el módulo 5 lo llama «Repetir»; el reproductor usa un solo nombre
+                    f['n'] = 'Boton_Reiniciar'
             if d['juego'] == 'revelar':
                 for f in dia['formas']:
                     f['oculto'] = True

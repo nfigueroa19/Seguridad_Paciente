@@ -9,6 +9,7 @@ node_modules/
 insumos-modulos/
 
 # Listas del personal (datos personales: cédulas y nombres). Nunca al repositorio.
+datos-personal/
 PersonalHSLV*.xlsx
 /Personal*.xlsx
 /personal-unificado-*

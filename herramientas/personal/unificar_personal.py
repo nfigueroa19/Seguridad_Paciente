@@ -1,6 +1,6 @@
 """Unifica las listas del personal en una sola base para la tabla `personas` (Cloudflare D1).
 
-Fuentes (en la raíz del proyecto, ignoradas por git porque traen datos personales):
+Fuentes (en la carpeta datos-personal/ de la raíz, ignorada por git porque traen datos personales):
   - PersonalHSLV.xlsx                          lista de octubre 2026 (la más reciente; manda)
   - Personal Induccion2026 - <fecha>.xlsx      export de Supabase del proyecto Inducción
                                                (roster de RR. HH. de agosto + autorregistro)
@@ -34,7 +34,8 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 HOY = datetime.date.today().isoformat()
-SALIDA = f"personal-unificado-{HOY}"
+CARPETA = "datos-personal/"   # fuentes y salidas (carpeta ignorada por git)
+SALIDA = f"{CARPETA}personal-unificado-{HOY}"
 COLS = ["cedula", "nombre", "area", "cargo", "perfil", "proceso", "entidad"]
 
 # Opciones de la lista desplegable del registro. Las valida Seguridad del Paciente.
@@ -116,8 +117,8 @@ class Catalogo:
 
 
 def main():
-    oct_ = leer("PersonalHSLV.xlsx")
-    exports = sorted(glob.glob("Personal Induccion2026 - *.xlsx"))
+    oct_ = leer(CARPETA + "PersonalHSLV.xlsx")
+    exports = sorted(glob.glob(CARPETA + "Personal Induccion2026 - *.xlsx"))
     if not exports:
         sys.exit("No se encontró el export de Supabase (Personal Induccion2026 - <fecha>.xlsx).")
     sup = leer(exports[-1])

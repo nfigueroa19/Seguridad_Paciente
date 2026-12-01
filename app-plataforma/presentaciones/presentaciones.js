@@ -432,6 +432,9 @@
     candado: /^Can_(P_\d|O_[AB]|K_\d|Borrar)$/,
     clasifica: /^(Col_|Con_|Boton_Reiniciar$)/,
     concepto: /^(Con_\d|Def_\d(_slot|_txt)?|Boton_Reiniciar$)/,
+    orden: /^(Ord_\d|Boton_Reiniciar$)/,
+    memoria: /^(Mem_B_|Boton_Reiniciar$)/,
+    metodo: /^(Met_(Alcohol|Agua)|Boton_Reiniciar$)/,
     vf: /^(VF_|Boton_Reiniciar$)/,
     caza: /^(Caz_[RS]_\d|Boton_Reiniciar$)/,
     ahorcado: /^(Tecla_\d+|Ahc_Siguiente)$/,
@@ -983,6 +986,109 @@
             borde('Def_' + i, COLOR.naranja, 4); defElegida = i;
             anunciar('Elegiste la definición: ' + defTexto(i) + '. Ahora elige su concepto.');
           });
+        });
+      });
+    }
+
+    /* --- Módulo 5, juego 1: ordena los 5 momentos de la higiene de manos (clic en orden, del 1 al 5) --- */
+    else if (juego === 'orden') {
+      var sigO = 1, ocupadoO = false, falloO = {};
+      nombres(/^Ord_\d$/).forEach(function (n) {
+        F[n].el.classList.add('pi-mueve');
+        clic(n, function (el) {
+          var paso = Number(n.charAt(4)), c = F[n], slot = F['Ord_slot_' + paso];
+          if (ocupadoO || c.ubicada) return;
+          if (paso === sigO) {
+            if (slot) {   // se coloca en su casilla, pegada abajo (como la macro: 0,08 in sobre el borde inferior)
+              el.style.left = (slot.f.x + (slot.f.w - c.f.w) / 2) + '%';
+              el.style.top = (slot.f.y + slot.f.h - c.f.h - 1.07) + '%';
+            }
+            c.ubicada = true; el.disabled = true;
+            fondo_(n, COLOR.lima); tinta(n, '#203728'); el.classList.add('pi-ok'); marca(el, true);
+            anunciar('¡Correcto! Momento ' + paso + ': ' + textoPlano(c.f) + '.');
+            sigO++;
+            if (paso === 5) {
+              var ptsO = [1, 2, 3, 4, 5].filter(function (k) { return !falloO[k]; }).length;
+              guardar('orden', ptsO);
+              texto('Puntaje_Orden', '¡Terminaste! Acertaste ' + ptsO + ' de 5 al primer intento'); ver('Puntaje_Orden', true);
+              anunciar('Terminaste. Acertaste ' + ptsO + ' de 5 al primer intento.');
+              terminadoJuego = true; terminar();
+            }
+          } else {   // paso equivocado: parpadea en rojo y el paso que tocaba ya no suma
+            falloO[sigO] = true; ocupadoO = true;
+            fondo_(n, COLOR.rojo); el.classList.add('pi-mal'); marca(el, false);
+            anunciar('Incorrecto. Ese no es el momento ' + sigO + '.');
+            espera(function () {
+              el.classList.remove('pi-mal'); var m = el.querySelector('.pi-marca'); if (m) m.remove();
+              fondo_(n, COLOR.verde); ocupadoO = false;
+            }, 700);
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 5, juego 2: memoria de aislamientos (4 parejas; cada error resta un punto) --- */
+    else if (juego === 'memoria') {
+      var selM = null, parejasM = 0, erroresM = 0, ocupadoM = false;
+      var cara = function (n) { return 'Mem_F_' + n.slice(6); };
+      nombres(/^Mem_B_/).forEach(function (n) {
+        F[n].el.setAttribute('aria-label', 'Carta tapada');
+        clic(n, function () {
+          if (ocupadoM || selM === n) return;
+          ver(n, false);   // destapa la carta
+          anunciar('Carta: ' + textoPlano(F[cara(n)].f));
+          if (!selM) { selM = n; return; }
+          var a = selM, b = n;
+          selM = null;
+          if (a.charAt(6) === b.charAt(6)) {   // misma pareja (el número que sigue a Mem_B_)
+            fondo_(cara(a), COLOR.palido); fondo_(cara(b), COLOR.palido);
+            parejasM++;
+            anunciar('¡Pareja! ' + textoPlano(F[cara(a)].f) + ' con ' + textoPlano(F[cara(b)].f) + '.');
+            if (parejasM >= 4) {
+              var ptsM = Math.max(0, 4 - erroresM);
+              guardar('memoria', ptsM);
+              texto('Puntaje_Memoria', '¡Encontraste las 4 parejas!  Errores: ' + erroresM + '  ·  Puntaje: ' + ptsM + ' de 4'); ver('Puntaje_Memoria', true);
+              anunciar('Encontraste las 4 parejas. Errores: ' + erroresM + '. Puntaje: ' + ptsM + ' de 4.');
+              terminadoJuego = true; terminar();
+            }
+          } else {   // no es pareja: se muestran en rojo y se vuelven a tapar
+            erroresM++; ocupadoM = true;
+            fondo_(cara(a), COLOR.rosa); fondo_(cara(b), COLOR.rosa);
+            anunciar('No es pareja. Vuelve a intentarlo.');
+            espera(function () {
+              fondo_(cara(a), COLOR.blanco); fondo_(cara(b), COLOR.blanco);
+              ver(a, true); ver(b, true); ocupadoM = false;
+            }, 1200);
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 5, juego 3: ¿alcohol o agua y jabón? (5 situaciones) --- */
+    else if (juego === 'metodo') {
+      var sitM = pres.datos.metodo.situaciones, im = 1, ptsT = 0, ocupadoT = false;
+      [['Met_Alcohol', false], ['Met_Agua', true]].forEach(function (par) {
+        clic(par[0], function () {
+          if (ocupadoT || im > sitM.length) return;
+          var s = sitM[im - 1], ok = par[1] === s.agua;
+          if (ok) ptsT++;
+          var msg = (ok ? '¡Correcto! ' : 'Incorrecto. ') + s.exp;
+          fondo_('Met_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Met_Retro', msg); ver('Met_Retro', true);
+          anunciar(msg);
+          ocupadoT = true;
+          espera(function () {
+            im++;
+            if (im <= sitM.length) {
+              texto('Met_Situacion', sitM[im - 1].t); texto('Met_Contador', 'Situación ' + im + ' de ' + sitM.length);
+              anunciar('Situación ' + im + ' de ' + sitM.length + '. ' + sitM[im - 1].t);
+            } else {
+              texto('Met_Situacion', '¡Terminaste! Acertaste ' + ptsT + ' de ' + sitM.length); texto('Met_Contador', 'Juego terminado');
+              anunciar('Juego terminado. Acertaste ' + ptsT + ' de ' + sitM.length + '.');
+              guardar('metodo', ptsT); terminadoJuego = true; terminar();
+            }
+            ver('Met_Retro', false);
+            ocupadoT = false;
+          }, 2200);
         });
       });
     }
