@@ -999,8 +999,8 @@
     interruptor.textContent = editando ? '✏️ Edición activada' : '✏️ Edición desactivada';
     interruptor.setAttribute('aria-pressed', String(editando));
   }
-  var barra = h('div', { id: 'ss-barra', role: 'toolbar', 'aria-label': 'Herramientas de edición' }, interruptor,
-    esAdmin ? h('button', { type: 'button', class: 'ss-boton-barra', onclick: modalUsuarios }, '👥 Usuarios') : null);
+  var barra = h('div', { id: 'ss-barra', role: 'toolbar', 'aria-label': 'Herramientas de edición' }, interruptor);
+  // El botón «Usuarios» se quitó: los roles admin y editor no se cambian desde la interfaz (solo en la base de datos).
   var destino = document.querySelector('.topbar-right');
   if (destino) destino.insertBefore(barra, destino.firstChild);
   else { document.body.append(barra); document.body.classList.add('ss-con-barra'); }

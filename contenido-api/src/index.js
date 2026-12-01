@@ -194,7 +194,7 @@ async function registrar(request, env) {
 
   const grupoId = Number(d.grupo_id);
   const [persona, cuenta, grupo] = await env.DB.batch([
-    env.DB.prepare('SELECT cedula FROM personas WHERE cedula = ?').bind(cedula),
+    env.DB.prepare('SELECT cedula, rol_inicial FROM personas WHERE cedula = ?').bind(cedula),
     env.DB.prepare('SELECT id FROM usuarios WHERE usuario = ?').bind(cedula),
     env.DB.prepare('SELECT id FROM grupos WHERE id = ?').bind(Number.isInteger(grupoId) ? grupoId : -1),
   ]);
@@ -202,11 +202,12 @@ async function registrar(request, env) {
   if (cuenta.results[0]) return error(409, 'Esa cédula ya tiene cuenta. Ingresa con tu clave.');
   if (!grupo.results[0]) return error(400, 'Elige tu perfil.');
 
+  const rol = ROLES.includes(persona.results[0].rol_inicial) ? persona.results[0].rol_inicial : 'usuario';
   const { sal, hash } = await nuevaClave(d.clave);
   // El id de la cuenta nueva se resuelve dentro de la misma transacción.
   const token = aHex(crypto.getRandomValues(new Uint8Array(32)));
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO usuarios (usuario, clave_hash, clave_sal, rol, grupo_id) VALUES (?, ?, ?, 'usuario', ?)`).bind(cedula, hash, sal, grupoId),
+    env.DB.prepare(`INSERT INTO usuarios (usuario, clave_hash, clave_sal, rol, grupo_id) VALUES (?, ?, ?, ?, ?)`).bind(cedula, hash, sal, rol, grupoId),
     env.DB.prepare(`DELETE FROM sesiones WHERE expira <= datetime('now')`), // SQLITE: datetime
     env.DB.prepare(`INSERT INTO sesiones (token_hash, usuario_id, expira) SELECT ?, id, datetime('now', '+${SESION_HORAS} hours') FROM usuarios WHERE usuario = ?`)
       .bind(await sha256Hex(token), cedula),
