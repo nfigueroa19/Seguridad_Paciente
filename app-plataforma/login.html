@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./login.css?v=logos3">
+<link rel="stylesheet" href="./login.css?v=cedula2">
 <script src="./login.js" defer></script>
 </head>
 <body>
@@ -41,9 +41,8 @@
     <div class="login-tarjeta">
       <div class="login-cabecera">
         <img class="login-logo-tarjeta" src="./assets/logo/hslv-horizontal.webp" alt="Hospital Susana López de Valencia E.S.E." width="900" height="224">
-        <span class="login-etiqueta">🔒 Acceso privado</span>
         <h2>Bienvenido/a</h2>
-        <p>Ingresa con tu usuario y clave para continuar.</p>
+        <p id="subtitulo">Escribe tu usuario para continuar.</p>
       </div>
 
       <form id="f-login" novalidate>
@@ -55,21 +54,38 @@
           </div>
         </div>
 
-        <div class="campo">
-          <label for="clave">Clave</label>
+        <!-- Aparece cuando se valida la cédula -->
+        <div class="login-persona" id="persona" hidden>
+          <strong id="persona-nombre"></strong>
+          <span id="persona-proceso"></span>
+          <button class="login-cambiar" type="button" id="cambiar">No soy yo</button>
+        </div>
+
+        <div class="campo" id="campo-grupo" hidden>
+          <label for="grupo">Tu perfil en el hospital</label>
+          <div class="entrada entrada-select">
+            <span class="entrada-icono" aria-hidden="true">🩺</span>
+            <select id="grupo" name="grupo"></select>
+          </div>
+          <p class="campo-nota">Así te mostramos los cursos que te corresponden.</p>
+        </div>
+
+        <div class="campo" id="campo-clave" hidden>
+          <label for="clave" id="etiqueta-clave">Clave</label>
           <div class="entrada">
             <span class="entrada-icono" aria-hidden="true">🔑</span>
             <input id="clave" name="clave" type="password" autocomplete="current-password" required>
             <button class="ver-clave" type="button" id="ver-clave" aria-label="Mostrar la clave" aria-pressed="false">Ver</button>
           </div>
+          <p class="campo-nota" id="nota-clave" hidden></p>
         </div>
 
         <p class="login-error" id="error" role="alert" hidden></p>
 
-        <button class="login-boton" type="submit" id="entrar">Entrar</button>
+        <button class="login-boton" type="submit" id="entrar">Continuar</button>
       </form>
 
-      <p class="login-ayuda">¿Olvidaste tu clave o no tienes usuario? Solicítalo al equipo administrador de la plataforma.</p>
+      <p class="login-ayuda">¿Olvidaste tu clave o tienes problemas para ingresar? Escribe al equipo de Seguridad del Paciente.</p>
     </div>
     <footer class="login-pie"><img src="./assets/logo/pie-logos.webp" alt="Acreditación en Salud, ICONTEC ISO 14001, IQNET, IAMII, Hospirank, Sala Amiga de la Familia Lactante, Red Global de Hospitales Verdes y Saludables, Red Nacional para el Fomento de la Investigación" width="1716" height="194" loading="lazy" decoding="async"></footer>
   </section>

@@ -17,7 +17,9 @@ const PBKDF2_ITERACIONES = 100000; // máximo que permite Workers
 const MAX_FALLOS = 5;              // intentos de login fallidos por usuario cada 15 min
 const ROLES = ['admin', 'editor', 'usuario']; // usuario = personal que solo consulta
 const RE_USUARIO = /^[a-z0-9_]{3,32}$/;
-const MAX_LOTE = 10;               // usuarios por solicitud en la importación
+const MAX_CONSULTAS_IP = 40;       // verificaciones de cédula y registros sin sesión por IP cada 15 min
+const CLAVE_MIN_PERSONAL = 10;     // largo mínimo de la clave al registrarse (por confirmar con el usuario)
+const MAX_LOTE = 10;              // usuarios por solicitud en la importación
 
 /* ---------- Utilidades ---------- */
 function json(datos, estado = 200, cabeceras = {}) {
@@ -127,15 +129,91 @@ async function login(request, env) {
     return error(401, 'Usuario o clave incorrectos.');
   }
 
+  return await abrirSesion(env, fila.id, usuario, 'ingreso');
+}
+
+async function abrirSesion(env, usuarioId, referencia, accion) {
   const token = aHex(crypto.getRandomValues(new Uint8Array(32)));
   await env.DB.batch([
     env.DB.prepare(`DELETE FROM sesiones WHERE expira <= datetime('now')`), // SQLITE: datetime
     env.DB.prepare(`INSERT INTO sesiones (token_hash, usuario_id, expira) VALUES (?, ?, datetime('now', '+${SESION_HORAS} hours'))`)
-      .bind(await sha256Hex(token), fila.id),
-    stmtAuditoria(env, fila.id, 'ingreso', 'sesion', usuario, null),
+      .bind(await sha256Hex(token), usuarioId),
+    stmtAuditoria(env, usuarioId, accion, 'sesion', referencia, null),
   ]);
   const cookie = `sid=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESION_HORAS * 3600}`;
   return json({ ok: true }, 200, { 'set-cookie': cookie });
+}
+
+/* ---------- Registro por cédula (sin sesión) ---------- */
+// Una cédula escrita con puntos o espacios se normaliza a solo dígitos; cualquier otro usuario (admin, editor) pasa tal cual.
+const normalizarUsuario = (t) => {
+  const u = t.trim().toLowerCase();
+  return /^[\d.\s]+$/.test(u) ? u.replace(/\D/g, '') : u;
+};
+
+// Limita las consultas sin sesión por dirección IP (cada una deja una fila en auditoria).
+async function demasiadasConsultas(request, env, accion) {
+  const ip = request.headers.get('cf-connecting-ip') || 'local';
+  const r = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM auditoria WHERE accion = ? AND referencia = ? AND fecha > datetime('now', '-15 minutes')`, // SQLITE: datetime
+  ).bind(accion, ip).first();
+  if (r.n >= MAX_CONSULTAS_IP) return true;
+  await auditar(env, null, accion, 'sesion', ip, null);
+  return false;
+}
+
+// Paso 1 del ingreso: ¿la cédula/usuario tiene cuenta (pedir clave) o está en la lista del personal sin cuenta (pedir grupo y crear clave)?
+async function verificarAcceso(request, env) {
+  const d = await leerJson(request);
+  if (!d || !cadena(d.usuario, 64, 1)) return error(400, 'Escribe tu cédula o usuario.');
+  if (await demasiadasConsultas(request, env, 'verificacion')) return error(429, 'Demasiados intentos. Espera unos minutos.');
+  const usuario = normalizarUsuario(d.usuario);
+
+  const [cuenta, persona] = await env.DB.batch([
+    env.DB.prepare('SELECT id FROM usuarios WHERE usuario = ?').bind(usuario),
+    env.DB.prepare('SELECT nombre, proceso FROM personas WHERE cedula = ?').bind(usuario),
+  ]);
+  const p = persona.results[0] || null;
+  const datos = p ? { nombre: p.nombre, proceso: p.proceso } : {};
+  if (cuenta.results[0]) return json({ estado: 'registrado', ...datos });
+  if (!p) {
+    return error(404, /^\d+$/.test(usuario)
+      ? 'Tu cédula no está en la lista del personal. Comunícate con Seguridad del Paciente.'
+      : 'No encontramos ese usuario. Revísalo o comunícate con Seguridad del Paciente.');
+  }
+  const { results: grupos } = await env.DB.prepare('SELECT id, nombre FROM grupos ORDER BY orden, id').all();
+  return json({ estado: 'nuevo', ...datos, grupos, clave_min: CLAVE_MIN_PERSONAL });
+}
+
+async function registrar(request, env) {
+  const d = await leerJson(request);
+  if (!d || !cadena(d.cedula, 64, 1) || !cadena(d.clave, 200, 1)) return error(400, 'Faltan datos para el registro.');
+  if (await demasiadasConsultas(request, env, 'registro_intento')) return error(429, 'Demasiados intentos. Espera unos minutos.');
+  const cedula = normalizarUsuario(d.cedula);
+  if (d.clave.length < CLAVE_MIN_PERSONAL) return error(400, `La clave debe tener al menos ${CLAVE_MIN_PERSONAL} caracteres.`);
+
+  const grupoId = Number(d.grupo_id);
+  const [persona, cuenta, grupo] = await env.DB.batch([
+    env.DB.prepare('SELECT cedula FROM personas WHERE cedula = ?').bind(cedula),
+    env.DB.prepare('SELECT id FROM usuarios WHERE usuario = ?').bind(cedula),
+    env.DB.prepare('SELECT id FROM grupos WHERE id = ?').bind(Number.isInteger(grupoId) ? grupoId : -1),
+  ]);
+  if (!persona.results[0]) return error(404, 'Tu cédula no está en la lista del personal. Comunícate con Seguridad del Paciente.');
+  if (cuenta.results[0]) return error(409, 'Esa cédula ya tiene cuenta. Ingresa con tu clave.');
+  if (!grupo.results[0]) return error(400, 'Elige tu perfil.');
+
+  const { sal, hash } = await nuevaClave(d.clave);
+  // El id de la cuenta nueva se resuelve dentro de la misma transacción.
+  const token = aHex(crypto.getRandomValues(new Uint8Array(32)));
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO usuarios (usuario, clave_hash, clave_sal, rol, grupo_id) VALUES (?, ?, ?, 'usuario', ?)`).bind(cedula, hash, sal, grupoId),
+    env.DB.prepare(`DELETE FROM sesiones WHERE expira <= datetime('now')`), // SQLITE: datetime
+    env.DB.prepare(`INSERT INTO sesiones (token_hash, usuario_id, expira) SELECT ?, id, datetime('now', '+${SESION_HORAS} hours') FROM usuarios WHERE usuario = ?`)
+      .bind(await sha256Hex(token), cedula),
+    env.DB.prepare(`INSERT INTO auditoria (usuario_id, accion, entidad, referencia, detalle) SELECT id, 'registro', 'usuario', ?, NULL FROM usuarios WHERE usuario = ?`).bind(cedula, cedula),
+  ]);
+  const cookie = `sid=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESION_HORAS * 3600}`;
+  return json({ ok: true }, 201, { 'set-cookie': cookie });
 }
 
 async function logout(request, env) {
@@ -1008,6 +1086,8 @@ export default {
       if (escritura && !origenValido(request)) return error(403, 'Origen no permitido.');
       if (recurso === 'login' && request.method === 'POST') return await login(request, env);
       if (recurso === 'logout' && request.method === 'POST') return await logout(request, env);
+      if (recurso === 'verificar' && request.method === 'POST') return await verificarAcceso(request, env);
+      if (recurso === 'registro' && request.method === 'POST') return await registrar(request, env);
 
       // Todo lo demás exige sesión (cualquier rol).
       const usuario = await usuarioActual(request, env);
