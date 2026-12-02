@@ -202,10 +202,14 @@
             art.classList.add('ss-oculta');
             art.prepend(h('span', { class: 'ss-insignia' }, 'Oculta'));
           }
-          art.append(lapizFijo('Editar tarjeta', function () { if (!hayAbierta()) armarTarjeta(art, t, zona); }));
+          art.append(lapizFijo('Editar tarjeta', function () {
+            if (zona === 'conoce') formularioConoce(t, zona);   // como en los cursos: ventana con los datos de la tarjeta
+            else if (!hayAbierta()) armarTarjeta(art, t, zona);
+          }));
           return art;
         });
         hijos.push(h('button', { type: 'button', class: 'ss-agregar', onclick: function (ev) {
+          if (zona === 'conoce') return formularioConoce(null, zona);
           if (hayAbierta()) return;
           var boceto = h('article', { class: 'module-card ss-editable' });
           ev.currentTarget.before(boceto);
@@ -222,6 +226,60 @@
 
   function refrescarTarjetas() {
     return (editando ? pintarTarjetasEdicion() : C.cargar()).catch(function (e) { avisar(e.message, false); });
+  }
+
+  // «Conoce»: igual que los cursos, el lápiz abre una ventana con título, orden, etc. El texto largo se
+  // edita dentro de la tarjeta (Ver más → Editar texto).
+  function formularioConoce(tarjeta, zonaInicial) {
+    var nueva = !tarjeta;
+    var t = tarjeta || { zona: zonaInicial, orden: 0, icono: '', titulo: '', texto: '', boton: '', enlace: '', publicado: true };
+    if (nueva) t.orden = (document.querySelectorAll('[data-zona="' + zonaInicial + '"] .module-card').length) + 1;
+    var m = modal(nueva ? 'Nueva tarjeta' : 'Editar tarjeta', 'ss-chico');
+    var tituloPlano = Rico.aTexto(t.titulo);
+    var icono = h('input', { value: t.icono || '', maxlength: 16, placeholder: '🔎' });
+    var titulo = h('input', { value: tituloPlano, maxlength: 200, required: true });
+    var boton = h('input', { value: t.boton || '', maxlength: 60 });
+    var enlace = h('input', { value: t.enlace || '', maxlength: 500, list: 'ss-secciones', placeholder: '#conoce o https://…' });
+    var orden = h('input', { type: 'number', value: String(t.orden) });
+    var zona = h('select', {}, zonas.map(function (z) { return h('option', { value: z.zona }, z.nombre); })); zona.value = t.zona;
+    var publicado = h('input', { type: 'checkbox' }); publicado.checked = t.publicado;
+    var guardar = h('button', { class: 'btn', type: 'submit' }, 'Guardar');
+    var botones = h('div', { class: 'ss-fila' }, guardar,
+      h('button', { class: 'btn btn-outline', type: 'button', onclick: m.cerrar }, 'Cancelar'),
+      nueva ? null : h('button', { class: 'btn btn-peligro ss-derecha', type: 'button', onclick: function (e) {
+        if (!confirm('¿Borrar la tarjeta «' + tituloPlano + '»? No se puede deshacer.\n(Si solo quieres quitarla de la vista, desmarca «Visible».)')) return;
+        accion(e.target, function () {
+          return api('DELETE', 'admin/tarjetas/' + t.id).then(function () { m.cerrar(); avisar('Tarjeta borrada.'); return refrescarTarjetas(); });
+        });
+      } }, 'Borrar tarjeta'));
+    var form = h('form', {},
+      h('datalist', { id: 'ss-secciones' }, SECCIONES.map(function (s) { return h('option', { value: s }); })),
+      h('div', { class: 'ss-cols' }, h('label', {}, 'Icono', icono), h('label', {}, h('span', {}, 'Orden ', h('small', {}, '(1 va primero)')), orden)),
+      h('label', {}, 'Título', titulo),
+      h('label', {}, h('span', {}, 'Texto del botón ', h('small', {}, '(opcional)')), boton),
+      h('label', {}, 'El botón lleva a', enlace),
+      h('label', {}, 'Dónde aparece', zona),
+      h('label', { class: 'ss-check' }, publicado, 'Visible para todo el personal'),
+      h('p', { class: 'ss-nota' }, nueva ? 'Guarda la tarjeta y ábrela con «Ver más» para escribir su texto.'
+        : 'El texto se edita dentro de la tarjeta: ábrela con «Ver más» y pulsa «Editar texto».'),
+      botones);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var nuevoTitulo = titulo.value.trim();
+      if (!nuevoTitulo) return avisar('La tarjeta necesita un título.', false);
+      var cuerpo = {
+        zona: zona.value, icono: icono.value.trim(),
+        titulo: nuevoTitulo === tituloPlano.trim() ? t.titulo : nuevoTitulo,   // sin cambios: se conserva el formato original
+        texto: t.texto, boton: boton.value.trim(), enlace: enlace.value.trim(),
+        orden: parseInt(orden.value, 10) || 0, publicado: publicado.checked
+      };
+      accion(guardar, function () {
+        var p = nueva ? api('POST', 'admin/tarjetas', cuerpo) : api('PUT', 'admin/tarjetas/' + t.id, cuerpo);
+        return p.then(function () { m.cerrar(); avisar('Tarjeta guardada.'); return refrescarTarjetas(); });
+      });
+    });
+    m.cuerpo.append(form);
+    titulo.focus();
   }
 
   // Edita la tarjeta en su propio lugar: título, texto y botón se escriben sobre la tarjeta;
