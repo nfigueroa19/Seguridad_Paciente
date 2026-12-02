@@ -201,6 +201,7 @@ button{font:inherit; cursor:pointer;}
 /* «Conoce»: tarjeta larga = solo el comienzo del texto, difuminado, con «Ver más» */
 .module-card .module-card-previa{flex-grow:0; max-height:11.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 65%,transparent); mask-image:linear-gradient(#000 65%,transparent);}
 .conoce-detalle{display:grid; gap:14px;}
+.conoce-detalle[hidden]{display:none;}
 .conoce-detalle h2{margin:0; font-size:1.35rem; outline:none;}
 .conoce-detalle .module-card-texto{font-size:.95rem; line-height:1.6;}
 .conoce-detalle .module-card-texto p{margin:0 0 12px;}
