@@ -352,62 +352,78 @@
     enfocar(titulo, false);
   }
 
-  /* ---------- Texto de una tarjeta de «Conoce»: se edita dentro de su detalle ---------- */
+  /* ---------- Texto de una tarjeta de «Conoce»: con la edición activada se edita dentro de su detalle ---------- */
+  // Como en los cursos: el texto queda editable en su sitio y una barra inferior guarda, descarta, oculta o borra.
   var detalleConoce = document.getElementById('conoce-detalle');
   var textoDetalle = document.getElementById('conoce-detalle-texto');
   var barraDetalle = null;
+  var tarjetaDetalle = null;   // tarjeta abierta en el detalle (null en la lista)
+  var cambioEnDetalle = false; // al volver a la lista hay que repintarla
 
-  function cerrarBarraDetalle() { if (barraDetalle) { barraDetalle.remove(); barraDetalle = null; } }
+  function cerrarDetalleEdicion() {
+    if (!barraDetalle) return;
+    F.desactivar(textoDetalle);
+    textoDetalle.classList.remove('ss-campo');
+    textoDetalle.removeAttribute('data-ph');
+    barraDetalle.remove();
+    barraDetalle = null;
+    document.body.classList.remove('ss-curso-editando');
+  }
 
-  function editarTextoDetalle(t) {
-    if (hayAbierta()) return;
-    cerrarBarraDetalle();
+  function editarDetalleEnLugar(t) {
+    cerrarDetalleEdicion();
     Rico.poner(textoDetalle, t.texto);
     textoDetalle.classList.add('ss-campo');
-    textoDetalle.setAttribute('data-ph', 'Texto de la tarjeta');
+    textoDetalle.setAttribute('data-ph', 'Escribe el texto de la tarjeta');
     F.activar(textoDetalle, {});
-    function terminar(guardado) {
-      F.desactivar(textoDetalle);
-      textoDetalle.classList.remove('ss-campo');
-      textoDetalle.removeAttribute('data-ph');
-      Rico.poner(textoDetalle, guardado == null ? t.texto : guardado);
-      abierta = null;
-      mostrarBarraDetalle(t);
-    }
-    var guardar = h('button', { class: 'btn btn-sm', type: 'button' }, 'Guardar');
-    var cancelar = h('button', { class: 'btn btn-outline btn-sm', type: 'button' }, 'Cancelar');
-    cerrarBarraDetalle();
-    barraDetalle = h('div', { class: 'ss-fila' }, guardar, cancelar);
-    textoDetalle.after(barraDetalle);
-    cancelar.addEventListener('click', function () { terminar(null); });
+
+    var guardar = h('button', { type: 'button', class: 'ss-mb-guardar' }, 'Guardar tarjeta');
+    var descartar = h('button', { type: 'button' }, 'Descartar cambios');
+    var visible = h('input', { type: 'checkbox' }); visible.checked = !!t.publicado;
+    var borrar = h('button', { type: 'button', class: 'ss-mb-peligro' }, 'Borrar tarjeta');
+    barraDetalle = h('div', { class: 'ss-minibarra ss-barra-curso', role: 'group', 'aria-label': 'Guardar la tarjeta' },
+      guardar, descartar, h('label', { class: 'ss-mb-check' }, visible, 'Visible'), borrar);
+    document.body.append(barraDetalle);
+    document.body.classList.add('ss-curso-editando');
+
+    descartar.addEventListener('click', function () {
+      Rico.poner(textoDetalle, t.texto);
+      visible.checked = !!t.publicado;
+      avisar('Cambios descartados.');
+    });
     guardar.addEventListener('click', function () {
       var nuevo = F.valor(textoDetalle);
-      var cuerpo = { zona: t.zona, icono: t.icono || '', titulo: t.titulo, texto: nuevo, boton: t.boton || '', enlace: t.enlace || '', orden: t.orden || 0, publicado: !!t.publicado };
+      var cuerpo = { zona: t.zona, icono: t.icono || '', titulo: t.titulo, texto: nuevo, boton: t.boton || '', enlace: t.enlace || '', orden: t.orden || 0, publicado: visible.checked };
       accion(guardar, function () {
         return api('PUT', 'admin/tarjetas/' + t.id, cuerpo).then(function () {
-          t.texto = nuevo;
-          avisar('Texto guardado.');
-          terminar(nuevo);
+          t.texto = nuevo; t.publicado = cuerpo.publicado;
+          cambioEnDetalle = true;
+          Rico.poner(textoDetalle, nuevo);
+          avisar('Tarjeta guardada.');
         });
       });
     });
-    abierta = { detalle: true, foco: function () { textoDetalle.focus(); } };
-    enfocar(textoDetalle, false);
-  }
-
-  function mostrarBarraDetalle(t) {
-    cerrarBarraDetalle();
-    barraDetalle = h('div', { class: 'ss-fila' },
-      h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { editarTextoDetalle(t); } }, '✏️ Editar texto'),
-      h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { formularioConoce(t, t.zona, false); } }, '⚙️ Más opciones'));
-    textoDetalle.after(barraDetalle);
+    borrar.addEventListener('click', function () {
+      if (!confirm('¿Borrar la tarjeta «' + Rico.aTexto(t.titulo) + '»? No se puede deshacer.\n(Si solo quieres quitarla de la vista, desmarca «Visible».)')) return;
+      accion(borrar, function () {
+        return api('DELETE', 'admin/tarjetas/' + t.id).then(function () {
+          cerrarDetalleEdicion();
+          cambioEnDetalle = true;
+          avisar('Tarjeta borrada.');
+          location.replace('#conoce');
+        });
+      });
+    });
   }
 
   document.addEventListener('conoce-detalle', function (ev) {
-    cerrarBarraDetalle();
-    if (abierta && abierta.detalle) abierta = null;
-    var t = ev.detail && ev.detail.tarjeta;
-    if (editando && t && detalleConoce && !detalleConoce.hidden) mostrarBarraDetalle(t);
+    cerrarDetalleEdicion();
+    tarjetaDetalle = (ev.detail && ev.detail.tarjeta) || null;
+    if (!tarjetaDetalle) {
+      if (cambioEnDetalle && editando) { cambioEnDetalle = false; refrescarTarjetas(); }
+      return;
+    }
+    if (editando && detalleConoce && !detalleConoce.hidden) editarDetalleEnLugar(tarjetaDetalle);
   });
 
   /* =================== Cursos =================== */
@@ -1144,6 +1160,9 @@
     document.body.classList.toggle('ss-editando', editando);
     pintarInterruptor();
     if (!editando) lapiz.hidden = true;
+    // El detalle de Conoce que esté abierto pasa a editable (o deja de serlo) al cambiar el interruptor.
+    if (editando && tarjetaDetalle && detalleConoce && !detalleConoce.hidden) editarDetalleEnLugar(tarjetaDetalle);
+    else cerrarDetalleEdicion();
     refrescarTarjetas();
     pintarCursosExtra();
   }
