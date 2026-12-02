@@ -202,8 +202,9 @@
     var guardar = h('button', { type: 'button', class: 'btn btn-sm', disabled: true }, 'Guardar cursos');
     var filas = p.catalogo.map(function (c) {
       var caja = h('input', { type: 'checkbox' });
-      caja.checked = c.obligatorio || asignados.indexOf(c.id) >= 0;
-      caja.disabled = c.obligatorio;
+      var porGrupo = (p.porGrupo || []).indexOf(c.id) >= 0;
+      caja.checked = c.obligatorio || porGrupo || asignados.indexOf(c.id) >= 0;
+      caja.disabled = c.obligatorio || porGrupo;
       caja.addEventListener('change', function () {
         var i = elegidos.indexOf(c.id);
         if (caja.checked && i < 0) elegidos.push(c.id);
@@ -211,7 +212,7 @@
         guardar.disabled = elegidos.slice().sort().join('|') === asignados.slice().sort().join('|');
       });
       return h('label', { class: 'ss-curso-op' }, caja, h('span', {}, c.titulo),
-        c.obligatorio ? h('small', { class: 'ss-etq' }, 'Obligatorio para todos') : null,
+        c.obligatorio ? h('small', { class: 'ss-etq' }, 'Obligatorio para todos') : (porGrupo ? h('small', { class: 'ss-etq' }, 'Por su grupo' + (p.grupo ? ': ' + p.grupo : '')) : null),
         c.publicado ? null : h('small', { class: 'ss-etq ss-etq-gris' }, 'Oculto'));
     });
     guardar.addEventListener('click', function () {

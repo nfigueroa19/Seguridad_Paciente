@@ -229,7 +229,11 @@ async function listarCursos(env, soloPublicados, usuarioId = null) {
   const donde = [];
   const args = [];
   if (soloPublicados) donde.push('publicado = 1');
-  if (usuarioId != null) { donde.push('(obligatorio = 1 OR id IN (SELECT curso_id FROM curso_asignaciones WHERE usuario_id = ?))'); args.push(usuarioId); }
+  if (usuarioId != null) {
+    donde.push(`(obligatorio = 1 OR id IN (SELECT curso_id FROM curso_asignaciones WHERE usuario_id = ?)
+                 OR id IN (SELECT cg.curso_id FROM curso_grupos cg JOIN usuarios u ON u.grupo_id = cg.grupo_id WHERE u.id = ?))`);
+    args.push(usuarioId, usuarioId);
+  }
   const [cursos, parrafos, docs, vids] = await env.DB.batch([
     env.DB.prepare(`SELECT id, titulo, resumen, orden, publicado, obligatorio, video_id FROM cursos ${donde.length ? 'WHERE ' + donde.join(' AND ') : ''} ORDER BY orden, id`).bind(...args),
     env.DB.prepare('SELECT curso_id, texto FROM curso_parrafos ORDER BY curso_id, orden, id'),
@@ -511,6 +515,35 @@ async function rutasCursos(request, env, usuario, partes) {
       while (await env.DB.prepare('SELECT id FROM cursos WHERE id = ?').bind(id).first()) id = `${base}-${n++}`;
       return guardarCurso(env, usuario, id, d, true);
     }
+  } else if (partes.length === 2 && partes[1] === 'grupos') {
+    // Grupos a los que se asigna el curso: PUT con la lista completa de ids de grupo.
+    const id = decodeURIComponent(partes[0]);
+    const curso = await env.DB.prepare('SELECT id, obligatorio FROM cursos WHERE id = ?').bind(id).first();
+    if (!curso) return error(404, 'Curso no encontrado.');
+    if (metodo === 'GET') {
+      const [gr, asig] = await env.DB.batch([
+        env.DB.prepare('SELECT id, nombre FROM grupos ORDER BY orden, id'),
+        env.DB.prepare('SELECT grupo_id FROM curso_grupos WHERE curso_id = ?').bind(id),
+      ]);
+      const marcados = new Set(asig.results.map((r) => r.grupo_id));
+      return json({ obligatorio: curso.obligatorio === 1, grupos: gr.results.map((g) => ({ id: g.id, nombre: g.nombre, asignado: marcados.has(g.id) })) });
+    }
+    if (metodo === 'PUT') {
+      const d = await leerJson(request);
+      if (!d || !Array.isArray(d.grupos) || d.grupos.length > 100 || d.grupos.some((x) => !Number.isInteger(x))) return error(400, 'Lista de grupos inválida.');
+      const validos = new Set((await env.DB.prepare('SELECT id FROM grupos').all()).results.map((g) => g.id));
+      const ids = [...new Set(d.grupos)];
+      if (ids.some((g) => !validos.has(g))) return error(400, 'Uno de los grupos no existe.');
+      // `obligatorio` (opcional): «obligatorio para todos» se guarda junto con los grupos.
+      const oblig = d.obligatorio === undefined ? curso.obligatorio : (d.obligatorio === true ? 1 : 0);
+      await env.DB.batch([
+        env.DB.prepare(`UPDATE cursos SET obligatorio = ?, actualizado = datetime('now') WHERE id = ?`).bind(oblig, id), // SQLITE: datetime
+        env.DB.prepare('DELETE FROM curso_grupos WHERE curso_id = ?').bind(id),
+        ...ids.map((g) => env.DB.prepare('INSERT INTO curso_grupos (curso_id, grupo_id) VALUES (?, ?)').bind(id, g)),
+        stmtAuditoria(env, usuario.id, 'editar', 'curso-grupos', id, `${ids.length} grupos`),
+      ]);
+      return json({ ok: true, grupos: ids.length, obligatorio: oblig === 1 });
+    }
   } else if (partes.length === 1) {
     const id = decodeURIComponent(partes[0]);
     if (metodo === 'PUT') return guardarCurso(env, usuario, id, await leerJson(request), false);
@@ -666,7 +699,7 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     // Filtros por columna (como en Excel): valores exactos elegidos; vacío = sin filtro.
     const registro = url.searchParams.getAll('registro');
     if (registro.includes('si') !== registro.includes('no')) conds.push(registro.includes('si') ? 'u.id IS NOT NULL' : 'u.id IS NULL');
-    const grupos = url.searchParams.getAll('grupo').slice(0, 13);
+    const grupos = url.searchParams.getAll('grupo').slice(0, 20);
     if (grupos.length) {
       const nombres = grupos.filter((g) => g !== SIN_GRUPO);
       const partesGrupo = [];
@@ -713,8 +746,9 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     if (!persona) return error(404, 'Persona no encontrada.');
     let cursos = [];
     let historial = [];
+    let porGrupo = [];
     if (persona.usuario_id != null) {
-      const [asig, hist] = await env.DB.batch([
+      const [asig, hist, pg] = await env.DB.batch([
         env.DB.prepare(
           `SELECT c.id, c.titulo, a.fecha
              FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id
@@ -725,15 +759,18 @@ async function rutasPersonas(request, env, usuario, url, partes) {
              FROM curso_asignaciones_historial h LEFT JOIN usuarios u ON u.id = h.por
             WHERE h.usuario_id = ? ORDER BY h.id DESC LIMIT 30`
         ).bind(persona.usuario_id),
+        // Cursos que le llegan por pertenecer a un grupo al que se asignaron.
+        env.DB.prepare('SELECT cg.curso_id FROM curso_grupos cg JOIN usuarios u ON u.grupo_id = cg.grupo_id WHERE u.id = ?').bind(persona.usuario_id),
       ]);
       cursos = asig.results;
       historial = hist.results;
+      porGrupo = pg.results.map((r) => r.curso_id);
     }
     // Catálogo para las casillas: se pide junto al detalle para que nunca quede desactualizado.
     const catalogo = (await env.DB.prepare('SELECT id, titulo, publicado, obligatorio FROM cursos ORDER BY orden, id').all()).results
       .map((c) => ({ id: c.id, titulo: c.titulo, publicado: c.publicado === 1, obligatorio: c.obligatorio === 1 }));
     const { usuario_id, ...datos } = persona;
-    return json({ ...datos, registrado: usuario_id != null, cursos, historial, catalogo });
+    return json({ ...datos, registrado: usuario_id != null, cursos, porGrupo, historial, catalogo });
   }
   // Asignar o quitar cursos: se envía la lista completa y el servidor calcula qué se agregó y qué se quitó.
   if (metodo === 'PUT' && partes.length === 2 && partes[1] === 'cursos') {

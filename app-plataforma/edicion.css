@@ -106,6 +106,9 @@ body.ss-con-barra{padding-bottom:76px;}
 .ss-barra-curso{left:50%; bottom:16px; transform:translateX(-50%); max-width:96vw; flex-wrap:wrap; justify-content:center; border-radius:20px;}
 .ss-mb-check{display:flex; align-items:center; gap:6px; color:var(--blanco); font-size:.8rem; font-weight:600; padding:0 6px;}
 .ss-mb-check input{width:16px; height:16px; margin:0;}
+.ss-minibarra .ss-mb-asignar{background:#2F6FB3;}
+.ss-minibarra .ss-mb-asignar:hover{background:#235790;}
+.ss-curso-op.ss-op-bloq{opacity:.45;}
 .ss-minibarra .ss-mb-peligro{background:#B3382C;}
 .ss-minibarra .ss-mb-peligro:hover{background:#932B21;}
 .ss-par{display:flex; align-items:flex-start; gap:8px; margin:0 0 12px;}
