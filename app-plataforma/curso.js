@@ -22,7 +22,6 @@
   var aviso = document.getElementById('curso-aviso');
   var detalle = document.getElementById('curso-detalle');
   var tituloDetalle = document.getElementById('curso-detalle-titulo');
-  var texto = document.getElementById('curso-texto');
   var docs = document.getElementById('curso-docs');
   var docsLista = document.getElementById('curso-docs-lista');
   var presentaciones = document.getElementById('curso-presentaciones'); // tarjetas de presentaciones interactivas
@@ -132,16 +131,6 @@
   }
 
   /* ---------- Detalle de un curso ---------- */
-  function pintarTexto(curso) {
-    texto.textContent = '';
-    (curso.texto || []).forEach(function (parrafo) {
-      var p = document.createElement('div');
-      p.className = 'cv-parrafo';
-      if (window.SusanaRico) window.SusanaRico.poner(p, parrafo); else p.textContent = parrafo;
-      texto.appendChild(p);
-    });
-  }
-
   function pintarDocumentos(curso) {
     docsLista.textContent = '';
     var items = curso.documentos || [];
@@ -249,7 +238,6 @@
     liberar();
     tituloDetalle.textContent = curso.titulo;
     detalle.dataset.id = curso.id; // lo usa el modo de edición (edicion.js) para saber qué curso editar
-    pintarTexto(curso);
     pintarDocumentos(curso);
     prepararVideo(curso);
     vistaLista.hidden = true;
@@ -431,8 +419,7 @@
       sesion++;
       liberar();
       tituloDetalle.textContent = curso.titulo;
-      pintarTexto(curso);
-      pintarDocumentos(curso);
+        pintarDocumentos(curso);
       prepararVideo(curso);
     }
   }

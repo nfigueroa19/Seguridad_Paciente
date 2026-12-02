@@ -198,6 +198,12 @@ button{font:inherit; cursor:pointer;}
 .module-card h3{margin:0; font-size:1rem;}
 .module-card p,.module-card .module-card-texto{flex-grow:1; margin:0; font-size:.86rem; color:var(--texto-suave);}
 .module-card .btn{align-self:flex-start; margin-top:6px;}
+/* «Conoce»: tarjeta larga = solo el comienzo del texto, difuminado, con «Ver más» */
+.module-card .module-card-previa{flex-grow:0; max-height:11.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 65%,transparent); mask-image:linear-gradient(#000 65%,transparent);}
+.conoce-detalle{display:grid; gap:14px;}
+.conoce-detalle h2{margin:0; font-size:1.35rem; outline:none;}
+.conoce-detalle .module-card-texto{font-size:.95rem; line-height:1.6;}
+.conoce-detalle .module-card-texto p{margin:0 0 12px;}
 
 /* Panel genérico */
 .panel{padding:24px; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); box-shadow:var(--sombra);}

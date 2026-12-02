@@ -36,7 +36,13 @@
     });
   }
 
-  function crearTarjeta(t) {
+  // Tarjetas de «Conoce»: si el texto es largo se ve solo el comienzo, con «Ver más» (#conoce/<id>) hacia el texto completo.
+  var LARGO_VISTA_PREVIA = 420;
+  var tarjetasConoce = {};
+  var datosListos = false;
+  var abiertoDesdeLista = false;
+
+  function crearTarjeta(t, vistaPrevia) {
     var art = document.createElement('article');
     art.className = 'module-card';
 
@@ -56,6 +62,10 @@
       var p = document.createElement('div');
       p.className = 'module-card-texto';
       Rico().poner(p, t.texto);
+      if (vistaPrevia && t.id != null && Rico().aTexto(t.texto).length > LARGO_VISTA_PREVIA) {
+        p.classList.add('module-card-previa');
+        art.dataset.largo = '1';
+      }
       art.appendChild(p);
     }
 
@@ -70,6 +80,15 @@
       }
       art.appendChild(a);
     }
+
+    if (art.dataset.largo) {
+      var mas = document.createElement('a');
+      mas.className = 'btn btn-outline btn-sm';
+      mas.href = '#conoce/' + encodeURIComponent(t.id);
+      mas.textContent = 'Ver más';
+      mas.setAttribute('aria-label', 'Ver más: ' + Rico().aTexto(t.titulo));
+      art.appendChild(mas);
+    }
     return art;
   }
 
@@ -77,13 +96,53 @@
     document.querySelectorAll('[data-zona]').forEach(function (cont) {
       var zona = cont.getAttribute('data-zona');
       if (!Array.isArray(zonas[zona])) return;
-      cont.replaceChildren.apply(cont, zonas[zona].map(crearTarjeta));
+      cont.replaceChildren.apply(cont, zonas[zona].map(function (t) { return crearTarjeta(t, zona === 'conoce'); }));
       // El aviso «Sección en maquetación» solo se muestra mientras la zona no tenga tarjetas.
       document.querySelectorAll('[data-vacio="' + zona + '"]').forEach(function (aviso) {
         aviso.style.display = zonas[zona].length ? 'none' : '';
       });
     });
   }
+
+  /* ---------- Detalle de una tarjeta de «Conoce» (#conoce/<id>) ---------- */
+  // Cada paso añade una entrada al historial: «Atrás» del navegador vuelve a la lista.
+  function alNavegarConoce() {
+    var detalle = document.getElementById('conoce-detalle');
+    var lista = document.querySelector('[data-zona="conoce"]');
+    if (!detalle || !lista) return;
+    var partes = location.hash.slice(1).split('/');
+    if (partes[0] !== 'conoce') return;
+    var id = partes[1] ? decodeURIComponent(partes[1]) : '';
+    var avisos = document.querySelectorAll('[data-vacio="conoce"]');
+    var t = id ? tarjetasConoce[id] : null;
+    if (id && !t && !datosListos) return; // se reintenta cuando lleguen los datos
+    if (id && !t) { location.replace('#conoce'); return; }
+    if (!t) {
+      detalle.hidden = true;
+      lista.style.display = '';
+      abiertoDesdeLista = false;
+      document.title = (document.getElementById('view-conoce').dataset.title || 'Conoce') + ' · Susana Segura';
+      return;
+    }
+    var titulo = document.getElementById('conoce-detalle-titulo');
+    Rico().poner(titulo, t.titulo);
+    if (t.icono) titulo.insertBefore(document.createTextNode(t.icono + ' '), titulo.firstChild);
+    Rico().poner(document.getElementById('conoce-detalle-texto'), t.texto);
+    lista.style.display = 'none';
+    avisos.forEach(function (a) { a.style.display = 'none'; });
+    detalle.hidden = false;
+    document.title = Rico().aTexto(t.titulo) + ' · Susana Segura';
+    titulo.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('a[href^="#conoce/"]')) abiertoDesdeLista = true;
+    if (ev.target.closest && ev.target.closest('[data-conoce="volver"]')) {
+      if (abiertoDesdeLista) history.back();   // deshace la entrada que añadió «Ver más»
+      else location.replace('#conoce');        // enlace directo: no hay entrada que deshacer
+    }
+  });
+  window.addEventListener('hashchange', alNavegarConoce);
 
   function cargar() {
     return fetch('/api/contenido', { cache: 'no-store', credentials: 'same-origin' })
@@ -93,8 +152,14 @@
       })
       .then(function (datos) {
         if (datos && datos.textos) aplicarTextos(datos.textos);
+        if (datos && datos.tarjetas && Array.isArray(datos.tarjetas.conoce)) {
+          tarjetasConoce = {};
+          datos.tarjetas.conoce.forEach(function (t) { if (t.id != null) tarjetasConoce[String(t.id)] = t; });
+        }
+        datosListos = true;
         // En modo edición (edicion.js) las tarjetas las pinta el editor, con las ocultas incluidas.
         if (datos && datos.tarjetas && !document.body.classList.contains('ss-editando')) aplicarTarjetas(datos.tarjetas);
+        alNavegarConoce();
       });
   }
 

@@ -13,17 +13,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./vendor/plyr/plyr.css">
 <link rel="stylesheet" href="./splash.css?v=logos2">
-<link rel="stylesheet" href="./styles.css?v=logos2">
+<link rel="stylesheet" href="./styles.css?v=conoce1">
 <link rel="stylesheet" href="./sesion.css">
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
-<script src="./contenido.js" defer></script>
+<script src="./contenido.js?v=conoce1" defer></script>
 <script src="./sesion.js?v=asig2" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
-<script src="./curso.js?v=asig1" defer></script>
+<script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
 </head>
@@ -192,7 +192,6 @@
           <article id="curso-detalle" hidden>
             <button data-texto="curso.volver" class="btn btn-outline btn-sm cv-volver" type="button" data-curso="volver">← Volver a los cursos</button>
             <h2 class="cv-detalle-titulo" id="curso-detalle-titulo" tabindex="-1"></h2>
-            <div class="panel cv-texto" id="curso-texto"></div>
             <div class="cv-docs" id="curso-docs" hidden>
               <h3 data-texto="curso.documentos" class="section-title">Documentos</h3>
               <div class="pi-tarjetas" id="curso-presentaciones" hidden></div>
@@ -219,6 +218,11 @@
           <p data-texto="conoce.subtitulo" class="sub">Consulta rápida de los conceptos esenciales de Seguridad del Paciente.</p>
         </div></div>
         <div class="cards" data-zona="conoce"></div>
+        <article class="panel conoce-detalle" id="conoce-detalle" hidden>
+          <button class="btn btn-outline btn-sm" type="button" data-conoce="volver">← Volver a Conoce</button>
+          <h2 id="conoce-detalle-titulo" tabindex="-1"></h2>
+          <div class="module-card-texto" id="conoce-detalle-texto"></div>
+        </article>
         <div class="panel empty-state" data-vacio="conoce">
           <div class="empty-state-icon" aria-hidden="true">🚧</div>
           <h2 data-texto="conoce.aviso.titulo">Sección en maquetación</h2>

@@ -394,12 +394,8 @@
       videos.map(function (v) { return h('option', { value: v.id }, v.titulo + (v.estado !== 'listo' ? ' (' + v.estado + ')' : '')); }));
     video.value = c.video || '';
 
-    var listaTexto = h('div'); var listaDocs = h('div');
+    var listaDocs = h('div');
     function quitar(e) { e.target.closest('.ss-bloque').remove(); }
-    function agregarParrafo(t) {
-      var ta = h('textarea', { maxlength: 20000, 'aria-label': 'Párrafo' }); ta.value = t || '';
-      listaTexto.append(h('div', { class: 'ss-bloque' }, ta, h('button', { class: 'btn btn-sm btn-peligro', type: 'button', onclick: quitar }, 'Quitar')));
-    }
     function agregarDoc(d) {
       d = d || { titulo: '', archivo: '' };
       listaDocs.append(h('div', { class: 'ss-bloque' }, h('div', { class: 'ss-cols' },
@@ -407,7 +403,6 @@
         h('label', {}, 'Archivo o dirección', h('input', { value: d.archivo, maxlength: 500, 'data-campo': 'archivo', placeholder: 'media/documentos/guia.pdf o https://…' }))),
         h('button', { class: 'btn btn-sm btn-peligro', type: 'button', onclick: quitar }, 'Quitar')));
     }
-    c.texto.forEach(agregarParrafo);
     c.documentos.forEach(agregarDoc);
 
     var guardar = h('button', { class: 'btn', type: 'submit' }, 'Guardar');
@@ -436,8 +431,6 @@
           h('label', { class: 'ss-check' }, publicado, 'Publicado (visible para todo el personal)'),
           nuevo ? h('p', { class: 'ss-nota' }, 'Cuando guardes el curso podrás elegir a quién asignarlo (grupos u obligatorio para todos).')
                 : h('div', { class: 'ss-fila' }, h('button', { class: 'btn btn-sm', type: 'button', onclick: function () { asignarGrupos(c.id, c.titulo); } }, 'Asignar a…')),
-          h('h3', {}, 'Texto del curso'), listaTexto,
-          h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { agregarParrafo(); } }, '+ Párrafo'),
           h('h3', { class: 'ss-sep' }, 'Documentos'), listaDocs,
           h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { agregarDoc(); } }, '+ Documento'),
           botones);
@@ -446,11 +439,10 @@
       ev.preventDefault();
       var cuerpo = breve ? {
         titulo: titulo.value.trim(), resumen: resumen.value, orden: parseInt(orden.value, 10) || 0,
-        publicado: c.publicado, video: c.video || null, texto: c.texto, documentos: c.documentos
+        publicado: c.publicado, video: c.video || null, documentos: c.documentos
       } : {
         titulo: titulo.value.trim(), resumen: resumen.value, orden: parseInt(orden.value, 10) || 0, publicado: publicado.checked,
         video: video.value || null,
-        texto: [].map.call(listaTexto.querySelectorAll('textarea'), function (t) { return t.value.trim(); }).filter(Boolean),
         documentos: [].map.call(listaDocs.querySelectorAll('.ss-bloque'), function (b) {
           return { titulo: b.querySelector('[data-campo=titulo]').value.trim(), archivo: b.querySelector('[data-campo=archivo]').value.trim() };
         }).filter(function (d) { return d.titulo || d.archivo; })
@@ -599,7 +591,6 @@
     listaVideos = listaVideos.slice();
     var c = JSON.parse(JSON.stringify(original)); // copia de trabajo
     var tituloEl = document.getElementById('curso-detalle-titulo');
-    var textoEl = document.getElementById('curso-texto');
     var docsCaja = document.getElementById('curso-docs');
     var docsUl = document.getElementById('curso-docs-lista');
     var reproductor = detalle.querySelector('.cv-player');
@@ -614,28 +605,6 @@
     function sinEnter(ev) { if (ev.key === 'Enter') ev.preventDefault(); }
     tituloEl.addEventListener('keydown', sinEnter);
 
-    /* --- Párrafos --- */
-    var listaParr = h('div', { class: 'ss-parrafos' });
-    function filaParrafo(t) {
-      var p = h('div', { class: 'ss-campo cv-parrafo', 'data-ph': 'Escribe un párrafo…' });
-      Rico.poner(p, t || '');
-      F.activar(p, {});
-      var fila = h('div', { class: 'ss-par' }, p,
-        h('button', { type: 'button', class: 'ss-quitar', 'aria-label': 'Quitar este párrafo', title: 'Quitar este párrafo', onclick: function () { fila.remove(); } }, '✕'));
-      p.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'Enter' || ev.shiftKey || F.enLista(p)) return; // dentro de una lista, Enter agrega otro punto
-        ev.preventDefault();
-        var nueva = filaParrafo('');
-        fila.after(nueva);
-        enfocar(nueva.querySelector('.ss-campo'), false);
-      });
-      return fila;
-    }
-    c.texto.forEach(function (t) { listaParr.append(filaParrafo(t)); });
-    var agregarParr = h('button', { type: 'button', class: 'btn btn-outline btn-sm ss-mas', onclick: function () {
-      var nueva = filaParrafo(''); listaParr.append(nueva); enfocar(nueva.querySelector('.ss-campo'), false);
-    } }, '+ Párrafo');
-    textoEl.replaceChildren(listaParr, agregarParr);
 
     /* --- Documentos --- */
     function filaDoc(d) {
@@ -816,7 +785,6 @@
               return { titulo: limpio(li._titulo) || nombreCorto(li._doc.archivo), archivo: li._doc.archivo };
             }) };
         }),
-        texto: [].map.call(listaParr.querySelectorAll('.ss-par > .ss-campo'), function (p) { return F.valor(p); }).filter(Boolean),
         documentos: [].map.call(docsUl.querySelectorAll('li.ss-doc'), function (li) {
           return { titulo: li._titulo.textContent.replace(/\s+/g, ' ').trim() || nombreCorto(li._doc.archivo), archivo: li._doc.archivo };
         })
@@ -829,7 +797,7 @@
           avisar(aConvertir ? 'Curso guardado. El video se está convirtiendo; aparecerá en el curso en unos minutos.' : 'Curso guardado.');
           if (cuerpo.publicado !== original.publicado) return recargarConservandoVista(); // cambia la lista de cursos
           var nuevo = { id: original.id, titulo: cuerpo.titulo, resumen: original.resumen, orden: original.orden, publicado: cuerpo.publicado, obligatorio: original.obligatorio,
-            video: cuerpo.videos.length ? cuerpo.videos[0].video : null, videos: cuerpo.videos, texto: cuerpo.texto, documentos: cuerpo.documentos };
+            video: cuerpo.videos.length ? cuerpo.videos[0].video : null, videos: cuerpo.videos, documentos: cuerpo.documentos };
           if (window.SusanaCurso) window.SusanaCurso.refrescar(nuevo, videosListos());
         });
       });

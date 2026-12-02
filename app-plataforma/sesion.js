@@ -133,7 +133,7 @@
     var css = h('link', { rel: 'stylesheet', href: './edicion.css?v=personal4' });
     // async = false: los scripts insertados así se ejecutan en el orden en que se añaden (formato.js antes que edicion.js).
     var formato = h('script', { src: './formato.js' }); formato.async = false;
-    var js = h('script', { src: './edicion.js?v=asig3' }); js.async = false;
+    var js = h('script', { src: './edicion.js?v=asig4' }); js.async = false;
     document.head.append(css);
     document.head.append(formato);
     document.head.append(js);

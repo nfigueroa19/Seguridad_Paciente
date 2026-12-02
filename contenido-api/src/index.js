@@ -234,9 +234,8 @@ async function listarCursos(env, soloPublicados, usuarioId = null) {
                  OR id IN (SELECT cg.curso_id FROM curso_grupos cg JOIN usuarios u ON u.grupo_id = cg.grupo_id WHERE u.id = ?))`);
     args.push(usuarioId, usuarioId);
   }
-  const [cursos, parrafos, docs, vids] = await env.DB.batch([
+  const [cursos, docs, vids] = await env.DB.batch([
     env.DB.prepare(`SELECT id, titulo, resumen, orden, publicado, obligatorio, video_id FROM cursos ${donde.length ? 'WHERE ' + donde.join(' AND ') : ''} ORDER BY orden, id`).bind(...args),
-    env.DB.prepare('SELECT curso_id, texto FROM curso_parrafos ORDER BY curso_id, orden, id'),
     env.DB.prepare('SELECT curso_id, titulo, url FROM curso_documentos ORDER BY curso_id, orden, id'),
     env.DB.prepare('SELECT curso_id, video_id, titulo, descripcion, documentos FROM curso_videos ORDER BY curso_id, orden, id'),
   ]);
@@ -248,7 +247,6 @@ async function listarCursos(env, soloPublicados, usuarioId = null) {
     publicado: c.publicado === 1,
     obligatorio: c.obligatorio === 1,
     video: c.video_id,
-    texto: parrafos.results.filter((p) => p.curso_id === c.id).map((p) => p.texto),
     documentos: docs.results.filter((x) => x.curso_id === c.id).map((x) => ({ titulo: x.titulo, archivo: x.url })),
     videos: vids.results.filter((x) => x.curso_id === c.id).map((x) => ({
       video: x.video_id, titulo: x.titulo, descripcion: x.descripcion, documentos: documentosDeVideo(x.documentos),
@@ -350,7 +348,6 @@ async function limpiarHtml(texto) {
 // Limpia los campos con formato de un curso (párrafos y descripciones de video) antes de validarlo.
 async function limpiarCamposCurso(d) {
   if (!d || typeof d !== 'object') return d;
-  if (Array.isArray(d.texto)) d.texto = await Promise.all(d.texto.map(limpiarHtml));
   if (Array.isArray(d.videos)) {
     for (const v of d.videos) if (v && typeof v.descripcion === 'string') v.descripcion = await limpiarHtml(v.descripcion);
   }
@@ -364,8 +361,6 @@ function validarCurso(d) {
   if (!cadena(d.resumen ?? '', 500)) return 'Resumen demasiado largo (máx. 500).';
   if (!Number.isInteger(d.orden ?? 0)) return 'El orden debe ser un número entero.';
   if (d.video != null && !cadena(d.video, 200, 1)) return 'Video inválido.';
-  const texto = d.texto ?? [];
-  if (!Array.isArray(texto) || texto.length > 100 || texto.some((t) => !cadena(t, 20000))) return 'Texto inválido.';
   const docs = d.documentos ?? [];
   if (!Array.isArray(docs) || docs.length > 50) return 'Documentos inválidos.';
   for (const x of docs) {
@@ -434,11 +429,8 @@ async function guardarCurso(env, usuario, id, d, nuevo) {
           .bind(id, d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, obligatorio, principal)
       : env.DB.prepare(`UPDATE cursos SET titulo = ?, resumen = ?, orden = ?, publicado = ?, obligatorio = ?, video_id = ?, actualizado = datetime('now') WHERE id = ?`) // SQLITE: datetime
           .bind(d.titulo.trim(), d.resumen ?? '', d.orden ?? 0, d.publicado === false ? 0 : 1, obligatorio, principal, id),
-    env.DB.prepare('DELETE FROM curso_parrafos WHERE curso_id = ?').bind(id),
     env.DB.prepare('DELETE FROM curso_documentos WHERE curso_id = ?').bind(id),
   ];
-  (d.texto ?? []).forEach((t, i) => sentencias.push(
-    env.DB.prepare('INSERT INTO curso_parrafos (curso_id, orden, texto) VALUES (?, ?, ?)').bind(id, i + 1, t)));
   (d.documentos ?? []).forEach((x, i) => sentencias.push(
     env.DB.prepare('INSERT INTO curso_documentos (curso_id, orden, titulo, url) VALUES (?, ?, ?, ?)').bind(id, i + 1, x.titulo.trim(), x.archivo)));
   if (lista) {
@@ -592,7 +584,7 @@ function validarTarjeta(d) {
   if (!d) return 'Cuerpo inválido.';
   if (!Object.hasOwn(ZONAS, d.zona)) return 'Zona inválida.';
   if (!cadena(d.titulo, 1000, 1)) return 'El título es obligatorio (muy largo).';
-  if (!cadena(d.texto ?? '', 5000)) return 'Texto demasiado largo.';
+  if (!cadena(d.texto ?? '', 20000)) return 'Texto demasiado largo.';
   if (!cadena(d.icono ?? '', 16)) return 'Icono demasiado largo (máx. 16 caracteres).';
   if (!cadena(d.boton ?? '', 60)) return 'Texto del botón demasiado largo (máx. 60).';
   if (!Number.isInteger(d.orden ?? 0)) return 'El orden debe ser un número entero.';
@@ -643,7 +635,7 @@ async function rutasTarjetas(request, env, usuario, partes) {
 async function contenidoPublico(env) {
   const [textos, tarjetas] = await Promise.all([listarTextos(env), listarTarjetas(env, true)]);
   const porZona = Object.fromEntries(Object.keys(ZONAS).map((z) => [z, []]));
-  for (const t of tarjetas) if (porZona[t.zona]) porZona[t.zona].push({ icono: t.icono, titulo: t.titulo, texto: t.texto, boton: t.boton, enlace: t.enlace });
+  for (const t of tarjetas) if (porZona[t.zona]) porZona[t.zona].push({ id: t.id, icono: t.icono, titulo: t.titulo, texto: t.texto, boton: t.boton, enlace: t.enlace });
   return { textos: Object.fromEntries(textos.map((t) => [t.clave, t.valor])), tarjetas: porZona };
 }
 
