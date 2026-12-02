@@ -196,7 +196,7 @@
         var zona = cont.getAttribute('data-zona');
         var propias = todas.filter(function (t) { return t.zona === zona; });
         var hijos = propias.map(function (t) {
-          var art = C.crearTarjeta(t);
+          var art = C.crearTarjeta(t, zona === 'conoce' ? 'siempre' : false);
           art.classList.add('ss-editable');
           if (!t.publicado) {
             art.classList.add('ss-oculta');
@@ -213,6 +213,7 @@
           armarTarjeta(boceto, null, zona);
         } }, '+ Agregar tarjeta'));
         cont.replaceChildren.apply(cont, hijos);
+        if (zona === 'conoce') C.registrarConoce(propias);
         var visibles = propias.filter(function (t) { return t.publicado; }).length;
         document.querySelectorAll('[data-vacio="' + zona + '"]').forEach(function (a) { a.style.display = visibles ? 'none' : ''; });
       });
@@ -233,6 +234,8 @@
 
     var icono = h('input', { class: 'ss-icono-in', value: t.icono, maxlength: 16, placeholder: '🔎', 'aria-label': 'Icono (un emoji)' });
     var titulo = h('h3', { class: 'ss-campo', 'data-ph': 'Título de la tarjeta' }); Rico.poner(titulo, t.titulo);
+    // En «Conoce» el texto largo se edita dentro de la tarjeta (Ver más), no en la lista.
+    var textoEnDetalle = zonaInicial === 'conoce';
     var texto = h('div', { class: 'ss-campo module-card-texto', 'data-ph': 'Texto (opcional)' }); Rico.poner(texto, t.texto);
     var boton = h('span', { class: 'btn btn-outline btn-sm ss-campo', 'data-ph': 'Texto del botón' }); boton.textContent = t.boton;
     var enlace = h('input', { value: t.enlace, maxlength: 500, list: 'ss-secciones', placeholder: '#conoce o https://…' });
@@ -246,7 +249,7 @@
     boton.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') ev.preventDefault(); });
     F.activar(titulo, { linea: true });
     titulo.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') ev.preventDefault(); });
-    F.activar(texto, {}); // el texto admite varias líneas y listas
+    if (!textoEnDetalle) F.activar(texto, {}); // el texto admite varias líneas y listas
 
     var tira = h('div', { class: 'ss-tira' },
       h('datalist', { id: 'ss-secciones' }, SECCIONES.map(function (s) { return h('option', { value: s }); })),
@@ -264,12 +267,15 @@
         } }, 'Borrar')));
 
     art.classList.add('ss-armando');
-    art.replaceChildren(icono, titulo, texto, boton, tira);
+    art.replaceChildren(icono, titulo, textoEnDetalle ? null : texto, boton, tira);
+    if (textoEnDetalle) tira.prepend(h('p', { class: 'ss-nota' }, nueva
+      ? 'Guarda la tarjeta y ábrela con «Ver más» para escribir su texto.'
+      : 'El texto se edita dentro de la tarjeta: ábrela con «Ver más».'));
 
     cancelar.addEventListener('click', function () { abierta = null; refrescarTarjetas(); });
     guardar.addEventListener('click', function () {
       var cuerpo = {
-        zona: zona.value, icono: icono.value.trim(), titulo: F.valor(titulo), texto: F.valor(texto),
+        zona: zona.value, icono: icono.value.trim(), titulo: F.valor(titulo), texto: textoEnDetalle ? t.texto : F.valor(texto),
         boton: boton.textContent.trim(), enlace: enlace.value.trim(), orden: parseInt(orden.value, 10) || 0, publicado: publicado.checked
       };
       if (!cuerpo.titulo) { avisar('La tarjeta necesita un título.', false); return titulo.focus(); }
@@ -283,6 +289,63 @@
     art.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     enfocar(titulo, false);
   }
+
+  /* ---------- Texto de una tarjeta de «Conoce»: se edita dentro de su detalle ---------- */
+  var detalleConoce = document.getElementById('conoce-detalle');
+  var textoDetalle = document.getElementById('conoce-detalle-texto');
+  var barraDetalle = null;
+
+  function cerrarBarraDetalle() { if (barraDetalle) { barraDetalle.remove(); barraDetalle = null; } }
+
+  function editarTextoDetalle(t) {
+    if (hayAbierta()) return;
+    cerrarBarraDetalle();
+    Rico.poner(textoDetalle, t.texto);
+    textoDetalle.classList.add('ss-campo');
+    textoDetalle.setAttribute('data-ph', 'Texto de la tarjeta');
+    F.activar(textoDetalle, {});
+    function terminar(guardado) {
+      F.desactivar(textoDetalle);
+      textoDetalle.classList.remove('ss-campo');
+      textoDetalle.removeAttribute('data-ph');
+      Rico.poner(textoDetalle, guardado == null ? t.texto : guardado);
+      abierta = null;
+      mostrarBarraDetalle(t);
+    }
+    var guardar = h('button', { class: 'btn btn-sm', type: 'button' }, 'Guardar');
+    var cancelar = h('button', { class: 'btn btn-outline btn-sm', type: 'button' }, 'Cancelar');
+    cerrarBarraDetalle();
+    barraDetalle = h('div', { class: 'ss-fila' }, guardar, cancelar);
+    textoDetalle.after(barraDetalle);
+    cancelar.addEventListener('click', function () { terminar(null); });
+    guardar.addEventListener('click', function () {
+      var nuevo = F.valor(textoDetalle);
+      var cuerpo = { zona: t.zona, icono: t.icono || '', titulo: t.titulo, texto: nuevo, boton: t.boton || '', enlace: t.enlace || '', orden: t.orden || 0, publicado: !!t.publicado };
+      accion(guardar, function () {
+        return api('PUT', 'admin/tarjetas/' + t.id, cuerpo).then(function () {
+          t.texto = nuevo;
+          avisar('Texto guardado.');
+          terminar(nuevo);
+        });
+      });
+    });
+    abierta = { detalle: true, foco: function () { textoDetalle.focus(); } };
+    enfocar(textoDetalle, false);
+  }
+
+  function mostrarBarraDetalle(t) {
+    cerrarBarraDetalle();
+    barraDetalle = h('div', { class: 'ss-fila' },
+      h('button', { class: 'btn btn-outline btn-sm', type: 'button', onclick: function () { editarTextoDetalle(t); } }, '✏️ Editar texto'));
+    textoDetalle.after(barraDetalle);
+  }
+
+  document.addEventListener('conoce-detalle', function (ev) {
+    cerrarBarraDetalle();
+    if (abierta && abierta.detalle) abierta = null;
+    var t = ev.detail && ev.detail.tarjeta;
+    if (editando && t && detalleConoce && !detalleConoce.hidden) mostrarBarraDetalle(t);
+  });
 
   /* =================== Cursos =================== */
   var listaCursos = document.getElementById('curso-lista');

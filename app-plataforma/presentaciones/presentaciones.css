@@ -10,6 +10,7 @@
 /* Más ancha que la rejilla de juegos (300px): una sola tarjeta no queda angosta */
 .pi-tarjetas .game-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));}
 .pi-tarjetas .game-card{max-width:760px;}
+.pi-tarjeta{cursor:pointer;}
 
 /* Ventana */
 dialog.pi{

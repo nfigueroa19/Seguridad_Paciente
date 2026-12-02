@@ -68,6 +68,9 @@
       }
       art.appendChild(p);
     }
+    // En modo edición (vistaPrevia === 'siempre') toda tarjeta de Conoce se abre, aunque el texto sea corto o falte:
+    // el texto se edita dentro del detalle.
+    if (vistaPrevia === 'siempre' && t.id != null) art.dataset.largo = '1';
 
     if (t.boton && t.enlace) {
       var a = document.createElement('a');
@@ -121,6 +124,7 @@
       detalle.hidden = true;
       lista.style.display = '';
       abiertoDesdeLista = false;
+      document.dispatchEvent(new CustomEvent('conoce-detalle', { detail: { tarjeta: null } }));
       document.title = (document.getElementById('view-conoce').dataset.title || 'Conoce') + ' · Susana Segura';
       return;
     }
@@ -133,9 +137,23 @@
     detalle.hidden = false;
     document.title = Rico().aTexto(t.titulo) + ' · Susana Segura';
     titulo.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent('conoce-detalle', { detail: { tarjeta: t } }));
+  }
+
+  // Toda la tarjeta larga abre el detalle, no solo «Ver más». No actúa sobre enlaces/botones propios,
+  // ni al seleccionar texto, ni en modo edición.
+  function abrirTarjetaConoce(ev) {
+    var art = ev.target.closest && ev.target.closest('.module-card[data-largo]');
+    if (!art || ev.target.closest('a, button, input, textarea, select')) return;
+    if (document.body.classList.contains('ss-editando') || art.closest('.ss-editable, .ss-en-edicion')) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    var mas = art.querySelector('a[href^="#conoce/"]');
+    if (mas) mas.click();
   }
 
   document.addEventListener('click', function (ev) {
+    abrirTarjetaConoce(ev);
     if (ev.target.closest && ev.target.closest('a[href^="#conoce/"]')) abiertoDesdeLista = true;
     if (ev.target.closest && ev.target.closest('[data-conoce="volver"]')) {
       if (abiertoDesdeLista) history.back();   // deshace la entrada que añadió «Ver más»
@@ -164,7 +182,15 @@
   }
 
   // edicion.js (solo editores y admins) reutiliza estas funciones.
-  window.SusanaContenido = { aplicarTextos: aplicarTextos, aplicarTarjetas: aplicarTarjetas, crearTarjeta: crearTarjeta, cargar: cargar };
+  // El editor da aquí todas las tarjetas de Conoce (también las ocultas) para poder abrir su detalle.
+  function registrarConoce(lista) {
+    tarjetasConoce = {};
+    lista.forEach(function (t) { if (t.id != null) tarjetasConoce[String(t.id)] = t; });
+    datosListos = true;
+    alNavegarConoce();
+  }
+
+  window.SusanaContenido = { aplicarTextos: aplicarTextos, aplicarTarjetas: aplicarTarjetas, crearTarjeta: crearTarjeta, cargar: cargar, registrarConoce: registrarConoce };
 
   cargar().catch(function () { /* se mantiene el contenido por defecto del HTML */ });
 })();

@@ -200,6 +200,8 @@ button{font:inherit; cursor:pointer;}
 .module-card .btn{align-self:flex-start; margin-top:6px;}
 /* «Conoce»: tarjeta larga = solo el comienzo del texto, difuminado, con «Ver más» */
 .module-card .module-card-previa{flex-grow:0; max-height:11.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 65%,transparent); mask-image:linear-gradient(#000 65%,transparent);}
+.module-card[data-largo]{cursor:pointer;}
+body.ss-editando .module-card[data-largo]{cursor:auto;}
 .conoce-detalle{display:grid; gap:14px;}
 .conoce-detalle[hidden]{display:none;}
 .conoce-detalle h2{margin:0; font-size:1.35rem; outline:none;}

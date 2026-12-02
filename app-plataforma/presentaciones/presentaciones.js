@@ -89,7 +89,14 @@
 
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-presentacion]');
-    if (b) abrir(b.getAttribute('data-presentacion'), b);
+    if (b) { abrir(b.getAttribute('data-presentacion'), b); return; }
+    // Toda la tarjeta abre la presentación, no solo el botón (salvo al seleccionar texto).
+    var ficha = ev.target.closest('.pi-tarjeta');
+    if (!ficha) return;
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    var boton = ficha.querySelector('[data-presentacion]');
+    if (boton) abrir(boton.getAttribute('data-presentacion'), boton);
   });
 
   /* ---------- Ventana ---------- */
