@@ -2177,7 +2177,7 @@
   },
   {
    "img": "d13.webp",
-   "texto": "Reto 2: Rondas de seguridad HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿ Quiénes realizan las rondas de seguridad de los equipos ? Correcta la A",
+   "texto": "Reto 2: Rondas de seguridad HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿ Quiénes realizan las rondas de seguridad de los equipos ?",
    "juego": "reto",
    "formas": [
     {
@@ -2604,7 +2604,7 @@
   },
   {
    "img": "d14.webp",
-   "texto": "Reto 3: Antes de usar HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Antes de usar un Dispositivo medico (insumo medico quirúrgico, instrumental, , material de osteosíntesis, entre otros, se debe verificar : Correcta la C",
+   "texto": "Reto 3: Antes de usar HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Antes de usar un Dispositivo medico (insumo medico quirúrgico, instrumental, , material de osteosíntesis, entre otros, se debe verificar :",
    "juego": "reto",
    "formas": [
     {
@@ -2700,13 +2700,13 @@
          "t": "Revisar únicamente el rotulado y confirmar que el empaque esté cerrado",
          "sz": 1.667,
          "b": false,
-         "c": "#FFFFFF"
+         "c": "#203728"
         },
         {
          "t": ".",
          "sz": 1.667,
          "b": false,
-         "c": "#FFFFFF"
+         "c": "#203728"
         },
         {
          "t": " ",
@@ -2804,7 +2804,7 @@
          "t": "Comprobar solo que el insumo, instrumental o material de osteosíntesis esté disponible en el área o mesa de trabajo.",
          "sz": 1.667,
          "b": false,
-         "c": "#FFFFFF"
+         "c": "#203728"
         }
        ]
       }
@@ -2896,7 +2896,7 @@
          "t": "Empaque íntegro, rotulado (vigencia, lote, registro INVIMA), estado físico,  funcionamiento y condiciones adecuadas. ",
          "sz": 1.667,
          "b": false,
-         "c": "#FFFFFF"
+         "c": "#203728"
         }
        ]
       }
@@ -3458,7 +3458,7 @@
   },
   {
    "img": "d16.webp",
-   "texto": "Reto 5: Limpieza HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO La limpieza y desinfección de los Equipos biomedicos se realiza según : Respuesta correcta la C",
+   "texto": "Reto 5: Limpieza HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO La limpieza y desinfección de los Equipos biomedicos se realiza según :",
    "juego": "reto",
    "formas": [
     {
@@ -3670,7 +3670,7 @@
          "t": "Después del uso con el paciente, y antes y después del mantenimiento preventivo o correctivo.",
          "sz": 1.667,
          "b": false,
-         "c": "#FFFFFF"
+         "c": "#203728"
         }
        ]
       }

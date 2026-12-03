@@ -918,6 +918,10 @@ def inicial(d, datos):
             _texto(d, ['Respuestas seguras: 0 de %d' % len(datos['chat']['pasos'])])
     elif re.fullmatch(r'Op_[A-Z]_\w+', n) and not n.endswith('_c'):
         d['f'] = VERDE_CLARO
+        for p in d['p']:   # sin color propio el texto de la autoforma sale blanco: invisible sobre el verde claro
+            for r in p['r']:
+                if r['c'] == '#FFFFFF':
+                    r['c'] = '#203728'
     elif n in ('RetroSi', 'RetroNo', 'Fin del tiempo') or n.startswith('Ic_'):
         d['oculto'] = True
     elif n == 'Puntaje_Final':
@@ -978,6 +982,8 @@ def generar_macros(mod, trabajo):
             exportar = [t for _, ts in revela for t in ts]
         segundos = [s for s, f in fs.items() if re.fullmatch(r'Segundo \d+', f['nombre'] or '')]
         sobrantes = [s for s, f in fs.items() if (f['nombre'] or '').startswith('Une_Linea_')]  # líneas guardadas de una prueba
+        # notas del autor que quedaron en la diapositiva («Correcta la A»): no son contenido y delatan la respuesta
+        sobrantes += [s for s, f in fs.items() if re.fullmatch(r'\s*(Respuesta )?correcta la [A-C]\s*', f['texto'] or '', re.I)]
         quitar_por_slide[ruta] = set(exportar) | set(segundos) | set(sobrantes)
         diapositivas.append({'n': n, 'ruta': ruta, 'fs': fs, 'juego': juego, 'exportar': exportar, 'segundos': segundos, 'revela': revela})
 
