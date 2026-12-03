@@ -54,6 +54,15 @@
   "actividades": 8
  },
  {
+  "id": "modulo-10",
+  "curso": "9-seguridad-del-binomio-madre-hijo",
+  "titulo": "Garantizar la seguridad en el uso de dispositivos médicos (Tecnovigilancia)",
+  "descripcion": "Qué es la tecnovigilancia, capacitación, rondas, mantenimiento y metrología, ciclo de vida, reporte y barreras de seguridad, con tres juegos (inspector de equipos, bingo y tablero de puntos) y cinco retos con puntaje.",
+  "portada": "modulo-10/d01.webp",
+  "diapositivas": 17,
+  "actividades": 8
+ },
+ {
   "id": "modulo-6",
   "curso": "modulo-7-prevencion-de-caidas-en-pacientes",
   "titulo": "Prevención de caídas en pacientes",

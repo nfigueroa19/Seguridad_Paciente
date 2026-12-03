@@ -1,0 +1,3950 @@
+{
+ "id": "modulo-10",
+ "titulo": "Garantizar la seguridad en el uso de dispositivos médicos (Tecnovigilancia)",
+ "proporcion": 1.7778,
+ "puntaje": [
+  {
+   "id": "inspector",
+   "nombre": "Inspector",
+   "max": 3
+  },
+  {
+   "id": "bingo",
+   "nombre": "Bingo",
+   "max": 9
+  },
+  {
+   "id": "tablero",
+   "nombre": "Tablero",
+   "max": 9
+  },
+  {
+   "id": "retos",
+   "nombre": "Retos",
+   "max": 5
+  }
+ ],
+ "datos": {
+  "inspector": {
+   "partes": [
+    "Pantalla y alarmas",
+    "Etiqueta de mantenimiento",
+    "Carcasa",
+    "Conexiones y accesorios",
+    "Cable de alimentación"
+   ],
+   "equipos": [
+    {
+     "t": "Equipo 1 de 3: bomba de infusión, cama 12",
+     "h": [
+      [
+       1,
+       "Enciende; alarmas audibles y visibles"
+      ],
+      [
+       1,
+       "Mantenimiento preventivo vigente"
+      ],
+      [
+       1,
+       "Íntegra y limpia"
+      ],
+      [
+       1,
+       "Accesorios completos y bien conectados"
+      ],
+      [
+       1,
+       "Íntegro, sin daños"
+      ]
+     ]
+    },
+    {
+     "t": "Equipo 2 de 3: monitor de signos vitales, urgencias",
+     "h": [
+      [
+       1,
+       "Enciende; alarmas funcionando"
+      ],
+      [
+       0,
+       "Mantenimiento preventivo VENCIDO"
+      ],
+      [
+       1,
+       "Íntegra y limpia"
+      ],
+      [
+       1,
+       "Sensores completos y conectados"
+      ],
+      [
+       0,
+       "Aislamiento roto, cables expuestos"
+      ]
+     ]
+    },
+    {
+     "t": "Equipo 3 de 3: bomba de infusión, UCI",
+     "h": [
+      [
+       0,
+       "La alarma de oclusión NO suena"
+      ],
+      [
+       1,
+       "Mantenimiento preventivo vigente"
+      ],
+      [
+       1,
+       "Íntegra, limpia y desinfectada"
+      ],
+      [
+       1,
+       "Equipo de infusión bien conectado"
+      ],
+      [
+       1,
+       "Íntegro, sin daños"
+      ]
+     ]
+    }
+   ]
+  },
+  "bingo": {
+   "definiciones": [
+    "Identifica, evalúa, gestiona y previene incidentes y eventos adversos con dispositivos médicos.",
+    "Instrumento, equipo o material para prevenir, diagnosticar, tratar, rehabilitar o hacer seguimiento.",
+    "Situación con un dispositivo que causó daño al paciente o usuario.",
+    "Situación con un dispositivo que pudo causar daño, pero no lo produjo.",
+    "Actividad programada para conservar el buen funcionamiento de los equipos.",
+    "Calibración o verificación para garantizar mediciones confiables.",
+    "Instrucciones esenciales de operación segura, disponibles para quien usa el equipo.",
+    "Mide o diagnostica el estado actual de la tecnología para decidir si un equipo se repone, renueva o se da de baja",
+    "Recorridos diarios de ingeniería biomédica para detectar fallas y condiciones inseguras."
+   ]
+  },
+  "tablero": {
+   "casillas": {
+    "11": {
+     "q": "La tecnovigilancia gestiona y previene los incidentes y eventos adversos relacionados con:",
+     "o": [
+      "Medicamentos",
+      "Dispositivos médicos",
+      "Hemocomponentes"
+     ],
+     "ok": "B"
+    },
+    "12": {
+     "q": "Situación con un dispositivo que pudo causar daño, pero no lo produjo:",
+     "o": [
+      "Incidente",
+      "Evento adverso",
+      "Obsolescencia"
+     ],
+     "ok": "A"
+    },
+    "13": {
+     "q": "¿Para qué sirve el índice de obsolescencia?",
+     "o": [
+      "Medir la limpieza del equipo",
+      "Identificar equipos para actualizar, sustituir o retirar",
+      "Calibrar los equipos"
+     ],
+     "ok": "B"
+    },
+    "21": {
+     "q": "¿Qué garantiza la metrología?",
+     "o": [
+      "Mediciones confiables",
+      "Equipos más económicos",
+      "Menos capacitación"
+     ],
+     "ok": "A"
+    },
+    "22": {
+     "q": "Un equipo con una falla que compromete la seguridad:",
+     "o": [
+      "Se sigue usando con cuidado",
+      "Se repara de forma improvisada",
+      "Se retira del servicio hasta su evaluación"
+     ],
+     "ok": "C"
+    },
+    "23": {
+     "q": "Antes de incorporar una nueva tecnología se evalúan:",
+     "o": [
+      "Solo el precio",
+      "Características, instalación, capacitación y riesgos",
+      "Solo el color y el tamaño"
+     ],
+     "ok": "B"
+    },
+    "31": {
+     "q": "¿Cuál es la primera barrera de seguridad con los dispositivos?",
+     "o": [
+      "La capacitación del personal",
+      "Comprar más equipos",
+      "Usar el equipo sin revisarlo"
+     ],
+     "ok": "A"
+    },
+    "32": {
+     "q": "Si suena una alarma del equipo:",
+     "o": [
+      "Se silencia y se ignora",
+      "Se responde oportunamente y se verifica",
+      "Se desconecta sin avisar"
+     ],
+     "ok": "B"
+    },
+    "33": {
+     "q": "Las guías rápidas de uso:",
+     "o": [
+      "Reemplazan la capacitación",
+      "Complementan la capacitación y las instrucciones del fabricante",
+      "Solo las usa ingeniería biomédica"
+     ],
+     "ok": "B"
+    }
+   }
+  }
+ },
+ "diapositivas": [
+  {
+   "img": "d01.webp",
+   "texto": "Seguridad en el uso de los dispositivos médicos PROGRAMA DE TECNOVIGILANCIA"
+  },
+  {
+   "img": "d02.webp",
+   "texto": "¿Qué es la tecnovigilancia? CONCEPTO CLAVE Actividades orientadas para identificar, reportar, gestionar incidentes y eventos adversos relacionados con el uso de los dispositivos médicos a fin de tomar medidas eficiente que permitan prevenir la ocurrencia de eventos e incidentes adversos . Vigilia los dispositivos en su : Funcionamiento Calidad Desempeño Objetivo : Mejorar la protección de la salud y la seguridad de los pacientes, usuarios y todo aquel que se vea implicado directa o indirectamente con el Dispositivo Medico"
+  },
+  {
+   "img": "d03.webp",
+   "texto": "¿Qué son los dispositivos médicos? EQUIPOS BIOMEDICOS , INSUMOS MEDICOS QUIRURGICOS, MATERIAL DE OSTEOSISNTESIS, INTRUMENTAL Y OTROS PRODUC TOS . Se usan para: Prevención Diagnóstico Tratamiento Soporte vital o fisiológico Mascarillas y respiradores Apositos para heridas Ventiladores mecánicos Monitor de signos vitales Rayos X Garantizar el uso seguro : capacitación , verificación y aplicar los protocolos . Supervisión"
+  },
+  {
+   "img": "d04.webp",
+   "texto": "Capacitación: la primera barrera CADA COLABORADOR DEBE CONOCER DEL EQUIPO BIOMEDICO 1 Funcionamiento 2 Indicaciones de uso 3 Limitaciones 4 Alarmas 5 Limpieza 6 El actuar ante una falla No utilice equipos sin la competencia necesaria para su manejo seguro ."
+  },
+  {
+   "img": "d05.webp",
+   "texto": "Rondas, mantenimiento y metrología VIGILANCIA DE LOS EQUIPOS PARA EL CORRECTO FUNCIONAMIENTO, ESTADO Y SEGURIDAD DURANTE EL USO Ronda s de seguridad Ejecutadas por Ingenieria Biomedica y tecnovigilancia D etectan fallas y condic iones inseguras Verifican el estado y funcionamiento de los equipos Mantenimiento El Preventivo son la actividades de limpieza, lubricación y ajuste del equipo para evita fallos y/o averías , y se ejecuta según programación El Correctivo son las actividades para reparar o restaurar el funcionamiento del equipo al identificar una falla o avería . Metrología o Calibración Es la calibración y medición de los equipos para evaluar la exactitud y confiabilidad Garantiza el buen funcionamiento , seguridad de los equipos durante la atención. Equipo con falla que compromete la seguridad del paciente : rotular con la inconsistencia presentada, informar al personal biomédico y retír arlo del lugar para revisión."
+  },
+  {
+   "img": "d06.webp",
+   "texto": "Ciclo de vida de la tecnología biomédica DESDE LA COMPRA HASTA LA REPOSICIÓN Planeación y adquisción Instalación Uso seguro Mantenimiento Disposición final y Renovación Planeación y Adquisición - Evaluación de necesidades del servicio, perfil epidemiológico, y criterios de costo - efectividad. - Guía de adquisición de tecnología soportado en criterios técnicos, normativos y de calidad. Instalación Validación e incorporación de la tecnologías previo instalación que incluye : Verificación del estado físico funcional y características del equipo. Pruebas de funcionamiento Verificación de documentación Capacitación en el buen manejo del equipo. Ingreso al inventario físico Medición del índice de obsolescencia de tecnología , para determinar los equip os a reponer , renovar o dar de baja. Aplicar el procedimiento de baja de equipos y disposición final. Ejecutar el Plan de reposición de la tecnología . Uso Seguro y mantenimiento Capacitación continua al operario Mantenimiento preventivo Mantenimiento correctivo Guías Rápidas Metrologia Rondas diarias y trimestrales Disposición final y renovación TECNOVIGILANCIA"
+  },
+  {
+   "img": "d07.webp",
+   "texto": "Reporte de eventos, incidentes y condiciones inseguras REPORTE OPORTUNAMENTE Evento adverso DAÑO al paciente o usuario A sociado y/o generado por un dispositivo medico No intencional Incidente Pudo ocasionar daño al paciente , pero NO lo produjo Asociado y/o generado por un Dispositivo medico No intencional Ante la ocurrencia de un Evento e Incidente adverso : 1 Proteja y estabilice al paciente (si lo requiere). 2 Suspenda el uso del dispositivo si corresponde y/o cámbielo. 3 Comunique la situación al personal asistencial presente 4 Conserve la información y Registre el evento /incidente ( HC del paciente , datos del Dispositivo, fecha de ocurrencia, etc ) en la plataforma web También se reportan las acciones inseguras y los problemas de seguridad con los dispositivos . 5 Guarde el dispositivo (insumo o instrumental) contaminado en bolsa roja de riesgo biológico; en caso de no estar contaminado, deposítelo en una bolsa transparente. Entregue a Farmacia el dispositivo NO contaminado y a la central de esterilización el dispositivo contaminado (sangre o fluidos ) debidamente rotulado. 6 Rotule la bolsa Roja o transparentes con lel Nombre y el Nro HC del paciente. 6"
+  },
+  {
+   "img": "d08.webp",
+   "texto": "Barreras de seguridad durante el uso del Equipo Biomedico ANTES DE USAR, VERIFIQUE Identificación Integridad física Limpieza Funcionamiento Conexiones Accesorios Alarmas Mantenimiento vigente Durante el uso Vigile el desempeño Responda a tiempo a cualquier alteración o falla Atienda las alarmas Nunca Ignore alarmas Improvise reparaciones Continúe usando un equipo con fallas"
+  },
+  {
+   "img": "d09.webp",
+   "texto": "Juego 1: Inspector de equipos REVISA LAS 5 PARTES DEL EQUIPO Y DECIDE SI SE PUEDE USAR HALLAZGOS",
+   "juego": "inspector",
+   "formas": [
+    {
+     "n": "Insp_Equipo",
+     "x": 17.25,
+     "y": 25.33,
+     "w": 33.0,
+     "h": 3.72,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Equipo 1 de 3: bomba de infusión, cama 12",
+         "sz": 1.354,
+         "b": true,
+         "c": "#1E6E7A"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Insp_P1",
+     "x": 18.75,
+     "y": 33.07,
+     "w": 16.5,
+     "h": 16.0,
+     "g": "roundRect",
+     "f": "#142B20",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Pantalla y alarmas",
+         "sz": 1.354,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.15,
+     "l": "#1E6E7A",
+     "lw": 0.208
+    },
+    {
+     "n": "Insp_P2",
+     "x": 36.15,
+     "y": 33.07,
+     "w": 12.15,
+     "h": 16.0,
+     "g": "roundRect",
+     "f": "#FFF2B3",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Etiqueta",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": " de ",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": "mantenimiento",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.15,
+     "l": "#1E6E7A",
+     "lw": 0.208
+    },
+    {
+     "n": "Insp_P3",
+     "x": 18.75,
+     "y": 51.33,
+     "w": 10.5,
+     "h": 10.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Carcasa",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.15,
+     "l": "#1E6E7A",
+     "lw": 0.208
+    },
+    {
+     "n": "Insp_P4",
+     "x": 30.15,
+     "y": 51.33,
+     "w": 18.15,
+     "h": 10.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Conexiones y accesorios",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.15,
+     "l": "#1E6E7A",
+     "lw": 0.208
+    },
+    {
+     "n": "Insp_P5",
+     "x": 20.25,
+     "y": 66.27,
+     "w": 26.25,
+     "h": 4.8,
+     "g": "roundRect",
+     "f": "#5B6B63",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Cable de alimentación",
+         "sz": 1.25,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.15,
+     "l": "#1E6E7A",
+     "lw": 0.208
+    },
+    {
+     "n": "Insp_H1",
+     "x": 51.38,
+     "y": 32.0,
+     "w": 43.12,
+     "h": 4.67,
+     "g": "rect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Pantalla y alarmas: sin revisar",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Insp_H2",
+     "x": 51.38,
+     "y": 37.33,
+     "w": 43.12,
+     "h": 4.67,
+     "g": "rect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Etiqueta de mantenimiento: sin revisar",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Insp_H3",
+     "x": 51.38,
+     "y": 42.67,
+     "w": 43.12,
+     "h": 4.67,
+     "g": "rect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Carcasa: sin revisar",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Insp_H4",
+     "x": 51.38,
+     "y": 48.0,
+     "w": 43.12,
+     "h": 4.67,
+     "g": "rect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Conexiones y accesorios: sin revisar",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Insp_H5",
+     "x": 51.38,
+     "y": 53.33,
+     "w": 43.12,
+     "h": 4.67,
+     "g": "rect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Cable de alimentación: sin revisar",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Insp_Usar",
+     "x": 51.38,
+     "y": 59.6,
+     "w": 21.0,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓  Usar el equipo",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3
+    },
+    {
+     "n": "Insp_Retirar",
+     "x": 73.5,
+     "y": 59.6,
+     "w": 21.0,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "⚠  Retirar y reportar",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3
+    },
+    {
+     "n": "Insp_Retro",
+     "x": 51.38,
+     "y": 67.33,
+     "w": 43.12,
+     "h": 6.0,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto! Retíralo del servicio, rotúlalo, comunica y reporta la falla.  Puntaje: 3 de 3.",
+         "sz": 1.25,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Boton_Reiniciar",
+     "x": 17.25,
+     "y": 72.27,
+     "w": 14.25,
+     "h": 5.07,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "↺ Reiniciar",
+         "sz": 1.25,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#196C33",
+     "lw": 0.13
+    }
+   ]
+  },
+  {
+   "img": "d10.webp",
+   "texto": "Juego 2: Bingo de tecnovigilancia y gestión de la tecnologia SACA UNA BALOTA, LEE LA DEFINICIÓN Y MARCA EL TÉRMINO EN TU CARTÓN B I N G O",
+   "juego": "bingo",
+   "formas": [
+    {
+     "n": "Bin_3_1",
+     "x": 17.82,
+     "y": 34.63,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Evento",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": "adverso",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_7_2",
+     "x": 31.02,
+     "y": 34.63,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Guía rápida de uso",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_5_3",
+     "x": 44.22,
+     "y": 34.63,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Mantenimiento",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": "preventivo",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_1_4",
+     "x": 17.82,
+     "y": 46.09,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Tecnovigilancia",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_9_5",
+     "x": 31.02,
+     "y": 46.09,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Rondas de seguridad",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_6_6",
+     "x": 44.22,
+     "y": 46.09,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Metrología",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_2_7",
+     "x": 17.82,
+     "y": 57.56,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Dispositivo médico",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_8_8",
+     "x": 31.02,
+     "y": 57.56,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Índice de ",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        },
+        {
+         "t": "Obsolescencia",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_4_9",
+     "x": 44.22,
+     "y": 57.56,
+     "w": 12.6,
+     "h": 10.4,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incidente",
+         "sz": 1.354,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "l": "#1E6E7A",
+     "lw": 0.156
+    },
+    {
+     "n": "Bin_Sacar",
+     "x": 59.07,
+     "y": 27.56,
+     "w": 9.38,
+     "h": 16.67,
+     "g": "ellipse",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": [
+        {
+         "t": "Sacar",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      },
+      {
+       "al": "center",
+       "sa": 0.0,
+       "r": [
+        {
+         "t": "balota",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Bin_Contador",
+     "x": 69.57,
+     "y": 28.63,
+     "w": 24.75,
+     "h": 3.95,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Balota 0 de 9",
+         "sz": 1.458,
+         "b": true,
+         "c": "#5E6E63"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Bin_Aciertos",
+     "x": 69.57,
+     "y": 34.63,
+     "w": 24.75,
+     "h": 4.85,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Aciertos: 0",
+         "sz": 1.875,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Bin_Definicion",
+     "x": 59.07,
+     "y": 46.63,
+     "w": 35.25,
+     "h": 21.33,
+     "g": "roundRect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 1.667,
+         "b": false,
+         "c": "#000000",
+         "t": "Haz clic en «Sacar balota» para leer la primera definición"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Bin_Retro",
+     "x": 59.07,
+     "y": 69.29,
+     "w": 35.25,
+     "h": 6.4,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto! Saca la siguiente balota.",
+         "sz": 1.354,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    }
+   ]
+  },
+  {
+   "img": "d11.webp",
+   "texto": "Juego 3: Tablero de puntos ELIGE UNA CATEGORÍA Y UN VALOR, Y RESPONDE (UN SOLO INTENTO) Conceptos Mantenimiento y equipos Uso seguro y reporte",
+   "juego": "tablero",
+   "formas": [
+    {
+     "n": "Tab_1_1",
+     "x": 17.25,
+     "y": 34.4,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "100",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_1_2",
+     "x": 17.25,
+     "y": 43.47,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "200",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_1_3",
+     "x": 17.25,
+     "y": 52.53,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "300",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_2_1",
+     "x": 33.15,
+     "y": 34.4,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "100",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_2_2",
+     "x": 33.15,
+     "y": 43.47,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "200",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_2_3",
+     "x": 33.15,
+     "y": 52.53,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "300",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_3_1",
+     "x": 49.05,
+     "y": 34.4,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "100",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_3_2",
+     "x": 49.05,
+     "y": 43.47,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "200",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_3_3",
+     "x": 49.05,
+     "y": 52.53,
+     "w": 15.0,
+     "h": 8.0,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "300",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Tab_Puntos",
+     "x": 17.25,
+     "y": 62.27,
+     "w": 46.8,
+     "h": 6.4,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Puntos: 0  ·  Aciertos: 0 de 9",
+         "sz": 1.667,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Tab_Pregunta",
+     "x": 65.62,
+     "y": 26.0,
+     "w": 28.88,
+     "h": 18.4,
+     "g": "roundRect",
+     "f": "#DDEEF0",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Elige una casilla del tablero",
+         "sz": 1.458,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Tab_O_A",
+     "x": 65.62,
+     "y": 45.6,
+     "w": 28.88,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "A.",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2,
+     "l": "#1E6E7A",
+     "lw": 0.13
+    },
+    {
+     "n": "Tab_O_B",
+     "x": 65.62,
+     "y": 53.6,
+     "w": 28.88,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "B.",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2,
+     "l": "#1E6E7A",
+     "lw": 0.13
+    },
+    {
+     "n": "Tab_O_C",
+     "x": 65.62,
+     "y": 61.6,
+     "w": 28.88,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "C.",
+         "sz": 1.25,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.9,
+      0.45,
+      0.9,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2,
+     "l": "#1E6E7A",
+     "lw": 0.13
+    },
+    {
+     "n": "Tab_Retro",
+     "x": 17.25,
+     "y": 70.0,
+     "w": 46.8,
+     "h": 6.0,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto! Ganas 100 puntos.",
+         "sz": 1.25,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    }
+   ]
+  },
+  {
+   "img": "d12.webp",
+   "texto": "Reto 1: Evento adverso HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Qué es un evento adverso relacionado con un dispositivo médico?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "El evento adverso implica daño; el incidente pudo causarlo, pero no lo produjo.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 20.38,
+     "y": 41.42,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Una situación que pudo causar daño, pero no lo hizo",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 42.49,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_ok",
+     "x": 20.38,
+     "y": 51.82,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Un ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "daño",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " al ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "paciente",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " o ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "usuario",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "asociado",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "al ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "dispositivo",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " medico",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 52.89,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 62.22,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Una falla sin relación con la atención",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 63.29,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 81.94,
+     "y": 24.82,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 86.82,
+    "y": 13.76,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d13.webp",
+   "texto": "Reto 2: Rondas de seguridad HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿ Quiénes realizan las rondas de seguridad de los equipos ? Correcta la A",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Las rondas permiten identificar fallas, condiciones inseguras y necesidades de intervención.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 20.38,
+     "y": 38.94,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Ingeniería",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "biomédica",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " y ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "responsable",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " de tecnovigilancia",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 40.01,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 20.38,
+     "y": 49.34,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "El personal asistencial ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 50.41,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 59.74,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Solo el área de compras",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 60.81,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 23.61,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 12.54,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d14.webp",
+   "texto": "Reto 3: Antes de usar HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Antes de usar un Dispositivo medico (insumo medico quirúrgico, instrumental, , material de osteosíntesis, entre otros, se debe verificar : Correcta la C",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "La verificación previa completa es una barrera de seguridad.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 19.74,
+     "y": 39.59,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Revisar únicamente el rotulado y confirmar que el empaque esté cerrado",
+         "sz": 1.667,
+         "b": false,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": ".",
+         "sz": 1.667,
+         "b": false,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 20.49,
+     "y": 40.66,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 19.74,
+     "y": 49.99,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Comprobar solo que el insumo, instrumental o material de osteosíntesis esté disponible en el área o mesa de trabajo.",
+         "sz": 1.667,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 20.49,
+     "y": 51.06,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_ok",
+     "x": 19.74,
+     "y": 60.39,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Empaque íntegro, rotulado (vigencia, lote, registro INVIMA), estado físico,  funcionamiento y condiciones adecuadas. ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 20.49,
+     "y": 61.46,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 84.62,
+     "y": 24.26,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 89.49,
+    "y": 13.19,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d15.webp",
+   "texto": "Reto 4: Falla del equipo HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Ante una falla del dispositivo durante la atención, ¿qué se hace primero?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Primero se protege al paciente; luego se comunica, se conserva la información y se reporta.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 20.38,
+     "y": 40.77,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Proteger",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " al ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "paciente",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " y suspender el ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "uso",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "cuando",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "corresponda",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 41.84,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 20.38,
+     "y": 51.17,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Repararlo de forma improvisada",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 52.24,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 61.57,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Continuar y reportar al final del turno",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 62.64,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 25.44,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 14.37,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d16.webp",
+   "texto": "Reto 5: Limpieza HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO La limpieza y desinfección de los Equipos biomedicos se realiza según : Respuesta correcta la C",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Se aplica el proceso que corresponda según la clasificación, el uso y el fabricante.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 19.82,
+     "y": 38.55,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "La ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "preferencia",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " de ",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": "cada",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        },
+        {
+         "t": " persona",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 20.57,
+     "y": 39.62,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_ok",
+     "x": 19.82,
+     "y": 48.95,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Después del uso con el paciente, y antes y después del mantenimiento preventivo o correctivo.",
+         "sz": 1.667,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 20.57,
+     "y": 50.02,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 19.82,
+     "y": 59.35,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Solo cuando se ven sucios",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 20.57,
+     "y": 60.42,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 84.69,
+     "y": 23.22,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 89.57,
+    "y": 12.15,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d17.webp",
+   "texto": "Cierre: la tecnología segura protege la vida RECUERDA VERIFICA EL DISPOSITIVO ANTES DE USARLO, IDENTIFICA LAS FALLAS Y REPORTA. La tecnología segura también protege la vida. Personal asistencial Capacitarce y u sa r correctamente la tecnología , , realizar la limpieza y verificación , comunica r las fallas y reporta r todo evento, incidente o problema de seguridad Biomédica y tecnovigilancia Rondas de seguridad , mantenimiento preventivo y correctivo , metrología , evaluación y gestión de l ciclo de la tecnologia .",
+   "juego": "cierre",
+   "formas": [
+    {
+     "n": "Boton_Puntaje",
+     "x": 17.25,
+     "y": 65.33,
+     "w": 19.5,
+     "h": 8.27,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Ver mi puntaje",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Puntaje_Final",
+     "x": 38.25,
+     "y": 65.33,
+     "w": 44.25,
+     "h": 8.27,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Haz clic en «Ver mi puntaje»",
+         "sz": 1.458,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    }
+   ]
+  }
+ ]
+}

@@ -121,6 +121,62 @@ MODULOS = [
         },
     },
     {
+        # OJO: el id del curso en D1 es «9-seguridad-del-binomio-madre-hijo» pero su título es «Módulo 10: Garantizar la
+        # seguridad en el uso de dispositivos médicos – Tecnovigilancia» (el id quedó de un curso copiado).
+        'id': 'modulo-10', 'curso': '9-seguridad-del-binomio-madre-hijo', 'pptx': 'modulo-10-tecnovigilancia.pptm',
+        'portada': 1, 'macros': True,
+        'titulo': 'Garantizar la seguridad en el uso de dispositivos médicos (Tecnovigilancia)',
+        'descripcion': 'Qué es la tecnovigilancia, capacitación, rondas, mantenimiento y metrología, ciclo de vida, reporte y barreras de seguridad, con tres juegos (inspector de equipos, bingo y tablero de puntos) y cinco retos con puntaje.',
+        'puntaje': [{'id': 'inspector', 'nombre': 'Inspector', 'max': 3}, {'id': 'bingo', 'nombre': 'Bingo', 'max': 9},
+                    {'id': 'tablero', 'nombre': 'Tablero', 'max': 9}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Transcrito de las macros (ParteNombre, InspEquipo, InspDato, Definicion y TabDato del módulo Interactividad del .pptm).
+        # Donde el texto guardado en la diapositiva difiere de la macro se usa el de la diapositiva (más reciente y sin dar la
+        # respuesta): definición 8 del bingo y pregunta 1-1 del tablero.
+        'datos': {
+            'inspector': {
+                'partes': ['Pantalla y alarmas', 'Etiqueta de mantenimiento', 'Carcasa', 'Conexiones y accesorios', 'Cable de alimentación'],
+                'equipos': [
+                    {'t': 'Equipo 1 de 3: bomba de infusión, cama 12', 'h': [
+                        [1, 'Enciende; alarmas audibles y visibles'], [1, 'Mantenimiento preventivo vigente'], [1, 'Íntegra y limpia'],
+                        [1, 'Accesorios completos y bien conectados'], [1, 'Íntegro, sin daños']]},
+                    {'t': 'Equipo 2 de 3: monitor de signos vitales, urgencias', 'h': [
+                        [1, 'Enciende; alarmas funcionando'], [0, 'Mantenimiento preventivo VENCIDO'], [1, 'Íntegra y limpia'],
+                        [1, 'Sensores completos y conectados'], [0, 'Aislamiento roto, cables expuestos']]},
+                    {'t': 'Equipo 3 de 3: bomba de infusión, UCI', 'h': [
+                        [0, 'La alarma de oclusión NO suena'], [1, 'Mantenimiento preventivo vigente'], [1, 'Íntegra, limpia y desinfectada'],
+                        [1, 'Equipo de infusión bien conectado'], [1, 'Íntegro, sin daños']]}]},
+            'bingo': {'definiciones': [
+                'Identifica, evalúa, gestiona y previene incidentes y eventos adversos con dispositivos médicos.',
+                'Instrumento, equipo o material para prevenir, diagnosticar, tratar, rehabilitar o hacer seguimiento.',
+                'Situación con un dispositivo que causó daño al paciente o usuario.',
+                'Situación con un dispositivo que pudo causar daño, pero no lo produjo.',
+                'Actividad programada para conservar el buen funcionamiento de los equipos.',
+                'Calibración o verificación para garantizar mediciones confiables.',
+                'Instrucciones esenciales de operación segura, disponibles para quien usa el equipo.',
+                'Mide o diagnostica el estado actual de la tecnología para decidir si un equipo se repone, renueva o se da de baja',
+                'Recorridos diarios de ingeniería biomédica para detectar fallas y condiciones inseguras.']},
+            'tablero': {'casillas': {
+                '11': {'q': 'La tecnovigilancia gestiona y previene los incidentes y eventos adversos relacionados con:',
+                       'o': ['Medicamentos', 'Dispositivos médicos', 'Hemocomponentes'], 'ok': 'B'},
+                '12': {'q': 'Situación con un dispositivo que pudo causar daño, pero no lo produjo:',
+                       'o': ['Incidente', 'Evento adverso', 'Obsolescencia'], 'ok': 'A'},
+                '13': {'q': '¿Para qué sirve el índice de obsolescencia?',
+                       'o': ['Medir la limpieza del equipo', 'Identificar equipos para actualizar, sustituir o retirar', 'Calibrar los equipos'], 'ok': 'B'},
+                '21': {'q': '¿Qué garantiza la metrología?',
+                       'o': ['Mediciones confiables', 'Equipos más económicos', 'Menos capacitación'], 'ok': 'A'},
+                '22': {'q': 'Un equipo con una falla que compromete la seguridad:',
+                       'o': ['Se sigue usando con cuidado', 'Se repara de forma improvisada', 'Se retira del servicio hasta su evaluación'], 'ok': 'C'},
+                '23': {'q': 'Antes de incorporar una nueva tecnología se evalúan:',
+                       'o': ['Solo el precio', 'Características, instalación, capacitación y riesgos', 'Solo el color y el tamaño'], 'ok': 'B'},
+                '31': {'q': '¿Cuál es la primera barrera de seguridad con los dispositivos?',
+                       'o': ['La capacitación del personal', 'Comprar más equipos', 'Usar el equipo sin revisarlo'], 'ok': 'A'},
+                '32': {'q': 'Si suena una alarma del equipo:',
+                       'o': ['Se silencia y se ignora', 'Se responde oportunamente y se verifica', 'Se desconecta sin avisar'], 'ok': 'B'},
+                '33': {'q': 'Las guías rápidas de uso:',
+                       'o': ['Reemplazan la capacitación', 'Complementan la capacitación y las instrucciones del fabricante', 'Solo las usa ingeniería biomédica'], 'ok': 'B'}}},
+        },
+    },
+    {
         'id': 'modulo-6', 'curso': 'modulo-7-prevencion-de-caidas-en-pacientes', 'pptx': 'modulo-6-caidas.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Prevención de caídas en pacientes',
@@ -582,6 +638,9 @@ JUEGOS = [  # (juego, patrón del nombre que lo identifica, patrón de las forma
     ('orden', r'Ord_slot_', r'(Ord_|Puntaje_Orden$|Boton_Repetir$)'),          # módulo 5: ordenar los 5 momentos
     ('memoria', r'Mem_[FB]_', r'(Mem_|Puntaje_Memoria$|Boton_Repetir$)'),       # módulo 5: parejas de aislamientos
     ('metodo', r'Met_', r'(Met_|Boton_Repetir$)'),                              # módulo 5: ¿alcohol o agua y jabón?
+    ('inspector', r'Insp_P\d', r'(Insp_|Boton_Reiniciar$)'),                   # módulo 10: inspector de equipos
+    ('bingo', r'Bin_\d_\d', r'(Bin_|Boton_Reiniciar$)'),                        # módulo 10: bingo de tecnovigilancia
+    ('tablero', r'Tab_\d_\d', r'(Tab_|Boton_Reiniciar$)'),                      # módulo 10: tablero de puntos
     ('vf', r'VF_', r'(VF_|Puntaje_VF$|Boton_Reiniciar$)'),
     ('caza', r'Caz_[RS]_', r'(Caz_|Puntaje_Caza$|Boton_Reiniciar$)'),
     ('ahorcado', r'Ahc_', r'(Ahc_|Tecla_|Boton_Reiniciar$)'),
@@ -746,6 +805,39 @@ def inicial(d, datos):
     elif n == 'Met_Contador':
         _texto(d, ['Situación 1 de %d' % len(datos['metodo']['situaciones'])])
     elif n == 'Met_Retro':
+        d['oculto'] = True
+    # --- Módulo 10: inspector de equipos, bingo y tablero (estado de «Reiniciar» de las macros) ---
+    elif re.fullmatch(r'Insp_P\d', n):
+        d['l'], d['lw'] = '#1E6E7A', round(2 * PT_CQW, 3)
+    elif n == 'Insp_Equipo':
+        _texto(d, [datos['inspector']['equipos'][0]['t']])
+    elif re.fullmatch(r'Insp_H\d', n):
+        d['f'] = '#DDEEF0'
+        _texto(d, [datos['inspector']['partes'][int(n[-1]) - 1] + ': sin revisar'], color='#203728')
+    elif n == 'Insp_Retro':
+        d['oculto'] = True
+    elif re.fullmatch(r'Bin_\d_\d', n):
+        d['f'] = '#FFFFFF'
+        _recolorear(d, '#203728')
+    elif n == 'Bin_Contador':
+        _texto(d, ['Balota 0 de 9'])
+    elif n == 'Bin_Aciertos':
+        _texto(d, ['Aciertos: 0'])
+    elif n == 'Bin_Definicion':
+        _texto(d, ['Haz clic en «Sacar balota» para leer la primera definición'])
+    elif n == 'Bin_Retro':
+        d['oculto'] = True
+    elif re.fullmatch(r'Tab_\d_\d', n):
+        d['f'] = NARANJA
+        _texto(d, [str(int(n[-1]) * 100)])
+    elif n == 'Tab_Puntos':
+        _texto(d, ['Puntos: 0  ·  Aciertos: 0 de 9'])
+    elif n == 'Tab_Pregunta':
+        _texto(d, ['Elige una casilla del tablero'])
+    elif re.fullmatch(r'Tab_O_[ABC]', n):
+        d['f'] = '#FFFFFF'
+        _texto(d, [n[-1] + '.'])
+    elif n == 'Tab_Retro':
         d['oculto'] = True
     # --- Módulo 4: clasificar y verdadero o falso ---
     elif n.startswith('Con_'):

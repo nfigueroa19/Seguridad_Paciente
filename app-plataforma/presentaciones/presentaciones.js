@@ -442,6 +442,9 @@
     orden: /^(Ord_\d|Boton_Reiniciar$)/,
     memoria: /^(Mem_B_|Boton_Reiniciar$)/,
     metodo: /^(Met_(Alcohol|Agua)|Boton_Reiniciar$)/,
+    inspector: /^(Insp_P\d|Insp_Usar|Insp_Retirar|Boton_Reiniciar$)/,
+    bingo: /^(Bin_\d_\d|Bin_Sacar|Boton_Reiniciar$)/,
+    tablero: /^(Tab_\d_\d|Tab_O_[ABC]|Boton_Reiniciar$)/,
     vf: /^(VF_|Boton_Reiniciar$)/,
     caza: /^(Caz_[RS]_\d|Boton_Reiniciar$)/,
     ahorcado: /^(Tecla_\d+|Ahc_Siguiente)$/,
@@ -1096,6 +1099,150 @@
             ver('Met_Retro', false);
             ocupadoT = false;
           }, 2200);
+        });
+      });
+    }
+
+    /* --- Módulo 10, juego 1: inspector de equipos (3 equipos; se revisan las 5 partes y se decide si se usa) --- */
+    else if (juego === 'inspector') {
+      var eqI = pres.datos.inspector.equipos, parI = pres.datos.inspector.partes, rI = 1, visI = {}, hechoI = false, ocupadoI = false, ptsI = 0;
+      var prepararI = function (r) {   // deja el equipo r listo para revisar (macro PrepararInspector)
+        rI = r; visI = {}; hechoI = false;
+        texto('Insp_Equipo', eqI[r - 1].t);
+        for (var k = 1; k <= 5; k++) {
+          borde('Insp_P' + k, '#1E6E7A', 2);
+          fondo_('Insp_H' + k, '#DDEEF0'); texto('Insp_H' + k, parI[k - 1] + ': sin revisar', '#203728');
+          if (F['Insp_P' + k]) F['Insp_P' + k].el.disabled = false;
+        }
+        ver('Insp_Retro', false);
+        anunciar(eqI[r - 1].t + '. Revisa las 5 partes.');
+      };
+      for (var kI = 1; kI <= 5; kI++) (function (k) {
+        clic('Insp_P' + k, function () {
+          if (hechoI || ocupadoI) return;
+          var dato = eqI[rI - 1].h[k - 1], bien = dato[0] === 1;
+          visI[k] = true;
+          borde('Insp_P' + k, bien ? '#196C33' : '#C62828', 5);
+          fondo_('Insp_H' + k, bien ? '#C8E6C9' : '#F4C7C7'); texto('Insp_H' + k, parI[k - 1] + ': ' + dato[1], '#203728');
+          anunciar(parI[k - 1] + ': ' + dato[1] + (bien ? '. Bien.' : '. Falla.'));
+        });
+      })(kI);
+      ['Insp_Usar', 'Insp_Retirar'].forEach(function (n) {
+        clic(n, function () {
+          if (hechoI || ocupadoI) return;
+          for (var k = 1; k <= 5; k++) {
+            if (!visI[k]) {
+              fondo_('Insp_Retro', COLOR.naranja); texto('Insp_Retro', 'Primero revisa las 5 partes del equipo.'); ver('Insp_Retro', true);
+              anunciar('Primero revisa las 5 partes del equipo.');
+              return;
+            }
+          }
+          var todoBien = eqI[rI - 1].h.every(function (x) { return x[0] === 1; });
+          var usar = n === 'Insp_Usar', ok = usar === todoBien, msg;
+          if (ok) ptsI++;
+          hechoI = true;
+          if (ok && usar) msg = '¡Correcto! Todo está en buen estado: el equipo se puede usar.';
+          else if (ok) msg = '¡Correcto! Retíralo del servicio, rotúlalo, comunica y reporta la falla.';
+          else if (usar) msg = 'Incorrecto: tiene fallas que comprometen la seguridad. Debe retirarse y reportarse.';
+          else msg = 'Incorrecto: todas las partes están bien; el equipo se puede usar.';
+          if (rI >= 3) msg += '  Puntaje: ' + ptsI + ' de 3.';
+          fondo_('Insp_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Insp_Retro', msg); ver('Insp_Retro', true);
+          anunciar(msg);
+          if (rI < 3) {
+            ocupadoI = true;
+            espera(function () { prepararI(rI + 1); ocupadoI = false; }, 3500);
+          } else {
+            guardar('inspector', ptsI); terminadoJuego = true; terminar();
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 10, juego 2: bingo de tecnovigilancia (9 balotas; cada acierto al primer intento suma) --- */
+    else if (juego === 'bingo') {
+      var defB = pres.datos.bingo.definiciones, salidasB = [], actB = 0, falloB = false, ocupadoB = false, ptsB = 0, marcadasB = {}, lineaB = false;
+      var celdaB = {};   // número de término -> nombre de la casilla (Bin_<término>_<posición>)
+      nombres(/^Bin_\d_\d$/).forEach(function (n) { celdaB[n.charAt(4)] = n; });
+      var LINEAS = ['123', '456', '789', '147', '258', '369', '159', '357'];   // por posición en el cartón (3 x 3)
+      var posB = {};
+      nombres(/^Bin_\d_\d$/).forEach(function (n) { posB[n.charAt(6)] = n; });
+      var hayLinea = function () {
+        return LINEAS.some(function (l) { return l.split('').every(function (p) { return marcadasB[posB[p]]; }); });
+      };
+      clic('Bin_Sacar', function () {
+        if (actB || ocupadoB || salidasB.length >= 9) return;
+        var pend = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (k) { return salidasB.indexOf(k) < 0; });
+        actB = pend[Math.floor(Math.random() * pend.length)];
+        salidasB.push(actB); falloB = false;
+        texto('Bin_Contador', 'Balota ' + salidasB.length + ' de 9'); texto('Bin_Definicion', defB[actB - 1]); ver('Bin_Retro', false);
+        anunciar('Balota ' + salidasB.length + ' de 9. ' + defB[actB - 1]);
+      });
+      nombres(/^Bin_\d_\d$/).forEach(function (n) {
+        clic(n, function (el) {
+          if (!actB || ocupadoB || marcadasB[n]) return;
+          var k = Number(n.charAt(4));
+          if (k === actB) {
+            marcadasB[n] = true; fondo_(n, COLOR.verde); tinta(n, '#fff');
+            if (!falloB) ptsB++;
+            texto('Bin_Aciertos', 'Aciertos: ' + ptsB);
+            actB = 0;
+            var msg = '¡Correcto! Saca la siguiente balota.';
+            if (!lineaB && hayLinea()) { lineaB = true; msg = '¡BINGO! Completaste una línea. Sigue sacando balotas.'; }
+            if (salidasB.length >= 9) {
+              msg = '¡Cartón completo! Aciertos al primer intento: ' + ptsB + ' de 9.';
+              guardar('bingo', ptsB); terminadoJuego = true;
+            }
+            fondo_('Bin_Retro', COLOR.verde); texto('Bin_Retro', msg); ver('Bin_Retro', true);
+            anunciar(msg);
+            if (terminadoJuego) terminar();
+          } else {   // equivocada: parpadea 0,7 s y esta balota ya no suma
+            falloB = true; ocupadoB = true;
+            fondo_(n, COLOR.rosaOpc);
+            fondo_('Bin_Retro', COLOR.naranja); texto('Bin_Retro', 'No es ese término. Busca de nuevo (esta balota ya no suma).'); ver('Bin_Retro', true);
+            anunciar('No es ese término. Busca de nuevo.');
+            espera(function () { fondo_(n, COLOR.blanco); ocupadoB = false; }, 700);
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 10, juego 3: tablero de puntos (9 casillas, un solo intento por pregunta) --- */
+    else if (juego === 'tablero') {
+      var casT = pres.datos.tablero.casillas, actT = '', respT = {}, nT = 0, ptsPT = 0, aciertosT = 0;
+      var puntosT = function () { texto('Tab_Puntos', 'Puntos: ' + ptsPT + '  ·  Aciertos: ' + aciertosT + ' de 9'); };
+      nombres(/^Tab_\d_\d$/).forEach(function (n) {
+        clic(n, function () {
+          if (actT || respT[n] !== undefined) return;
+          var c = n.charAt(4), v = Number(n.charAt(6)), q = casT[c + v];
+          actT = n;
+          fondo_(n, '#1E6E7A');
+          texto('Tab_Pregunta', '(' + v * 100 + ' puntos)  ' + q.q);
+          ['A', 'B', 'C'].forEach(function (L, i) { fondo_('Tab_O_' + L, COLOR.blanco); texto('Tab_O_' + L, L + '.  ' + q.o[i]); });
+          ver('Tab_Retro', false);
+          anunciar('(' + v * 100 + ' puntos) ' + q.q + ' A. ' + q.o[0] + '. B. ' + q.o[1] + '. C. ' + q.o[2] + '.');
+        });
+      });
+      ['A', 'B', 'C'].forEach(function (L) {
+        clic('Tab_O_' + L, function () {
+          if (!actT) return;
+          var n = actT, c = n.charAt(4), v = Number(n.charAt(6)), q = casT[c + v], ok = L === q.ok;
+          actT = ''; nT++;
+          fondo_('Tab_O_' + q.ok, COLOR.palido);
+          var msg;
+          if (ok) {
+            ptsPT += v * 100; aciertosT++; respT[n] = 1;
+            fondo_(n, COLOR.verde); texto(n, '+' + v * 100);
+            msg = '¡Correcto! Ganas ' + v * 100 + ' puntos.';
+          } else {
+            respT[n] = 0;
+            fondo_('Tab_O_' + L, COLOR.rosaOpc); fondo_(n, COLOR.gris); texto(n, '0');
+            msg = 'Incorrecto. La respuesta correcta es la ' + q.ok + '.';
+          }
+          puntosT();
+          if (nT >= 9) { msg += '  Tablero completo: ' + ptsPT + ' puntos.'; guardar('tablero', aciertosT); terminadoJuego = true; }
+          fondo_('Tab_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Tab_Retro', msg); ver('Tab_Retro', true);
+          anunciar(msg);
+          if (terminadoJuego) terminar();
         });
       });
     }
