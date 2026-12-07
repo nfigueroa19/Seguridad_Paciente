@@ -1,0 +1,88 @@
+{
+ "tipo": "omisiones",
+ "titulo": "Lo que no se dijo",
+ "etiqueta": "Comunicación efectiva",
+ "descripcion": "Escucha una entrega de turno y selecciona los datos relevantes que faltaron comunicar.",
+ "contexto": "Escucha la entrega de turno y selecciona únicamente los datos relevantes que faltaron comunicar.",
+ "pie": "Práctica libre · Voz del navegador en español latino, según disponibilidad · Sin almacenamiento de datos ni certificados.",
+ "sonido": true,
+ "imagen": {
+  "archivo": "escena.webp",
+  "alt": "Dos enfermeras entregan turno junto a José Martínez, paciente con oxígeno por cánula nasal"
+ },
+ "ficha": "José Martínez · 68 años · Neumonía · Datos ficticios",
+ "narraciones": [
+  {
+   "texto": "Te entrego al señor José Martínez, de 68 años, hospitalizado por neumonía. Está recibiendo oxígeno por cánula nasal a dos litros por minuto. Recibió los medicamentos programados y tiene pendiente una radiografía de tórax. Continúa en observación.",
+   "voz": "Te entrego al señor José Martínez, de sesenta y ocho años, hospitalizado por neumonía. Está recibiendo oxígeno por cánula nasal a dos litros por minuto. Recibió los medicamentos programados y tiene pendiente una radiografía de tórax. Continúa en observación.",
+   "leer": "Leer transcripción"
+  },
+  {
+   "texto": "Situación: José Martínez, 68 años, hospitalizado por neumonía, con oxígeno a dos litros por minuto. Antecedentes: alergia a la penicilina y alto riesgo de caída. Evaluación: potasio crítico de dos coma cinco miliequivalentes por litro, pendiente de comunicación inmediata. Recomendación: notificar ahora al médico responsable, confirmar la recepción y la conducta requerida, mantener las medidas de prevención de caídas y aclarar la prioridad y el responsable de la radiografía. Enfermera receptora: confirmo el resultado crítico y la necesidad de notificar ahora al médico. También confirmaré los pendientes y las medidas preventivas. Enfermera saliente: correcto.",
+   "voz": "Situación: José Martínez, sesenta y ocho años, hospitalizado por neumonía, con oxígeno a dos litros por minuto. Antecedentes: alergia a la penicilina y alto riesgo de caída. Evaluación: potasio crítico de dos coma cinco miliequivalentes por litro, pendiente de comunicación inmediata. Recomendación: notificar ahora al médico responsable, confirmar la recepción y la conducta requerida, mantener las medidas de prevención de caídas y aclarar la prioridad y el responsable de la radiografía. Enfermera receptora: confirmo el resultado crítico y la necesidad de notificar ahora al médico. También confirmaré los pendientes y las medidas preventivas. Enfermera saliente: correcto.",
+   "leer": "Leer entrega estructurada SBAR/SAER"
+  }
+ ],
+ "tarjetas": [
+  {
+   "texto": "Oxígeno por cánula nasal a 2 L/min",
+   "omision": false,
+   "retro": "Este dato sí fue comunicado."
+  },
+  {
+   "texto": "Alergia a la penicilina",
+   "omision": true,
+   "retro": "Omitir la alergia puede favorecer una exposición contraindicada. Comunica la alergia y verifica su registro antes de administrar medicamentos."
+  },
+  {
+   "texto": "Radiografía de tórax pendiente",
+   "omision": false,
+   "retro": "El examen sí fue mencionado. Sin embargo, es necesario aclarar prioridad y responsable de seguimiento."
+  },
+  {
+   "texto": "Alto riesgo de caída",
+   "omision": true,
+   "retro": "Omitir el riesgo puede favorecer una movilización insegura. Comunica el riesgo y confirma las medidas preventivas vigentes."
+  },
+  {
+   "texto": "Potasio crítico: 2,5 mEq/L",
+   "omision": true,
+   "retro": "Puede asociarse a arritmias y deterioro clínico. Notifica inmediatamente al profesional responsable y confirma la recepción del resultado y la conducta requerida."
+  },
+  {
+   "texto": "Medicamentos programados administrados",
+   "omision": false,
+   "retro": "Este dato sí fue comunicado."
+  },
+  {
+   "texto": "Notificación al médico por resultado crítico pendiente",
+   "omision": true,
+   "retro": "La omisión del pendiente puede retrasar la atención. No esperes al siguiente turno: comunica inmediatamente, confirma la recepción y define seguimiento."
+  },
+  {
+   "texto": "Diagnóstico de neumonía",
+   "omision": false,
+   "retro": "El diagnóstico sí fue comunicado."
+  }
+ ],
+ "textos": {
+  "inicial": "Selecciona un dato para recibir retroalimentación.",
+  "omision": "Omisión identificada.",
+  "revisa": "Revisa la entrega.",
+  "contador": "{n} de {total} omisiones",
+  "sinVoz": "No hay una voz en español latino disponible. Puedes leer la transcripción.",
+  "errorVoz": "No se pudo reproducir la voz. Intenta nuevamente o lee la transcripción.",
+  "escuchar": "Escuchar voz en español latino",
+  "detener": "Detener narración"
+ },
+ "cierre": {
+  "titulo": "3. Escucha una entrega segura",
+  "cuatroC": "Cordial, clara, completa y confirmada. La persona receptora resume los pendientes y la saliente confirma o corrige. Los resultados críticos requieren comunicación inmediata y confirmación de recepción y conducta.",
+  "compromiso": "en tu próxima entrega de turno, verifica los pendientes, su prioridad y responsable antes de cerrar.",
+  "repaso": {
+   "texto": "Repasar el curso Susana Segura",
+   "enlace": "#curso"
+  },
+  "reiniciar": "Reiniciar reto"
+ }
+}

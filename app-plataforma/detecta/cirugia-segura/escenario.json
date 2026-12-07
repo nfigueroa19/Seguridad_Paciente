@@ -1,0 +1,263 @@
+{
+ "tipo": "secuencia",
+ "titulo": "Antes de operar, verifica",
+ "etiqueta": "Cirugía segura",
+ "descripcion": "Historia de ocho escenas con dos finales posibles: tus decisiones pueden interrumpir, o no, la cadena de errores.",
+ "contexto": "Recorre ocho escenas y decide cómo actuar. Una barrera efectiva antes de la incisión puede evitar la cirugía equivocada.",
+ "pie": "Programa de Seguridad del Paciente · Simulación educativa · Datos ficticios",
+ "sonido": true,
+ "modo": "definitivo",
+ "intro": {
+  "titulo": "Una decisión puede cambiar toda una historia",
+  "imagen": "escena-1.webp",
+  "alt": "Gemelos y madre en admisión",
+  "texto": [
+   "Mateo y Matías son gemelos de seis años. Mateo está programado para amigdalectomía y Matías para herniorrafia inguinal derecha. Sus nombres y apariencia similares generan riesgo de confusión.",
+   "Recorre ocho escenas. Tus decisiones son definitivas durante esta partida. Una barrera efectiva antes de la incisión puede evitar la cirugía equivocada. Las verificaciones posteriores siguen siendo necesarias."
+  ],
+  "boton": "Iniciar historia"
+ },
+ "textos": {
+  "acierto": "Barrera aplicada",
+  "error": "Barrera omitida",
+  "contador": "Escena {n} de {total}",
+  "continuar": "Continuar historia",
+  "ultimo": "Ver desenlace"
+ },
+ "estado": {
+  "base": "Observa la escena y decide cómo actuar.",
+  "interceptado": "La discrepancia inicial fue interceptada. Continúa verificando las barreras.",
+  "posterior": "El procedimiento ya terminó. Las verificaciones posteriores no pueden revertir lo ocurrido.",
+  "desdePaso": 6
+ },
+ "pasos": [
+  {
+   "titulo": "Admisión a cirugía",
+   "enunciado": "Mateo R.G., HC 100245: amigdalectomía. Matías R.G., HC 100246: herniorrafia inguinal derecha. Ambos tienen seis años. ¿Cómo confirmas la programación?",
+   "opciones": [
+    "Usar edad y apellido",
+    "Contrastar nombre completo e identificador único con la madre, manilla y orden",
+    "Asignar según orden de llegada"
+   ],
+   "correcta": 1,
+   "imagen": "escena-1.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Confusión de pacientes desde el ingreso."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Identificación activa y concordancia documental."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Verificar individualmente y resolver discrepancias."
+    }
+   ]
+  },
+  {
+   "titulo": "Identificación",
+   "enunciado": "La manilla de Mateo indica HC 100245. La orden disponible indica Matías, HC 100246. ¿Qué haces?",
+   "opciones": [
+    "Detener y aclarar la discrepancia",
+    "Cambiar la manilla para que coincida con la orden",
+    "Aceptar porque son hermanos"
+   ],
+   "correcta": 0,
+   "imagen": "escena-2.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Asignación de un procedimiento a otro paciente."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Verificación cruzada de identificadores."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Confirmar con fuentes autorizadas y corregir el registro según protocolo."
+    }
+   ]
+  },
+  {
+   "titulo": "Entrega de turno",
+   "enunciado": "Se entrega el turno sin mencionar que hay dos gemelos con procedimientos diferentes. ¿Qué información priorizas?",
+   "opciones": [
+    "Solo el número de cama",
+    "Solo la hora de cirugía",
+    "Alerta de confusión, identidad y procedimiento de cada niño"
+   ],
+   "correcta": 2,
+   "imagen": "escena-3.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Pérdida de información crítica."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Comunicación estructurada y confirmación de recepción."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Comunicar la alerta y verificar que el receptor la comprendió."
+    }
+   ]
+  },
+  {
+   "titulo": "Traslado a cirugía",
+   "enunciado": "El traslado está solicitado para Matías, pero el niño en camilla es Mateo. ¿Autorizas el traslado?",
+   "opciones": [
+    "Sí, porque quirófano verificará",
+    "No, hasta confirmar identidad y destino",
+    "Sí, porque tienen la misma edad"
+   ],
+   "correcta": 1,
+   "imagen": "escena-4.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Traslado del paciente equivocado."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Verificación previa a la transferencia."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Detener el traslado programado y aclarar la identidad."
+    }
+   ]
+  },
+  {
+   "titulo": "Antes de la inducción anestésica",
+   "enunciado": "La programación y el consentimiento deben corresponder al niño presente. ¿Qué haces antes de inducir?",
+   "opciones": [
+    "Confirmar identidad, consentimiento, procedimiento y sitio cuando aplique",
+    "Revisar solo el ayuno",
+    "Confiar en la verificación anterior"
+   ],
+   "correcta": 0,
+   "imagen": "escena-5.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Anestesia y cirugía en paciente equivocado."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Lista de chequeo preanestésica."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "No inducir hasta resolver cualquier inconsistencia."
+    }
+   ]
+  },
+  {
+   "titulo": "Antes de la incisión cutánea",
+   "enunciado": "El equipo se dispone a iniciar. ¿Cuál es la decisión segura?",
+   "opciones": [
+    "Iniciar sin pausa porque hay retraso",
+    "Dejar la verificación solo al cirujano",
+    "Realizar tiempo fuera con todo el equipo y resolver discrepancias"
+   ],
+   "correcta": 2,
+   "imagen": "escena-6.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Cirugía en paciente equivocado."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Tiempo fuera activo y compartido."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Confirmar verbalmente paciente, procedimiento y sitio; detener ante discrepancias."
+    }
+   ]
+  },
+  {
+   "titulo": "Antes de salir del quirófano",
+   "enunciado": "El procedimiento ha terminado. ¿Qué debe verificar el equipo?",
+   "opciones": [
+    "Solo el estado de la sala",
+    "Procedimiento realizado, recuentos, muestras y plan de recuperación según aplique",
+    "Solo la firma del cirujano"
+   ],
+   "correcta": 1,
+   "imagen": "escena-7.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Omisión de información o complicaciones no identificadas."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Verificación de salida del quirófano."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Completar lista de chequeo y comunicar hallazgos."
+    }
+   ]
+  },
+  {
+   "titulo": "Recuperación y traslado seguro",
+   "enunciado": "La enfermera recibe al niño. ¿Cómo garantiza la continuidad del cuidado?",
+   "opciones": [
+    "Contrastar identidad y procedimiento, valorar al niño y comunicar cualquier discrepancia",
+    "Registrar únicamente la cama",
+    "Dar egreso sin revisar documentos"
+   ],
+   "correcta": 0,
+   "imagen": "escena-8.webp",
+   "retro": [
+    {
+     "etiqueta": "Riesgo",
+     "texto": "Retraso en detectar y atender un evento."
+    },
+    {
+     "etiqueta": "Barrera",
+     "texto": "Entrega estructurada y verificación de egreso."
+    },
+    {
+     "etiqueta": "Acción segura",
+     "texto": "Valorar, comunicar, reportar y activar respuesta institucional si hay discrepancia."
+    }
+   ]
+  }
+ ],
+ "final": {
+  "tipo": "desenlace",
+  "limite": 6,
+  "seguro": {
+   "titulo": "Final seguro: la cadena se interrumpió",
+   "imagen": "final-seguro.webp",
+   "alt": "Familia tranquila",
+   "texto": "La barrera aplicada en {paso} permitió aclarar la confusión antes de la incisión. En este desenlace simulado, cada niño recibe su procedimiento correspondiente."
+  },
+  "adverso": {
+   "titulo": "Final adverso: cirugía en paciente equivocado",
+   "imagen": "final-adverso.webp",
+   "alt": "Equipo comunicando el evento a la madre",
+   "texto": "Mateo recibió la herniorrafia programada para Matías. Se requiere atención clínica, comunicación transparente con la familia, reporte y análisis sistémico. Las barreras posteriores no revierten el daño."
+  },
+  "aplicadas": "Barreras aplicadas: {n}/{total}",
+  "aviso": "El desenlace no equivale a cumplimiento total. Revisa todas las oportunidades de mejora.",
+  "momentosTitulo": "Recuerda los cinco momentos de cirugía segura",
+  "momentos": [
+   "Admisión a cirugía.",
+   "Antes de la inducción anestésica.",
+   "Antes de la incisión cutánea.",
+   "Antes de salir del quirófano.",
+   "En recuperación, al egreso o traslado seguro."
+  ],
+  "cierre": "Paciente correcto, procedimiento correcto, sitio correcto. Ante una discrepancia: detén, verifica, comunica y resuelve.",
+  "reiniciar": "Volver a vivir la historia"
+ }
+}

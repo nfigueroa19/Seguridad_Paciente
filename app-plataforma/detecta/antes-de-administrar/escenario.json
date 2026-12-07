@@ -1,0 +1,248 @@
+{
+ "tipo": "secuencia",
+ "titulo": "Antes de administrar",
+ "etiqueta": "Administración segura de medicamentos",
+ "descripcion": "Completa las 12 verificaciones previas a administrar un medicamento y corrige cada error antes de avanzar.",
+ "contexto": "Completa las 12 verificaciones. Corrige cada error antes de avanzar.",
+ "pie": "Datos ficticios. No utilizar como guía de dosificación clínica. Aplicar los protocolos y fichas técnicas institucionales vigentes.",
+ "sonido": true,
+ "modo": "reintentar",
+ "etapas": [
+  "1 · Verifica",
+  "2 · Prepara",
+  "3 · Administra y registra"
+ ],
+ "notaImagen": "Ilustración de contexto. Los datos válidos del ejercicio están en las tarjetas.",
+ "imagenAlt": "Escenario de enfermería ilustrado",
+ "textos": {
+  "acierto": "¡Verificación correcta!",
+  "error": "Detén y revisa.",
+  "contador": "Verificación {n} de {total}",
+  "avance": "{hechos} de {total} verificaciones completadas",
+  "continuar": "Continuar"
+ },
+ "pasos": [
+  {
+   "titulo": "Paciente correcto",
+   "enunciado": "Selecciona la manilla que coincide con la orden.",
+   "referencia": "Orden: José Martínez · CC 12345678",
+   "imagen": "etapa-1.webp",
+   "etapa": 0,
+   "retro": [
+    {
+     "texto": "Una discrepancia puede causar administración al paciente equivocado. Confirma activamente los identificadores y compáralos con la orden."
+    }
+   ],
+   "opciones": [
+    "José Martínez · CC 12345687",
+    "José Martínez · CC 12345678",
+    "Pedro Martínez · CC 12345678"
+   ],
+   "correcta": 1
+  },
+  {
+   "titulo": "Medicamento correcto",
+   "enunciado": "Selecciona el producto prescrito.",
+   "referencia": "Orden simulada: medicamento A",
+   "imagen": "etapa-1.webp",
+   "etapa": 0,
+   "retro": [
+    {
+     "texto": "Comprueba principio activo, presentación y concentración; no te guíes por el aspecto del envase."
+    }
+   ],
+   "opciones": [
+    "Medicamento B",
+    "Medicamento C",
+    "Medicamento A"
+   ],
+   "correcta": 2
+  },
+  {
+   "titulo": "Indicación correcta",
+   "enunciado": "La finalidad del medicamento no coincide con la orden vigente. ¿Qué haces?",
+   "referencia": "La indicación está sin aclarar.",
+   "imagen": "etapa-1.webp",
+   "etapa": 0,
+   "retro": [
+    {
+     "texto": "Aclara la indicación antes de administrar para prevenir tratamientos innecesarios o inadecuados."
+    }
+   ],
+   "opciones": [
+    "Detener y aclarar con el prescriptor",
+    "Administrar porque está disponible",
+    "Cambiar la indicación por cuenta propia"
+   ],
+   "correcta": 0
+  },
+  {
+   "titulo": "Vencimiento y almacenamiento",
+   "enunciado": "Selecciona el producto apto para continuar la verificación.",
+   "referencia": "Fecha simulada: 04/12/2026. Conservación exigida: 2–8 °C.",
+   "imagen": "etapa-1.webp",
+   "etapa": 0,
+   "retro": [
+    {
+     "texto": "Verifica vigencia, integridad y condiciones de conservación. Separa productos no conformes según el procedimiento."
+    }
+   ],
+   "opciones": [
+    "Vence 08/2027 · conservado a 25 °C",
+    "Vence 05/2025 · conservado a 4 °C",
+    "Vence 08/2027 · conservado a 4 °C · íntegro"
+   ],
+   "correcta": 2
+  },
+  {
+   "titulo": "Higiene de manos",
+   "enunciado": "Vas a preparar un medicamento. ¿Qué haces primero?",
+   "referencia": "Acabas de utilizar el computador.",
+   "imagen": "etapa-2.webp",
+   "etapa": 1,
+   "retro": [
+    {
+     "texto": "La higiene de manos antes de la preparación aséptica reduce el riesgo de contaminación. Los guantes no la sustituyen."
+    }
+   ],
+   "opciones": [
+    "Colocarte guantes sin higiene",
+    "Realizar higiene de manos",
+    "Preparar y luego realizar higiene"
+   ],
+   "correcta": 1
+  },
+  {
+   "titulo": "Dosis correcta",
+   "enunciado": "Selecciona la dosis que coincide con la orden.",
+   "referencia": "Medicamento ficticio A · dosis prescrita: 200 mg.",
+   "imagen": "etapa-2.webp",
+   "etapa": 1,
+   "retro": [
+    {
+     "texto": "Compara la dosis prescrita con la preparada y aclara cualquier discrepancia."
+    }
+   ],
+   "opciones": [
+    "200 mg",
+    "100 mg",
+    "400 mg"
+   ],
+   "correcta": 0
+  },
+  {
+   "titulo": "Dilución correcta",
+   "enunciado": "Selecciona la preparación que coincide con la ficha simulada.",
+   "referencia": "Ficha ficticia: diluyente X, volumen final 100 mL.",
+   "imagen": "etapa-2.webp",
+   "etapa": 1,
+   "retro": [
+    {
+     "texto": "Verifica diluyente, compatibilidad, concentración y volumen según la ficha técnica vigente."
+    }
+   ],
+   "opciones": [
+    "Diluyente Y · 100 mL",
+    "Diluyente X · 50 mL",
+    "Diluyente X · 100 mL"
+   ],
+   "correcta": 2
+  },
+  {
+   "titulo": "Velocidad correcta",
+   "enunciado": "Configura la bomba simulada.",
+   "referencia": "Orden ficticia: volumen final 100 mL en 2 horas.",
+   "imagen": "etapa-2.webp",
+   "etapa": 1,
+   "retro": [
+    {
+     "texto": "100 mL ÷ 2 h = 50 mL/h. Verifica unidades y parámetros antes de iniciar la infusión."
+    }
+   ],
+   "numerico": {
+    "etiqueta": "Velocidad de infusión (mL/h)",
+    "boton": "Verificar configuración",
+    "correcta": 50
+   }
+  },
+  {
+   "titulo": "Vía correcta",
+   "enunciado": "Selecciona la vía prescrita.",
+   "referencia": "Orden simulada: vía intravenosa.",
+   "imagen": "etapa-3.webp",
+   "etapa": 2,
+   "retro": [
+    {
+     "texto": "Confirma la vía y el acceso correspondiente antes de administrar."
+    }
+   ],
+   "opciones": [
+    "Intramuscular",
+    "Intravenosa",
+    "Oral"
+   ],
+   "correcta": 1
+  },
+  {
+   "titulo": "Hora correcta",
+   "enunciado": "Selecciona la hora programada.",
+   "referencia": "Registro vigente: próxima dosis a las 14:00.",
+   "imagen": "etapa-3.webp",
+   "etapa": 2,
+   "retro": [
+    {
+     "texto": "Comprueba el horario, la última dosis y los márgenes institucionales."
+    }
+   ],
+   "opciones": [
+    "12:00",
+    "18:00",
+    "14:00"
+   ],
+   "correcta": 2
+  },
+  {
+   "titulo": "Información al paciente (alergias y efecto del medicamento)",
+   "enunciado": "Selecciona el diálogo seguro.",
+   "referencia": "Antes de administrar, conversa con el paciente.",
+   "imagen": "etapa-3.webp",
+   "etapa": 2,
+   "retro": [
+    {
+     "texto": "Verifica alergias y explica el medicamento; ante una discrepancia, detén y aclara."
+    }
+   ],
+   "opciones": [
+    "¿Qué alergias tiene? Le explico el propósito, efectos y signos de alarma del medicamento.",
+    "Es su medicamento, no necesita saber más.",
+    "Como ya lo recibió antes, no pregunto por alergias."
+   ],
+   "correcta": 0
+  },
+  {
+   "titulo": "Registro correcto",
+   "enunciado": "La administración simulada ya terminó. ¿Qué registras?",
+   "referencia": "El registro debe reflejar lo realmente realizado.",
+   "imagen": "etapa-3.webp",
+   "etapa": 2,
+   "retro": [
+    {
+     "texto": "Documenta después de administrar, incluyendo novedades y respuesta según el procedimiento institucional."
+    }
+   ],
+   "opciones": [
+    "Registrar antes de administrar",
+    "Registrar medicamento, dosis, vía, hora real y observaciones pertinentes",
+    "Registrar solo el nombre del medicamento"
+   ],
+   "correcta": 1
+  }
+ ],
+ "final": {
+  "tipo": "resumen",
+  "titulo": "¡Misión cumplida!",
+  "introduccion": "{total} de {total} correctos verificados. Intentos que requirieron corrección: {errores}.",
+  "subtitulo": "Repasa las barreras de seguridad",
+  "reiniciar": "Volver a jugar"
+ }
+}

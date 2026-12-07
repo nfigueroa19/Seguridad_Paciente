@@ -1,0 +1,177 @@
+{
+ "tipo": "zonas",
+ "titulo": "Una habitación segura",
+ "etiqueta": "Prevención de caídas",
+ "descripcion": "Observa la habitación de un paciente con alto riesgo de caída, identifica los cinco riesgos y aplica la barrera de seguridad de cada uno.",
+ "contexto": "Paciente adulto mayor con alto riesgo de caída. Las barandas laterales están indicadas en su plan de cuidados. Toca los cinco riesgos en la imagen.",
+ "pie": "Simulación educativa ficticia · Prevención de caídas.",
+ "ayuda": "Observa cuidadosamente la habitación. Cada detalle cuenta.",
+ "unidad": "riesgos",
+ "sonido": false,
+ "forma": "area",
+ "imagenes": {
+  "antes": {
+   "archivo": "antes.webp",
+   "alt": "Habitación hospitalaria con cinco riesgos por identificar"
+  },
+  "despues": {
+   "archivo": "despues.webp",
+   "alt": "Habitación con mejoras en el entorno"
+  }
+ },
+ "mensajes": {
+  "parcial": "Has identificado {n} de {total} riesgos. Continúa explorando.",
+  "completo": "Identificaste los {total} riesgos. Revisa ahora las barreras de seguridad.",
+  "sinRiesgo": "No se ha identificado un riesgo en esta zona. Observa nuevamente; puedes solicitar una pista."
+ },
+ "zonas": [
+  {
+   "x": 34,
+   "y": 39,
+   "ancho": 13,
+   "alto": 15,
+   "nombre": "Baranda lateral sin elevar",
+   "pista": "Observa el lateral izquierdo de la cama.",
+   "bloques": [
+    {
+     "etiqueta": "¿Qué identificaste?",
+     "texto": "La sección lateral del lado izquierdo de la imagen está sin elevar, pese a estar indicada."
+    },
+    {
+     "etiqueta": "¿Qué podría ocurrir?",
+     "texto": "Caída desde la cama y posibles traumatismos."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Eleva y asegura las barandas indicadas según la valoración individual."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Verifica su posición después de cada procedimiento y durante las rondas."
+    }
+   ],
+   "resumen": "Eleva y asegura las barandas indicadas según la valoración individual."
+  },
+  {
+   "x": 80,
+   "y": 45,
+   "ancho": 7,
+   "alto": 6,
+   "nombre": "Timbre fuera del alcance",
+   "pista": "Revisa cómo puede solicitar ayuda el paciente.",
+   "bloques": [
+    {
+     "etiqueta": "¿Qué identificaste?",
+     "texto": "El timbre está sobre la mesa, lejos de la mano del paciente."
+    },
+    {
+     "etiqueta": "¿Qué podría ocurrir?",
+     "texto": "El paciente podría intentar levantarse sin asistencia."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Ubica el timbre al alcance y comprueba que funcione."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Pide al paciente que demuestre cómo solicitar ayuda."
+    }
+   ],
+   "resumen": "Ubica el timbre al alcance y comprueba que funcione."
+  },
+  {
+   "x": 16,
+   "y": 85,
+   "ancho": 16,
+   "alto": 12,
+   "nombre": "Piso húmedo",
+   "pista": "Observa el piso cerca del lavamanos.",
+   "bloques": [
+    {
+     "etiqueta": "¿Qué identificaste?",
+     "texto": "Hay líquido derramado en la zona de paso."
+    },
+    {
+     "etiqueta": "¿Qué podría ocurrir?",
+     "texto": "Resbalones y caídas del paciente o de otras personas."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Restringe el paso, señaliza y gestiona la limpieza inmediata."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Comprueba que el piso esté seco antes de movilizar."
+    }
+   ],
+   "resumen": "Restringe el paso, señaliza y gestiona la limpieza inmediata."
+  },
+  {
+   "x": 62,
+   "y": 79,
+   "ancho": 13,
+   "alto": 13,
+   "nombre": "Calzado sin sujeción posterior",
+   "pista": "Revisa el calzado junto a la cama.",
+   "bloques": [
+    {
+     "etiqueta": "¿Qué identificaste?",
+     "texto": "Las pantuflas abiertas no ofrecen sujeción adecuada del talón."
+    },
+    {
+     "etiqueta": "¿Qué podría ocurrir?",
+     "texto": "Pérdida de estabilidad o tropiezos al caminar."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Utiliza calzado bien ajustado, con sujeción y suela antideslizante."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Verifica el calzado antes de la movilización asistida."
+    }
+   ],
+   "resumen": "Utiliza calzado bien ajustado, con sujeción y suela antideslizante."
+  },
+  {
+   "x": 78,
+   "y": 53,
+   "ancho": 22,
+   "alto": 46,
+   "nombre": "Obstáculo en la ruta de movilización",
+   "pista": "Observa el espacio disponible para movilizar al paciente.",
+   "bloques": [
+    {
+     "etiqueta": "¿Qué identificaste?",
+     "texto": "La silla con objetos ocupa parte de la zona de circulación."
+    },
+    {
+     "etiqueta": "¿Qué podría ocurrir?",
+     "texto": "Tropiezos o dificultad para asistir al paciente."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Reubica la silla y los objetos para dejar una ruta despejada."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Revisa el entorno antes de cada traslado o movilización."
+    }
+   ],
+   "resumen": "Reubica la silla y los objetos para dejar una ruta despejada."
+  }
+ ],
+ "cierre": {
+  "boton": "Ver habitación corregida",
+  "titulo": "¡Misión cumplida! 5 de 5 riesgos",
+  "introduccion": "Estas son las barreras que debes aplicar:",
+  "resumenLista": "ol",
+  "formatoResumen": "<b>{nombre}:</b> {texto}",
+  "nota": "La imagen muestra mejoras del entorno; el calzado no aparece y debe verificarse antes de movilizar al paciente.",
+  "compromiso": "En tu próxima ronda, verifica estas cinco condiciones y refuerza la educación al paciente.",
+  "repaso": {
+   "texto": "Repasar el curso Susana Segura",
+   "enlace": "#curso"
+  }
+ }
+}

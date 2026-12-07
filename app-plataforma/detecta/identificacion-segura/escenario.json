@@ -1,0 +1,250 @@
+{
+ "tipo": "zonas",
+ "titulo": "No supongas, verifica",
+ "etiqueta": "Identificación del paciente",
+ "descripcion": "Compara los datos del paciente en la escena y selecciona las cinco inconsistencias antes de intervenir.",
+ "contexto": "Antes de intervenir, compara los datos del paciente. Explora la escena y selecciona las cinco inconsistencias.",
+ "referencia": "<b>Identidad confirmada para esta simulación:</b> Gómez Mosquera Juan David · CC 12345678 · 15/05/1960. Datos ficticios.",
+ "pie": "Simulación educativa. No contiene registros clínicos reales.",
+ "ayuda": "",
+ "unidad": "riesgos",
+ "sonido": true,
+ "forma": "area",
+ "retoModo": "inmediato",
+ "imagenes": {
+  "antes": {
+   "archivo": "antes.webp",
+   "alt": "Habitación hospitalaria con paciente, enfermera, tablero, computador, manilla y orden médica"
+  },
+  "despues": {
+   "archivo": "despues.webp",
+   "alt": "Habitación con las inconsistencias de identificación corregidas"
+  }
+ },
+ "superposiciones": [
+  {
+   "x": 80.5,
+   "y": 19.7,
+   "ancho": 15,
+   "alto": 3.2,
+   "texto": "Carlos Andrés López García"
+  }
+ ],
+ "mensajes": {
+  "parcial": "",
+  "completo": ""
+ },
+ "zonas": [
+  {
+   "x": 58,
+   "y": 66,
+   "ancho": 5,
+   "alto": 8,
+   "nombre": "Manilla institucional",
+   "pista": "Pista: examina manilla institucional.",
+   "documento": "<div class=\"dt-manilla\"><span class=\"dt-qr\">QR<br>SIMULADO</span><div><b>GÓMEZ MOSQUERA JUAN DAVID</b><br>Ide.: 12345687 &nbsp; Fecha Nac.: 15/05/1960<br>Ingreso: 002568 &nbsp; % Copago: .00<br>EPS SIMULADA</div></div><table class=\"dt-comparar\"><thead><tr><th>Dato</th><th>Identidad confirmada</th><th>Documento examinado</th></tr></thead><tbody><tr><td>Nombre completo</td><td>Gómez Mosquera Juan David</td><td>Gómez Mosquera Juan David</td></tr><tr><td>Número de identificación</td><td>12345678</td><td>12345687</td></tr><tr><td>Fecha de nacimiento</td><td>15 de mayo de 1960</td><td>15 de mayo de 1960</td></tr></tbody></table>",
+   "reto": {
+    "pregunta": "¿Qué condición insegura identificas?",
+    "opciones": [
+     "Nombre del paciente",
+     "Número de identificación: 12345687",
+     "Fecha de nacimiento"
+    ],
+    "correctas": [
+     1
+    ],
+    "errorTexto": "Ese elemento no es la inconsistencia principal. Compara nuevamente con la identidad confirmada e inténtalo otra vez."
+   },
+   "bloques": [
+    {
+     "etiqueta": "Condición insegura",
+     "texto": "El documento de la manilla no coincide con la identidad confirmada."
+    },
+    {
+     "etiqueta": "Posibles consecuencias",
+     "texto": "Atención, medicamentos o procedimientos al paciente equivocado."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Verificar los identificadores y gestionar la corrección de la manilla."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Detén la intervención no urgente, aclara la discrepancia y verifica nuevamente antes de continuar."
+    }
+   ],
+   "resumen": "Verificar los identificadores y gestionar la corrección de la manilla."
+  },
+  {
+   "x": 73,
+   "y": 10,
+   "ancho": 25,
+   "alto": 32,
+   "nombre": "Tablero institucional",
+   "pista": "Pista: examina tablero institucional.",
+   "documento": "<div class=\"dt-tablero\" style=\"background-image:url('{{base}}tablero.webp')\"><span style=\"left:25%;top:27%\">Carlos Andrés López García</span><span style=\"left:32%;top:36%\">12345678</span><span style=\"left:23%;top:44%\">12345678</span><span style=\"left:32%;top:52%\">15/05/1960</span><span style=\"left:32%;top:61%\">02/12/2026</span><span style=\"left:24%;top:69%\">EPS simulada</span><span style=\"left:87%;top:27%\">002568</span><span style=\"left:83%;top:53%\">04/12/2026</span></div><p>Detalle simulado del tablero: Carlos Andrés López García · CC 12345678 · Fecha de nacimiento: 15/05/1960.</p><table class=\"dt-comparar\"><thead><tr><th>Dato</th><th>Identidad confirmada</th><th>Documento examinado</th></tr></thead><tbody><tr><td>Nombre completo</td><td>Gómez Mosquera Juan David</td><td>Carlos Andrés López García</td></tr><tr><td>Número de identificación</td><td>12345678</td><td>12345678</td></tr><tr><td>Fecha de nacimiento</td><td>15 de mayo de 1960</td><td>15 de mayo de 1960</td></tr></tbody></table>",
+   "reto": {
+    "pregunta": "¿Qué condición insegura identificas?",
+    "opciones": [
+     "Nombre del paciente",
+     "Fecha de nacimiento",
+     "Distintivo azul de riesgo de caída"
+    ],
+    "correctas": [
+     0
+    ],
+    "errorTexto": "Ese elemento no es la inconsistencia principal. Compara nuevamente con la identidad confirmada e inténtalo otra vez."
+   },
+   "bloques": [
+    {
+     "etiqueta": "Condición insegura",
+     "texto": "El nombre del tablero corresponde a otra persona, aunque el documento y la fecha de nacimiento coinciden."
+    },
+    {
+     "etiqueta": "Posibles consecuencias",
+     "texto": "Confusión durante la atención y entrega de turno."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Actualizar el tablero con datos verificados; no usarlo como único medio de identificación."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Comprueba los datos durante ingreso, traslado y entrega de turno según el procedimiento institucional."
+    }
+   ],
+   "resumen": "Actualizar el tablero con datos verificados; no usarlo como único medio de identificación."
+  },
+  {
+   "x": 1,
+   "y": 57,
+   "ancho": 28,
+   "alto": 32,
+   "nombre": "Historia clínica",
+   "pista": "Pista: examina historia clínica.",
+   "documento": "<div class=\"dt-ref\"><b>Historia clínica simulada</b><p>Paciente: Ramírez Torres Pedro<br>Identificación: 98765432<br>Fecha de nacimiento: 20/07/1960</p></div><table class=\"dt-comparar\"><thead><tr><th>Dato</th><th>Identidad confirmada</th><th>Documento examinado</th></tr></thead><tbody><tr><td>Nombre completo</td><td>Gómez Mosquera Juan David</td><td>Ramírez Torres Pedro</td></tr><tr><td>Número de identificación</td><td>12345678</td><td>98765432</td></tr><tr><td>Fecha de nacimiento</td><td>15 de mayo de 1960</td><td>20 de julio de 1960</td></tr></tbody></table>",
+   "reto": {
+    "pregunta": "¿Qué condición insegura identificas?",
+    "opciones": [
+     "El registro pertenece a otro paciente",
+     "La pantalla es azul",
+     "El computador está junto a la cama"
+    ],
+    "correctas": [
+     0
+    ],
+    "errorTexto": "Ese elemento no es la inconsistencia principal. Compara nuevamente con la identidad confirmada e inténtalo otra vez."
+   },
+   "bloques": [
+    {
+     "etiqueta": "Condición insegura",
+     "texto": "La historia clínica abierta corresponde a otra persona."
+    },
+    {
+     "etiqueta": "Posibles consecuencias",
+     "texto": "Errores diagnósticos, terapéuticos y de registro."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Confirmar los identificadores antes de consultar o registrar."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Cierra el registro equivocado y abre el correcto; verifica la identidad antes de continuar."
+    }
+   ],
+   "resumen": "Confirmar los identificadores antes de consultar o registrar."
+  },
+  {
+   "x": 78,
+   "y": 55,
+   "ancho": 19,
+   "alto": 29,
+   "nombre": "Orden médica",
+   "pista": "Pista: examina orden médica.",
+   "documento": "<div class=\"dt-ref\"><b>Orden médica simulada</b><p>Paciente: Gómez Mosquera Juan David<br>Identificación: 12345678<br>Fecha de nacimiento: 15/05/1965</p></div><table class=\"dt-comparar\"><thead><tr><th>Dato</th><th>Identidad confirmada</th><th>Documento examinado</th></tr></thead><tbody><tr><td>Nombre completo</td><td>Gómez Mosquera Juan David</td><td>Gómez Mosquera Juan David</td></tr><tr><td>Número de identificación</td><td>12345678</td><td>12345678</td></tr><tr><td>Fecha de nacimiento</td><td>15 de mayo de 1960</td><td>15 de mayo de 1965</td></tr></tbody></table>",
+   "reto": {
+    "pregunta": "¿Qué condición insegura identificas?",
+    "opciones": [
+     "El número de identificación",
+     "La fecha de nacimiento: 15/05/1965",
+     "El nombre del documento"
+    ],
+    "correctas": [
+     1
+    ],
+    "errorTexto": "Ese elemento no es la inconsistencia principal. Compara nuevamente con la identidad confirmada e inténtalo otra vez."
+   },
+   "bloques": [
+    {
+     "etiqueta": "Condición insegura",
+     "texto": "El paciente nació el 15 de mayo de 1960, pero la orden registra el 15 de mayo de 1965. El año es diferente: 1960 frente a 1965."
+    },
+    {
+     "etiqueta": "Posibles consecuencias",
+     "texto": "Ejecución de indicaciones que podrían corresponder a otra persona."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Resolver las discrepancias con el equipo responsable antes de ejecutar la orden."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "No ejecutes una orden no urgente hasta aclarar la identidad."
+    }
+   ],
+   "resumen": "Resolver las discrepancias con el equipo responsable antes de ejecutar la orden."
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "ancho": 22,
+   "alto": 45,
+   "nombre": "Identificación verbal",
+   "pista": "Pista: examina identificación verbal.",
+   "documento": "<div class=\"dt-ref\">Enfermera: «¿Usted es el paciente de la cama 205?»</div>",
+   "reto": {
+    "pregunta": "¿Qué condición insegura identificas?",
+    "opciones": [
+     "Preguntar por el número de cama",
+     "Solicitar nombre completo y otros identificadores mediante preguntas abiertas",
+     "Comparar los datos con la manilla"
+    ],
+    "correctas": [
+     0
+    ],
+    "errorTexto": "Ese elemento no es la inconsistencia principal. Compara nuevamente con la identidad confirmada e inténtalo otra vez."
+   },
+   "bloques": [
+    {
+     "etiqueta": "Condición insegura",
+     "texto": "Se pretende identificar al paciente por su ubicación."
+    },
+    {
+     "etiqueta": "Posibles consecuencias",
+     "texto": "Confusión si el paciente cambia de cama o habitación."
+    },
+    {
+     "etiqueta": "Barrera de seguridad",
+     "texto": "Identificación activa mediante preguntas abiertas y comparación con los registros."
+    },
+    {
+     "etiqueta": "En tu práctica",
+     "texto": "Solicita los datos al paciente o acudiente cuando corresponda y confirma su concordancia."
+    }
+   ],
+   "resumen": "Identificación activa mediante preguntas abiertas y comparación con los registros."
+  }
+ ],
+ "cierre": {
+  "titulo": "¡Misión cumplida! 5 de 5",
+  "introduccion": "Antes de actuar: pregunta, compara y confirma.",
+  "resumenLista": "p",
+  "formatoResumen": "<b>{nombre}:</b> {texto}",
+  "compromiso": "verifica activamente la identidad antes de cada intervención.",
+  "repaso": {
+   "texto": "Repasar el curso Susana Segura",
+   "enlace": "#curso"
+  }
+ }
+}

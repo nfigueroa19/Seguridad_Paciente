@@ -1,0 +1,258 @@
+{
+ "tipo": "zonas",
+ "titulo": "Infecciones bajo control",
+ "etiqueta": "Prevención de IAAS",
+ "descripcion": "Explora la habitación y activa las ocho barreras que previenen las infecciones asociadas a la atención en salud.",
+ "contexto": "Identifica, interviene y protege. Explora la habitación y activa las ocho barreras.",
+ "notaEscena": "Escena ilustrativa: algunas condiciones inseguras se presentan en el texto de los retos, no necesariamente en la imagen.",
+ "pie": "Simulación educativa. Validar con los protocolos institucionales de IAAS, aislamiento y residuos.",
+ "ayuda": "",
+ "unidad": "barreras",
+ "textoProgreso": "{n} de {total} barreras activadas",
+ "sonido": true,
+ "forma": "pin",
+ "listaZonas": true,
+ "retoModo": "verificar",
+ "imagenes": {
+  "antes": {
+   "archivo": "habitacion.webp",
+   "alt": "Habitación hospitalaria ilustrada"
+  }
+ },
+ "mensajes": {
+  "parcial": "",
+  "completo": ""
+ },
+ "zonas": [
+  {
+   "x": 7,
+   "y": 32,
+   "nombre": "Higiene de manos",
+   "pista": "Explora el punto 1: higiene de manos.",
+   "imagen": "habitacion.webp",
+   "reto": {
+    "pregunta": "Antes de tocar al paciente, ¿qué debes hacer?",
+    "opciones": [
+     "Colocarme guantes sin higiene previa",
+     "Realizar higiene de manos",
+     "Esperar hasta terminar la atención"
+    ],
+    "correctas": [
+     1
+    ],
+    "multiple": false,
+    "errorTexto": "La higiene antes del contacto reduce la transmisión de microorganismos. Los guantes no sustituyen la higiene de manos. Realízala siempre inmediatamente después de retirarlos; si contienen talco y dejan residuos, utiliza agua y jabón. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "La higiene antes del contacto reduce la transmisión de microorganismos. Los guantes no sustituyen la higiene de manos. Realízala siempre inmediatamente después de retirarlos; si contienen talco y dejan residuos, utiliza agua y jabón."
+    }
+   ],
+   "resumen": "La higiene antes del contacto reduce la transmisión de microorganismos. Los guantes no sustituyen la higiene de manos. Realízala siempre inmediatamente después de retirarlos; si contienen talco y dejan residuos, utiliza agua y jabón."
+  },
+  {
+   "x": 32,
+   "y": 53,
+   "nombre": "Uso de guantes",
+   "pista": "Explora el punto 2: uso de guantes.",
+   "imagen": "reto-1.webp",
+   "reto": {
+    "pregunta": "Después de manipular el drenaje urinario con guantes con talco, necesitas valorar el acceso venoso. ¿Qué debes hacer?",
+    "opciones": [
+     "Continuar con los mismos guantes",
+     "Retirar los guantes, lavar las manos con agua y jabón, secarlas y colocarse guantes nuevos si están indicados",
+     "Desinfectar los guantes puestos"
+    ],
+    "correctas": [
+     1
+    ],
+    "multiple": false,
+    "errorTexto": "En este escenario los guantes contienen talco: después de retirarlos, lava las manos con agua y jabón para eliminar los residuos, sécalas y coloca guantes nuevos si están indicados. Los guantes no reemplazan la higiene de manos. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "En este escenario los guantes contienen talco: después de retirarlos, lava las manos con agua y jabón para eliminar los residuos, sécalas y coloca guantes nuevos si están indicados. Los guantes no reemplazan la higiene de manos."
+    }
+   ],
+   "resumen": "En este escenario los guantes contienen talco: después de retirarlos, lava las manos con agua y jabón para eliminar los residuos, sécalas y coloca guantes nuevos si están indicados. Los guantes no reemplazan la higiene de manos."
+  },
+  {
+   "x": 72,
+   "y": 48,
+   "nombre": "Acceso vascular",
+   "pista": "Explora el punto 3: acceso vascular.",
+   "imagen": "reto-2.webp",
+   "reto": {
+    "pregunta": "En el caso simulado el apósito está húmedo y despegado. Selecciona las medidas seguras.",
+    "opciones": [
+     "Valorar el sitio de inserción",
+     "Reemplazar el apósito con técnica aséptica según protocolo",
+     "Reforzar el apósito húmedo y dejarlo",
+     "Evaluar la necesidad del acceso"
+    ],
+    "correctas": [
+     0,
+     1,
+     3
+    ],
+    "multiple": true,
+    "errorTexto": "Un apósito comprometido aumenta el riesgo de contaminación. Valora, realiza el cuidado aséptico y revisa la necesidad del dispositivo. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "Un apósito comprometido aumenta el riesgo de contaminación. Valora, realiza el cuidado aséptico y revisa la necesidad del dispositivo."
+    }
+   ],
+   "resumen": "Un apósito comprometido aumenta el riesgo de contaminación. Valora, realiza el cuidado aséptico y revisa la necesidad del dispositivo."
+  },
+  {
+   "x": 66,
+   "y": 79,
+   "nombre": "Drenaje urinario",
+   "pista": "Explora el punto 4: drenaje urinario.",
+   "imagen": "reto-3.webp",
+   "reto": {
+    "pregunta": "Selecciona todas las barreras para el drenaje.",
+    "opciones": [
+     "Bolsa por debajo de la vejiga y sin tocar el piso",
+     "Sistema cerrado y flujo sin acodamientos",
+     "Desconectar rutinariamente",
+     "Evaluar diariamente la necesidad del catéter"
+    ],
+    "correctas": [
+     0,
+     1,
+     3
+    ],
+    "multiple": true,
+    "errorTexto": "El sistema cerrado, el flujo libre y la posición adecuada reducen el riesgo de infección. Retirar el dispositivo cuando ya no esté indicado. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "El sistema cerrado, el flujo libre y la posición adecuada reducen el riesgo de infección. Retirar el dispositivo cuando ya no esté indicado."
+    }
+   ],
+   "resumen": "El sistema cerrado, el flujo libre y la posición adecuada reducen el riesgo de infección. Retirar el dispositivo cuando ya no esté indicado."
+  },
+  {
+   "x": 43,
+   "y": 63,
+   "nombre": "Material limpio y contaminado",
+   "pista": "Explora el punto 5: material limpio y contaminado.",
+   "imagen": "habitacion.webp",
+   "reto": {
+    "pregunta": "En la mesa hay material usado junto a insumos limpios. ¿Qué haces?",
+    "opciones": [
+     "Separar material usado y limpiar y desinfectar la superficie según protocolo",
+     "Cubrir todo con una toalla",
+     "Continuar preparando insumos"
+    ],
+    "correctas": [
+     0
+    ],
+    "multiple": false,
+    "errorTexto": "Separar áreas limpias y contaminadas evita transferir microorganismos a insumos y dispositivos. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "Separar áreas limpias y contaminadas evita transferir microorganismos a insumos y dispositivos."
+    }
+   ],
+   "resumen": "Separar áreas limpias y contaminadas evita transferir microorganismos a insumos y dispositivos."
+  },
+  {
+   "x": 90,
+   "y": 83,
+   "nombre": "Residuos",
+   "pista": "Explora el punto 6: residuos.",
+   "imagen": "reto-4.webp",
+   "reto": {
+    "pregunta": "¿Dónde depositas una gasa contaminada con sangre?",
+    "opciones": [
+     "Recipiente de aprovechables",
+     "Recipiente rojo para residuos biosanitarios",
+     "Recipiente de ordinarios"
+    ],
+    "correctas": [
+     1
+    ],
+    "multiple": false,
+    "errorTexto": "La segregación en el punto de generación reduce exposición a residuos infecciosos. Sigue el plan institucional de residuos. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "La segregación en el punto de generación reduce exposición a residuos infecciosos. Sigue el plan institucional de residuos."
+    }
+   ],
+   "resumen": "La segregación en el punto de generación reduce exposición a residuos infecciosos. Sigue el plan institucional de residuos."
+  },
+  {
+   "x": 94,
+   "y": 44,
+   "nombre": "Equipos compartidos",
+   "pista": "Explora el punto 7: equipos compartidos.",
+   "imagen": "habitacion.webp",
+   "reto": {
+    "pregunta": "El fonendoscopio se utilizó con otro paciente. ¿Qué haces antes de usarlo?",
+    "opciones": [
+     "Limpiar y desinfectar según fabricante y protocolo",
+     "Limpiarlo solo si tiene suciedad visible",
+     "Usarlo directamente"
+    ],
+    "correctas": [
+     0
+    ],
+    "multiple": false,
+    "errorTexto": "Los equipos compartidos pueden transmitir microorganismos. La limpieza y desinfección entre pacientes es una barrera fundamental. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "Los equipos compartidos pueden transmitir microorganismos. La limpieza y desinfección entre pacientes es una barrera fundamental."
+    }
+   ],
+   "resumen": "Los equipos compartidos pueden transmitir microorganismos. La limpieza y desinfección entre pacientes es una barrera fundamental."
+  },
+  {
+   "x": 30,
+   "y": 22,
+   "nombre": "Precauciones de contacto",
+   "pista": "Explora el punto 8: precauciones de contacto.",
+   "imagen": "reto-1.webp",
+   "reto": {
+    "pregunta": "El paciente tiene indicación de precauciones de contacto. En este escenario se utilizan guantes con talco. Selecciona las acciones.",
+    "opciones": [
+     "Higiene de manos antes de colocarse los guantes y lavado con agua y jabón inmediatamente después de retirarlos",
+     "Bata y guantes según protocolo de contacto",
+     "Usar equipos exclusivos o desinfectarlos entre pacientes",
+     "Ingresar sin verificar las precauciones"
+    ],
+    "correctas": [
+     0,
+     1,
+     2
+    ],
+    "multiple": true,
+    "errorTexto": "Las precauciones adicionales complementan las estándar. Verifica la señalización y el protocolo; la protección respiratoria depende del riesgo y la indicación. Después de retirar los guantes con talco, realiza lavado con agua y jabón y seca las manos. Inténtalo nuevamente."
+   },
+   "bloques": [
+    {
+     "texto": "Las precauciones adicionales complementan las estándar. Verifica la señalización y el protocolo; la protección respiratoria depende del riesgo y la indicación. Después de retirar los guantes con talco, realiza lavado con agua y jabón y seca las manos."
+    }
+   ],
+   "resumen": "Las precauciones adicionales complementan las estándar. Verifica la señalización y el protocolo; la protección respiratoria depende del riesgo y la indicación. Después de retirar los guantes con talco, realiza lavado con agua y jabón y seca las manos."
+  }
+ ],
+ "cierre": {
+  "reemplazaEscena": true,
+  "titulo": "¡Misión cumplida!",
+  "introduccion": "Has activado las ocho barreras de prevención de IAAS.",
+  "mostrarIntentos": true,
+  "extraAntes": "<h4>Recuerda los cinco momentos de higiene de manos</h4><ol><li>Antes de tocar al paciente.</li><li>Antes de realizar una tarea limpia o aséptica.</li><li>Después del riesgo de exposición a líquidos corporales.</li><li>Después de tocar al paciente.</li><li>Después del contacto con el entorno del paciente.</li></ol>",
+  "resumenTitulo": "Barreras activadas",
+  "resumenLista": "p",
+  "formatoResumen": "<b>{nombre}</b> — {texto}",
+  "notaHtml": "<b>Recuerda:</b> después de retirar los guantes con talco, lava las manos con agua y jabón y sécalas. Los guantes no reemplazan la higiene de manos.",
+  "extraDespues": "<p><b>Cada barrera cuenta, cada acción protege.</b></p>",
+  "reiniciar": "Volver a jugar"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "escenarios": [
+  {
+   "id": "habitacion-segura",
+   "titulo": "Una habitación segura",
+   "etiqueta": "Prevención de caídas",
+   "descripcion": "Observa la habitación de un paciente con alto riesgo de caída, identifica los cinco riesgos y aplica la barrera de seguridad de cada uno.",
+   "portada": "antes.webp",
+   "datos": [
+    "🎯 5 riesgos",
+    "💡 Con pistas"
+   ]
+  },
+  {
+   "id": "identificacion-segura",
+   "titulo": "No supongas, verifica",
+   "etiqueta": "Identificación del paciente",
+   "descripcion": "Compara los datos del paciente en la escena y selecciona las cinco inconsistencias antes de intervenir.",
+   "portada": "antes.webp",
+   "datos": [
+    "🔎 5 inconsistencias",
+    "🔊 Con sonido"
+   ]
+  },
+  {
+   "id": "lo-que-no-se-dijo",
+   "titulo": "Lo que no se dijo",
+   "etiqueta": "Comunicación efectiva",
+   "descripcion": "Escucha una entrega de turno y selecciona los datos relevantes que faltaron comunicar.",
+   "portada": "escena.webp",
+   "datos": [
+    "🎧 Con voz",
+    "📝 4 omisiones"
+   ]
+  },
+  {
+   "id": "antes-de-administrar",
+   "titulo": "Antes de administrar",
+   "etiqueta": "Administración segura de medicamentos",
+   "descripcion": "Completa las 12 verificaciones previas a administrar un medicamento y corrige cada error antes de avanzar.",
+   "portada": "etapa-1.webp",
+   "datos": [
+    "✅ 12 verificaciones",
+    "🔊 Con sonido"
+   ]
+  },
+  {
+   "id": "cirugia-segura",
+   "titulo": "Antes de operar, verifica",
+   "etiqueta": "Cirugía segura",
+   "descripcion": "Historia de ocho escenas con dos finales posibles: tus decisiones pueden interrumpir, o no, la cadena de errores.",
+   "portada": "escena-1.webp",
+   "datos": [
+    "🎬 8 escenas",
+    "🔀 Dos finales"
+   ]
+  },
+  {
+   "id": "infecciones-bajo-control",
+   "titulo": "Infecciones bajo control",
+   "etiqueta": "Prevención de IAAS",
+   "descripcion": "Explora la habitación y activa las ocho barreras que previenen las infecciones asociadas a la atención en salud.",
+   "portada": "habitacion.webp",
+   "datos": [
+    "📍 8 barreras",
+    "🔊 Con sonido"
+   ]
+  }
+ ]
+}

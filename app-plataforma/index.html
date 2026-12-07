@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./sesion.css">
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
+<link rel="stylesheet" href="./detecta/detecta.css?v=2">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
@@ -26,6 +27,7 @@
 <script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
+<script src="./detecta/detecta.js?v=2" defer></script>
 </head>
 <body>
 <!-- Pantalla de carga: se pinta desde el primer momento y se retira al terminar de cargar la página
@@ -268,12 +270,12 @@
           <h1 data-texto="detecta.titulo">🧭 Detecta</h1>
           <p data-texto="detecta.subtitulo" class="sub">Observa la situación, identifica el riesgo y decide la conducta segura.</p>
         </div></div>
-        <div class="cards" data-zona="detecta"></div>
-        <div class="panel empty-state" data-vacio="detecta">
-          <div class="empty-state-icon" aria-hidden="true">🚧</div>
-          <h2 data-texto="detecta.aviso.titulo">Sección en maquetación</h2>
-          <p data-texto="detecta.aviso.texto">El contenido de esta sección se integrará en una fase posterior.</p>
+        <div id="detecta-catalogo">
+          <h2 class="section-title">Escenarios disponibles</h2>
+          <div class="game-grid" id="detecta-tarjetas"></div>
         </div>
+        <div class="dt" id="detecta-escenario" aria-label="Escenario Detecta" role="region" hidden></div>
+        <div class="cards" data-zona="detecta"></div>
       </section>
 
       <!-- ---------- Aprende ---------- -->
