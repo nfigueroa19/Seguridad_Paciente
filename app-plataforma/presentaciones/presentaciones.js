@@ -442,6 +442,9 @@
     orden: /^(Ord_\d|Boton_Reiniciar$)/,
     memoria: /^(Mem_B_|Boton_Reiniciar$)/,
     metodo: /^(Met_(Alcohol|Agua)|Boton_Reiniciar$)/,
+    manillas: /^(Man_[ABC]|Boton_Reiniciar$)/,
+    ruleta: /^(Rul_Girar|Rul_O_[ABC]|Boton_Reiniciar$)/,
+    letras: /^(Ana_T_\d|Ana_Borrar|Ana_Siguiente|Boton_Reiniciar$)/,
     inspector: /^(Insp_P\d|Insp_Usar|Insp_Retirar|Boton_Reiniciar$)/,
     bingo: /^(Bin_\d_\d|Bin_Sacar|Boton_Reiniciar$)/,
     tablero: /^(Tab_\d_\d|Tab_O_[ABC]|Boton_Reiniciar$)/,
@@ -1245,6 +1248,155 @@
           if (terminadoJuego) terminar();
         });
       });
+    }
+
+    /* --- Módulo 8, juego 1: verifica la manilla (4 rondas; se elige la manilla que coincide con los datos de la madre) --- */
+    else if (juego === 'manillas') {
+      var ronM = pres.datos.manillas.rondas, iM = 1, ptsMa = 0, ocupadoMa = false;
+      var mostrarM = function (r) {   // macro MostrarRonda
+        var o = ronM[r - 1];
+        texto('Man_Ronda', 'Ronda ' + r + ' de ' + ronM.length);
+        fondo_('Man_Situacion', '#EAF5EC'); texto('Man_Situacion', o.s, '#203728');
+        texto('Man_Madre', o.m);
+        ['A', 'B', 'C'].forEach(function (L, k) { fondo_('Man_' + L, '#FBE7EF'); texto('Man_' + L, o.o[k]); ver('Man_' + L, true); });
+        anunciar('Ronda ' + r + ' de ' + ronM.length + '. ' + o.s + ' ' + o.m);
+      };
+      ['A', 'B', 'C'].forEach(function (L) {
+        clic('Man_' + L, function () {
+          if (ocupadoMa || iM > ronM.length) return;
+          var o = ronM[iM - 1], ok = L === o.ok;
+          if (ok) ptsMa++;
+          fondo_('Man_' + o.ok, COLOR.palido);
+          if (!ok) fondo_('Man_' + L, COLOR.rosaOpc);
+          var msg = (ok ? '¡Correcto! ' : 'Manilla equivocada. ') + o.e;
+          fondo_('Man_Situacion', ok ? COLOR.verde : COLOR.rojo); texto('Man_Situacion', msg, '#FFFFFF');
+          anunciar(msg);
+          ocupadoMa = true;
+          if (iM >= ronM.length) guardar('manillas', ptsMa);
+          espera(function () {
+            iM++;
+            if (iM <= ronM.length) mostrarM(iM);
+            else {
+              var fin = '¡Terminaste! Verificaste correctamente ' + ptsMa + ' de ' + ronM.length + ' manillas.';
+              fondo_('Man_Situacion', COLOR.naranja); texto('Man_Situacion', fin, '#FFFFFF'); texto('Man_Ronda', 'Juego terminado');
+              anunciar(fin);
+              terminadoJuego = true; terminar();
+            }
+            ocupadoMa = false;
+          }, 3000);
+        });
+      });
+    }
+
+    /* --- Módulo 8, juego 2: ruleta del binomio (6 temas, una pregunta por tema) --- */
+    else if (juego === 'ruleta') {
+      var preR = pres.datos.ruleta.preguntas, estR = {}, posR = 0, actR = 0, nR = 0, ptsR = 0, girandoR = false;
+      if (F.Rul_Retro) {   // el mensaje puede ocupar dos líneas: la caja crece hacia abajo en vez de desbordarse sobre el fondo
+        F.Rul_Retro.el.style.height = 'auto'; F.Rul_Retro.el.style.minHeight = F.Rul_Retro.f.h + '%';
+      }
+      var pintarTema = function (k, act) {   // macro PintarTema
+        var e = estR[k];
+        fondo_('Rul_T_' + k, act ? COLOR.naranja : e === 'OK' ? COLOR.lima : e === 'NO' ? COLOR.rosaOpc : '#FBE7EF');
+        tinta('Rul_T_' + k, act ? '#FFFFFF' : '#203728');
+      };
+      clic('Rul_Girar', function () {
+        if (girandoR || actR) return;
+        var pend = [1, 2, 3, 4, 5, 6].filter(function (k) { return !estR[k]; });
+        if (!pend.length) return;
+        var destino = pend[Math.floor(Math.random() * pend.length)];
+        girandoR = true; ver('Rul_Retro', false);
+        ['A', 'B', 'C'].forEach(function (L) { fondo_('Rul_O_' + L, COLOR.blanco); texto('Rul_O_' + L, ''); });
+        texto('Rul_Pregunta', 'Girando...');
+        anunciar('Girando la ruleta.');
+        var actual = posR || 1, pasos = 12 + ((destino - actual + 6) % 6), p = 0;
+        var paso = function () {
+          p++;
+          pintarTema(actual, false);
+          actual = (actual % 6) + 1;
+          pintarTema(actual, true);
+          if (p < pasos) espera(paso, 50 + 300 * Math.pow(p / pasos, 2));
+          else {
+            posR = actual; actR = destino; girandoR = false;
+            var q = preR[destino - 1];
+            texto('Rul_Pregunta', q.q);
+            ['A', 'B', 'C'].forEach(function (L, i) { texto('Rul_O_' + L, q.o[i]); });
+            anunciar(q.q + ' ' + q.o.join('. '));
+          }
+        };
+        espera(paso, 50);
+      });
+      ['A', 'B', 'C'].forEach(function (L) {
+        clic('Rul_O_' + L, function () {
+          if (!actR) return;
+          var k = actR, q = preR[k - 1], ok = L === q.ok;
+          if (ok) ptsR++;
+          nR++; actR = 0;
+          fondo_('Rul_O_' + q.ok, COLOR.palido);
+          if (!ok) fondo_('Rul_O_' + L, COLOR.rosaOpc);
+          estR[k] = ok ? 'OK' : 'NO'; pintarTema(k, false);
+          var msg = (ok ? '¡Correcto! ' : 'Incorrecto. ') + q.e;
+          if (nR >= 6) msg += '  ·  Puntaje: ' + ptsR + ' de 6';
+          fondo_('Rul_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Rul_Retro', msg); ver('Rul_Retro', true);
+          anunciar(msg);
+          if (nR >= 6) {
+            texto('Rul_Pregunta', '¡Terminaste la ruleta! Puntaje: ' + ptsR + ' de 6');
+            guardar('ruleta', ptsR); terminadoJuego = true; terminar();
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 8, juego 3: ordena las letras (4 palabras; un error en una palabra la deja sin punto) --- */
+    else if (juego === 'letras') {
+      var palA = pres.datos.letras.palabras, iA = 1, txtA = '', finA = false, falloA = false, ocupadoA = false, ptsA = 0, usadaA = {};
+      var limpiarA = function () {   // macro LimpiarAnagrama
+        for (var k = 0; k < 10; k++) {
+          texto('Ana_S_' + k, ''); fondo_('Ana_S_' + k, COLOR.blanco);
+          fondo_('Ana_T_' + k, '#E48FB0');
+        }
+        usadaA = {}; txtA = '';
+      };
+      var prepararA = function (i) {   // macro PrepararAnagrama
+        var w = palA[i - 1].w, scr = palA[i - 1].s;
+        texto('Ana_Pista', palA[i - 1].p); texto('Ana_Contador', 'Palabra ' + i + ' de ' + palA.length);
+        for (var k = 0; k < 10; k++) {
+          ver('Ana_S_' + k, k < w.length); ver('Ana_T_' + k, k < w.length);
+          texto('Ana_T_' + k, k < scr.length ? scr.charAt(k) : '');
+        }
+        limpiarA(); ver('Ana_Retro', false);
+        iA = i; finA = false; falloA = false;
+        anunciar('Palabra ' + i + ' de ' + palA.length + '. ' + palA[i - 1].p + '. Letras: ' + scr.split('').join(' '));
+      };
+      for (var kA = 0; kA < 10; kA++) (function (k) {
+        clic('Ana_T_' + k, function () {
+          if (finA || ocupadoA || usadaA[k]) return;
+          var w = palA[iA - 1].w;
+          if (txtA.length >= w.length) return;
+          var letra = textoPlano(F['Ana_T_' + k] ? { p: F['Ana_T_' + k].p } : { p: [] }).trim();
+          texto('Ana_S_' + txtA.length, letra);
+          txtA += letra; usadaA[k] = true;
+          fondo_('Ana_T_' + k, '#C8C8C8');
+          if (txtA.length < w.length) return;
+          var i, msg;
+          if (txtA === w) {
+            for (i = 0; i < w.length; i++) fondo_('Ana_S_' + i, COLOR.palido);
+            if (!falloA) ptsA++;
+            finA = true;
+            msg = '¡Correcto! La palabra es ' + w + (iA >= palA.length ? '  ·  Puntaje: ' + ptsA + ' de ' + palA.length : '  ·  Pasa a la siguiente palabra');
+            fondo_('Ana_Retro', COLOR.verde); texto('Ana_Retro', msg); ver('Ana_Retro', true);
+            anunciar(msg);
+            if (iA >= palA.length) { guardar('letras', ptsA); terminadoJuego = true; terminar(); }
+          } else {
+            falloA = true; ocupadoA = true;
+            for (i = 0; i < w.length; i++) fondo_('Ana_S_' + i, COLOR.rosaOpc);
+            fondo_('Ana_Retro', COLOR.naranja); texto('Ana_Retro', 'No es la palabra. Intenta de nuevo (esta palabra ya no suma punto).'); ver('Ana_Retro', true);
+            anunciar('No es la palabra. Intenta de nuevo.');
+            espera(function () { limpiarA(); ocupadoA = false; }, 1000);
+          }
+        });
+      })(kA);
+      clic('Ana_Borrar', function () { if (finA || ocupadoA) return; limpiarA(); anunciar('Letras borradas.'); });
+      clic('Ana_Siguiente', function () { if (ocupadoA || iA >= palA.length) return; prepararA(iA + 1); });
     }
 
     /* --- Módulo 4, juego 2: verdadero o falso (solo el primer intento de cada afirmación suma) --- */

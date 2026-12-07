@@ -268,6 +268,67 @@ MODULOS = [
         'datos': {'sopa': {'palabras': ['BRADEN', 'SACRO', 'TALONES', 'HUMEDAD', 'ESCARA', 'MARSI']}},
     },
     {
+        # OJO: no confundir con el curso del módulo 10, cuyo id es «9-seguridad-del-binomio-madre-hijo» (sin «-2»).
+        'id': 'modulo-8', 'curso': '9-seguridad-del-binomio-madre-hijo-2', 'pptx': 'modulo-8-binomio.pptm',
+        'portada': 1, 'macros': True,
+        'titulo': 'Seguridad del binomio madre-hijo',
+        'descripcion': 'Ruta materno perinatal, IAMII, identificación segura, contacto piel a piel, lactancia, signos de alarma y educación con Teach-Back, con tres juegos (verifica la manilla, ruleta del binomio y ordena las letras) y cinco retos con puntaje.',
+        'puntaje': [{'id': 'manillas', 'nombre': 'Manillas', 'max': 4}, {'id': 'ruleta', 'nombre': 'Ruleta', 'max': 6},
+                    {'id': 'letras', 'nombre': 'Letras', 'max': 4}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Transcrito de las macros (ManDato, RulDato y AnaDato del módulo Interactividad del .pptm).
+        'datos': {
+            'manillas': {'rondas': [
+                {'s': 'Va a entregar el recién nacido a su madre. ¿Cuál manilla corresponde?',
+                 'm': 'MADRE:  Laura Sofía Muñoz Castro  ·  CC 1.061.785.432',
+                 'o': ['RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15',
+                       'RN de Laura Sofía Muñoz Cortés  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15',
+                       'RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.758.432  ·  Niña  ·  19/11/2026  08:15'],
+                 'ok': 'A', 'e': 'El nombre completo y el documento deben coincidir con los de la madre.'},
+                {'s': 'Nacieron gemelos. Va a administrar un medicamento al recién nacido 2 (niño, 10:42).',
+                 'm': 'MADRE:  Diana Patricia Gómez Ruiz  ·  CC 34.567.890  ·  Parto gemelar',
+                 'o': ['RN 1 de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  10:38',
+                       'RN 2 de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  10:42',
+                       'RN de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  sin orden de nacimiento'],
+                 'ok': 'B', 'e': 'En nacimientos múltiples cada recién nacido tiene identificación diferenciada.'},
+                {'s': 'Va a trasladar al recién nacido a la unidad neonatal. ¿Cuál manilla corresponde?',
+                 'm': 'MADRE:  Claudia Marcela Rojas Díaz  ·  CC 1.059.112.233',
+                 'o': ['RN de Claudia Marcela Rojas Díaz  ·  Madre CC 1.059.112.323  ·  Niño  ·  18/11/2026  22:05',
+                       'RN de Claudia Marcela Ruiz Díaz  ·  Madre CC 1.059.112.233  ·  Niño  ·  18/11/2026  22:05',
+                       'RN de Claudia Marcela Rojas Díaz  ·  Madre CC 1.059.112.233  ·  Niño  ·  18/11/2026  22:05'],
+                 'ok': 'C', 'e': 'Antes de cada traslado se confirma la identidad: nombre y documento deben coincidir.'},
+                {'s': 'Egreso: va a entregar el recién nacido a su madre. ¿Cuál manilla corresponde?',
+                 'm': 'MADRE:  Ana María Torres Peña  ·  CC 1.061.900.111',
+                 'o': ['RN de Ana Milena Torres Peña  ·  Madre CC 1.061.900.111  ·  Niña  ·  17/11/2026  14:30',
+                       'RN de Ana María Torres Peña  ·  Madre CC 1.061.900.111  ·  Niña  ·  17/11/2026  14:30',
+                       'RN de Ana María Torres Peña  ·  Madre CC 1.061.009.111  ·  Niña  ·  17/11/2026  14:30'],
+                 'ok': 'B', 'e': 'En la entrega se verifica cada dato de la manilla contra los de la madre.'}]},
+            'ruleta': {'preguntas': [   # una por tema (Rul_T_1 a Rul_T_6), en el orden de la ruleta
+                {'q': '¿Qué etapas abarca la Ruta Integral de Atención Materno Perinatal?',
+                 'o': ['A.  Preconcepcional, gestación, parto, puerperio y recién nacido', 'B.  Solo el momento del parto', 'C.  Solo los controles prenatales'],
+                 'ok': 'A', 'e': 'La ruta brinda atención integral y continua desde la etapa preconcepcional.'},
+                {'q': '¿Qué promueve la estrategia IAMII?',
+                 'o': ['A.  Separar a la madre y al bebé para que ella descanse', 'B.  Atención humanizada, lactancia temprana y contacto piel a piel', 'C.  Solo la atención de urgencias'],
+                 'ok': 'B', 'e': 'IAMII promueve atención integral y humanizada, lactancia y piel a piel.'},
+                {'q': 'Durante el contacto piel a piel se debe:',
+                 'o': ['A.  Cubrir la cara del bebé para darle calor', 'B.  Dejar al binomio sin vigilancia para no interrumpir', 'C.  Vigilar al binomio y mantener despejada la vía aérea del bebé'],
+                 'ok': 'C', 'e': 'Se vigila al binomio y se evita comprometer la respiración del bebé.'},
+                {'q': '¿Cuándo se favorece el inicio de la lactancia materna?',
+                 'o': ['A.  En la primera hora de vida, si la condición clínica lo permite', 'B.  Después de las primeras 24 horas', 'C.  Solo al momento del egreso'],
+                 'ok': 'A', 'e': 'Se favorece durante la primera hora de vida.'},
+                {'q': '¿Cuál de estas es una complicación materna que exige vigilancia?',
+                 'o': ['A.  El alojamiento conjunto', 'B.  La lactancia materna', 'C.  La hemorragia obstétrica'],
+                 'ok': 'C', 'e': 'Hemorragia, hipertensión, infecciones y tromboembolismo requieren vigilancia.'},
+                {'q': '¿Cuál es un signo de alarma en el recién nacido?',
+                 'o': ['A.  Llanto vigoroso', 'B.  Dificultad respiratoria', 'C.  Buen agarre al pecho'],
+                 'ok': 'B', 'e': 'La dificultad respiratoria exige valoración y atención oportunas.'}]},
+            'letras': {'palabras': [
+                {'w': 'LACTANCIA', 's': 'CANTILACA', 'p': 'Pista: se recomienda iniciarla en la primera hora de vida'},
+                {'w': 'MANILLA', 's': 'LANIMLA', 'p': 'Pista: permite identificar a la madre y al recién nacido'},
+                {'w': 'PUERPERIO', 's': 'RIPEPUROE', 'p': 'Pista: etapa que sigue al parto'},
+                {'w': 'HIPOTERMIA', 's': 'MATOHIRPEI', 'p': 'Pista: se previene en el recién nacido manteniendo su temperatura'}]},
+        },
+    },
+    {
         'id': 'modulo-9', 'curso': 'modulo-10-10-hemovigilancia-y-seguridad-transfusional', 'pptx': 'modulo-9-hemovigilancia.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Hemovigilancia y seguridad transfusional',
@@ -641,6 +702,9 @@ JUEGOS = [  # (juego, patrón del nombre que lo identifica, patrón de las forma
     ('inspector', r'Insp_P\d', r'(Insp_|Boton_Reiniciar$)'),                   # módulo 10: inspector de equipos
     ('bingo', r'Bin_\d_\d', r'(Bin_|Boton_Reiniciar$)'),                        # módulo 10: bingo de tecnovigilancia
     ('tablero', r'Tab_\d_\d', r'(Tab_|Boton_Reiniciar$)'),                      # módulo 10: tablero de puntos
+    ('manillas', r'Man_[ABC]$', r'(Man_|Boton_Reiniciar$)'),                  # módulo 8: verifica la manilla
+    ('ruleta', r'Rul_T_', r'(Rul_|Boton_Reiniciar$)'),                          # módulo 8: ruleta del binomio
+    ('letras', r'Ana_S_\d', r'(Ana_|Boton_Reiniciar$)'),                        # módulo 8: ordena las letras (anagrama)
     ('vf', r'VF_', r'(VF_|Puntaje_VF$|Boton_Reiniciar$)'),
     ('caza', r'Caz_[RS]_', r'(Caz_|Puntaje_Caza$|Boton_Reiniciar$)'),
     ('ahorcado', r'Ahc_', r'(Ahc_|Tecla_|Boton_Reiniciar$)'),
@@ -838,6 +902,46 @@ def inicial(d, datos):
         d['f'] = '#FFFFFF'
         _texto(d, [n[-1] + '.'])
     elif n == 'Tab_Retro':
+        d['oculto'] = True
+    # --- Módulo 8: manillas, ruleta y letras (estado de «Reiniciar» de las macros) ---
+    elif n == 'Man_Ronda':
+        _texto(d, ['Ronda 1 de %d' % len(datos['manillas']['rondas'])])
+    elif n == 'Man_Situacion':
+        d['f'] = VERDE_CLARO
+        _texto(d, [datos['manillas']['rondas'][0]['s']], color='#203728')
+    elif n == 'Man_Madre':
+        _texto(d, [datos['manillas']['rondas'][0]['m']])
+    elif re.fullmatch(r'Man_[ABC]', n):
+        d['f'] = '#FBE7EF'
+        d.pop('oculto', None)
+        _texto(d, [datos['manillas']['rondas'][0]['o']['ABC'.index(n[-1])]], color='#203728')
+    elif re.fullmatch(r'Rul_T_\d', n):
+        d['f'] = '#FBE7EF'
+        _recolorear(d, '#203728')
+    elif n == 'Rul_Pregunta':
+        _texto(d, ['Gira la ruleta para obtener una pregunta'])
+    elif re.fullmatch(r'Rul_O_[ABC]', n):
+        d['f'] = '#FFFFFF'
+        _texto(d, [n[-1] + '.'], color='#203728')
+    elif n == 'Rul_Retro':
+        d['oculto'] = True
+    elif n == 'Ana_Pista':
+        _texto(d, [datos['letras']['palabras'][0]['p']])
+    elif n == 'Ana_Contador':
+        _texto(d, ['Palabra 1 de %d' % len(datos['letras']['palabras'])])
+    elif re.fullmatch(r'Ana_[ST]_\d', n):
+        k, w, scr = int(n[-1]), datos['letras']['palabras'][0]['w'], datos['letras']['palabras'][0]['s']
+        if k == 9:   # en el archivo la décima casilla y su ficha quedaron encima de las casillas 6 y 7 (HIPOTERMIA tiene 10 letras):
+            d['x'], d['y'] = 66.5, d['y'] + 0.52   # se ponen a continuación de la novena, en su misma fila
+        if n.startswith('Ana_S_'):
+            d['f'] = '#FFFFFF'
+            _texto(d, [''], color='#203728', sz=24, negrita=True)   # el archivo no fija tamaño (casilla vacía): se usa uno legible
+        else:
+            d['f'] = '#E48FB0'
+            _texto(d, [scr[k] if k < len(scr) else ''], color='#FFFFFF', sz=22, negrita=True)   # la décima ficha no trae texto: sin esto sale pequeña
+        if k >= len(w):
+            d['oculto'] = True
+    elif n == 'Ana_Retro':
         d['oculto'] = True
     # --- Módulo 4: clasificar y verdadero o falso ---
     elif n.startswith('Con_'):

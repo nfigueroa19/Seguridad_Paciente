@@ -1,0 +1,3684 @@
+{
+ "id": "modulo-8",
+ "titulo": "Seguridad del binomio madre-hijo",
+ "proporcion": 1.7778,
+ "puntaje": [
+  {
+   "id": "manillas",
+   "nombre": "Manillas",
+   "max": 4
+  },
+  {
+   "id": "ruleta",
+   "nombre": "Ruleta",
+   "max": 6
+  },
+  {
+   "id": "letras",
+   "nombre": "Letras",
+   "max": 4
+  },
+  {
+   "id": "retos",
+   "nombre": "Retos",
+   "max": 5
+  }
+ ],
+ "datos": {
+  "manillas": {
+   "rondas": [
+    {
+     "s": "Va a entregar el recién nacido a su madre. ¿Cuál manilla corresponde?",
+     "m": "MADRE:  Laura Sofía Muñoz Castro  ·  CC 1.061.785.432",
+     "o": [
+      "RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15",
+      "RN de Laura Sofía Muñoz Cortés  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15",
+      "RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.758.432  ·  Niña  ·  19/11/2026  08:15"
+     ],
+     "ok": "A",
+     "e": "El nombre completo y el documento deben coincidir con los de la madre."
+    },
+    {
+     "s": "Nacieron gemelos. Va a administrar un medicamento al recién nacido 2 (niño, 10:42).",
+     "m": "MADRE:  Diana Patricia Gómez Ruiz  ·  CC 34.567.890  ·  Parto gemelar",
+     "o": [
+      "RN 1 de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  10:38",
+      "RN 2 de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  10:42",
+      "RN de Diana Patricia Gómez Ruiz  ·  Madre CC 34.567.890  ·  Niño  ·  sin orden de nacimiento"
+     ],
+     "ok": "B",
+     "e": "En nacimientos múltiples cada recién nacido tiene identificación diferenciada."
+    },
+    {
+     "s": "Va a trasladar al recién nacido a la unidad neonatal. ¿Cuál manilla corresponde?",
+     "m": "MADRE:  Claudia Marcela Rojas Díaz  ·  CC 1.059.112.233",
+     "o": [
+      "RN de Claudia Marcela Rojas Díaz  ·  Madre CC 1.059.112.323  ·  Niño  ·  18/11/2026  22:05",
+      "RN de Claudia Marcela Ruiz Díaz  ·  Madre CC 1.059.112.233  ·  Niño  ·  18/11/2026  22:05",
+      "RN de Claudia Marcela Rojas Díaz  ·  Madre CC 1.059.112.233  ·  Niño  ·  18/11/2026  22:05"
+     ],
+     "ok": "C",
+     "e": "Antes de cada traslado se confirma la identidad: nombre y documento deben coincidir."
+    },
+    {
+     "s": "Egreso: va a entregar el recién nacido a su madre. ¿Cuál manilla corresponde?",
+     "m": "MADRE:  Ana María Torres Peña  ·  CC 1.061.900.111",
+     "o": [
+      "RN de Ana Milena Torres Peña  ·  Madre CC 1.061.900.111  ·  Niña  ·  17/11/2026  14:30",
+      "RN de Ana María Torres Peña  ·  Madre CC 1.061.900.111  ·  Niña  ·  17/11/2026  14:30",
+      "RN de Ana María Torres Peña  ·  Madre CC 1.061.009.111  ·  Niña  ·  17/11/2026  14:30"
+     ],
+     "ok": "B",
+     "e": "En la entrega se verifica cada dato de la manilla contra los de la madre."
+    }
+   ]
+  },
+  "ruleta": {
+   "preguntas": [
+    {
+     "q": "¿Qué etapas abarca la Ruta Integral de Atención Materno Perinatal?",
+     "o": [
+      "A.  Preconcepcional, gestación, parto, puerperio y recién nacido",
+      "B.  Solo el momento del parto",
+      "C.  Solo los controles prenatales"
+     ],
+     "ok": "A",
+     "e": "La ruta brinda atención integral y continua desde la etapa preconcepcional."
+    },
+    {
+     "q": "¿Qué promueve la estrategia IAMII?",
+     "o": [
+      "A.  Separar a la madre y al bebé para que ella descanse",
+      "B.  Atención humanizada, lactancia temprana y contacto piel a piel",
+      "C.  Solo la atención de urgencias"
+     ],
+     "ok": "B",
+     "e": "IAMII promueve atención integral y humanizada, lactancia y piel a piel."
+    },
+    {
+     "q": "Durante el contacto piel a piel se debe:",
+     "o": [
+      "A.  Cubrir la cara del bebé para darle calor",
+      "B.  Dejar al binomio sin vigilancia para no interrumpir",
+      "C.  Vigilar al binomio y mantener despejada la vía aérea del bebé"
+     ],
+     "ok": "C",
+     "e": "Se vigila al binomio y se evita comprometer la respiración del bebé."
+    },
+    {
+     "q": "¿Cuándo se favorece el inicio de la lactancia materna?",
+     "o": [
+      "A.  En la primera hora de vida, si la condición clínica lo permite",
+      "B.  Después de las primeras 24 horas",
+      "C.  Solo al momento del egreso"
+     ],
+     "ok": "A",
+     "e": "Se favorece durante la primera hora de vida."
+    },
+    {
+     "q": "¿Cuál de estas es una complicación materna que exige vigilancia?",
+     "o": [
+      "A.  El alojamiento conjunto",
+      "B.  La lactancia materna",
+      "C.  La hemorragia obstétrica"
+     ],
+     "ok": "C",
+     "e": "Hemorragia, hipertensión, infecciones y tromboembolismo requieren vigilancia."
+    },
+    {
+     "q": "¿Cuál es un signo de alarma en el recién nacido?",
+     "o": [
+      "A.  Llanto vigoroso",
+      "B.  Dificultad respiratoria",
+      "C.  Buen agarre al pecho"
+     ],
+     "ok": "B",
+     "e": "La dificultad respiratoria exige valoración y atención oportunas."
+    }
+   ]
+  },
+  "letras": {
+   "palabras": [
+    {
+     "w": "LACTANCIA",
+     "s": "CANTILACA",
+     "p": "Pista: se recomienda iniciarla en la primera hora de vida"
+    },
+    {
+     "w": "MANILLA",
+     "s": "LANIMLA",
+     "p": "Pista: permite identificar a la madre y al recién nacido"
+    },
+    {
+     "w": "PUERPERIO",
+     "s": "RIPEPUROE",
+     "p": "Pista: etapa que sigue al parto"
+    },
+    {
+     "w": "HIPOTERMIA",
+     "s": "MATOHIRPEI",
+     "p": "Pista: se previene en el recién nacido manteniendo su temperatura"
+    }
+   ]
+  }
+ },
+ "diapositivas": [
+  {
+   "img": "d01.webp",
+   "texto": "Seguridad del binomio madre- hijo"
+  },
+  {
+   "img": "d02.webp",
+   "texto": "¿Qué es la seguridad del binomio madre-hijo? CONCEPTO CLAVE Prácticas y barreras que previenen incidentes y eventos adversos en la madre y su hijo . Propósito : atención segura , humanizada , oportuna y centrada en sus necesidades . Durante: Gestación Parto Nacimiento Puerperio Recién nacido Fortalece la identificación, la comunicación, la prevención de complicaciones y el vínculo afectivo."
+  },
+  {
+   "img": "d03.webp",
+   "texto": "Ruta Integral de Atención Materno Perinatal ATENCIÓN INTEGRAL Y CONTINUA Preconcepcional Gestación Parto / cesarea Puerperio Recién nacido Incluye: 1 Valoración del riesgo materno y fetal 2 3 Detección temprana de complicaciones 4 Atención segura del parto o cesárea 5 Cuidados neonatales 6 Educación y seguimiento Favorece la identificación oportuna de signos de alarma y la articulación entre servicios. Valoración integral del puerperio"
+  },
+  {
+   "img": "d04.webp",
+   "texto": "Política IAMII INSTITUCION AMIGA DE LA MUJER Y LA INFANCIA INTEGRAL Promueve una atención integral, humanizada y de calidad para gestantes, madres, recién nacidos, niños y sus familias. Fortalece: Respeto por los derechos Educación y acompañamiento Atención integral Lactancia materna exclusiva Contacto piel a piel Continuidad del cuidado Requiere la participación del equipo interdisciplinario."
+  },
+  {
+   "img": "d05.webp",
+   "texto": "Identificación segura de la madre y el recién nacido DESDE EL NACIMIENTO Verifique que correspondan: Datos de la madre Datos del recién nacido Manillas Registros clínicos Confirme la identidad antes de: Procedimientos Medicamentos Traslados Entregar al recién nacido Nacimientos múltiples: cada recién nacido con identificación diferenciada para prevenir confusiones o intercambios."
+  },
+  {
+   "img": "d06.webp",
+   "texto": "Contacto piel a piel temprano y seguro INMEDIATAMENTE DESPUÉS DEL NACIMIENTO El recién nacido sobre el pecho descubierto de su madre , si la condición clínica de ambos lo permite . Idealmente debe ser por 60 min Favorece: Estabilidad térmica Adaptación neonatal Vínculo afectivo Disminución del sangrado uterino Durante: vigile al binomio , mantenga despejada la vía aérea del bebé y evite posiciones que comprometan su respiración . Si hay contraindicación : estabilice primero y favorezca el contacto tan pronto sea seguro o permita que se realice con la persona significativa"
+  },
+  {
+   "img": "d07.webp",
+   "texto": "Lactancia materna y alojamiento conjunto BENEFICIOS NUTRICIONALES, INMUNOLÓGICOS Y EMOCIONALES Primera hora Iniciar la lactancia si la condición clínica lo permite o extraer leche para iniciar calostroterapia 6 meses Lactancia materna exclusiva 2 años o más Continuar la lactancia materna con alimentation complementaria Alojamiento conjunto Fortalece el vínculo madre-hijo Previene la muerte súbita del recién nacido Fortalece la lactancia materna exclusiva Involucra a la familia , siempre que sea clínicamente seguro"
+  },
+  {
+   "img": "d08.webp",
+   "texto": "Prevención de complicaciones maternas y neonatales RECONOZCA A TIEMPO LOS SIGNOS DE ALARMA"
+  },
+  {
+   "img": "d09.webp",
+   "texto": "Barreras de seguridad en la atención del binomio LO QUE APLICAMOS SIEMPRE 1 Identificación correcta de madre e hijo 2 Verificación antes de procedimientos y traslados 3 Vigilancia durante el contacto piel a piel inmediato 4 Prevención de caídas del recién nacido 5 Administración segura de medicamentos 6 7 Comunicación efectiva entre profesionales 8 Educación a la familia 9 Entrega segura en cambios de turno y transiciones Profilaxis neonatal según protocolo"
+  },
+  {
+   "img": "d10.webp",
+   "texto": "Educación a la madre y su familia LENGUAJE CLARO Y RESPETUOSO Lactancia materna exclusiva Contacto p iel a piel seguro Higiene de manos Cuidado del cordón umbilical Alojamiento conjunto Signos de alarma Recomendaciones de egreso Teach-Back: pida a la madre o al familiar que explique con sus palabras lo aprendido para verificar que comprendió . Consultas de seguimiento Vacunación"
+  },
+  {
+   "img": "d11.webp",
+   "texto": "Juego 1: Verifica la manilla COMPARA LOS DATOS Y HAZ CLIC EN LA MANILLA QUE CORRESPONDE",
+   "juego": "manillas",
+   "formas": [
+    {
+     "n": "Man_Ronda",
+     "x": 17.25,
+     "y": 25.6,
+     "w": 30.0,
+     "h": 3.95,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Ronda 1 de 4",
+         "sz": 1.458,
+         "b": true,
+         "c": "#5E6E63"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Man_Situacion",
+     "x": 17.25,
+     "y": 30.67,
+     "w": 77.25,
+     "h": 7.33,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Va a entregar el recién nacido a su madre. ¿Cuál manilla corresponde?",
+         "sz": 1.562,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Man_Madre",
+     "x": 17.25,
+     "y": 39.73,
+     "w": 77.25,
+     "h": 7.73,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "MADRE:  Laura Sofía Muñoz Castro  ·  CC 1.061.785.432",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Man_A",
+     "x": 17.25,
+     "y": 49.6,
+     "w": 77.25,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15",
+         "sz": 1.458,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      4.5,
+      0.45,
+      2.25,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Man_B",
+     "x": 17.25,
+     "y": 57.6,
+     "w": 77.25,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "RN de Laura Sofía Muñoz Cortés  ·  Madre CC 1.061.785.432  ·  Niña  ·  19/11/2026  08:15",
+         "sz": 1.458,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      4.5,
+      0.45,
+      2.25,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Man_C",
+     "x": 17.25,
+     "y": 65.6,
+     "w": 77.25,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "RN de Laura Sofía Muñoz Castro  ·  Madre CC 1.061.758.432  ·  Niña  ·  19/11/2026  08:15",
+         "sz": 1.458,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      4.5,
+      0.45,
+      2.25,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Boton_Reiniciar",
+     "x": 80.25,
+     "y": 24.67,
+     "w": 14.25,
+     "h": 5.6,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "↺ Reiniciar",
+         "sz": 1.354,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5,
+     "l": "#196C33",
+     "lw": 0.13
+    }
+   ]
+  },
+  {
+   "img": "d12.webp",
+   "texto": "Juego 2: Ruleta del binomio HAZ CLIC EN «GIRAR» Y RESPONDE LA PREGUNTA DEL TEMA QUE SALGA",
+   "juego": "ruleta",
+   "formas": [
+    {
+     "n": "Rul_T_1",
+     "x": 28.32,
+     "y": 25.75,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Ruta materno perinatal",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_T_2",
+     "x": 37.41,
+     "y": 35.08,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "IAMII",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_T_3",
+     "x": 37.41,
+     "y": 53.75,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Piel a piel",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_T_4",
+     "x": 28.32,
+     "y": 63.08,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Lactancia",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_T_5",
+     "x": 19.23,
+     "y": 53.75,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Salud materna",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_T_6",
+     "x": 19.23,
+     "y": 35.08,
+     "w": 10.2,
+     "h": 9.6,
+     "g": "roundRect",
+     "f": "#FBE7EF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Recién nacido",
+         "sz": 1.25,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.3,
+      0.45,
+      0.3,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#E48FB0",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_Girar",
+     "x": 29.29,
+     "y": 41.88,
+     "w": 8.25,
+     "h": 14.67,
+     "g": "ellipse",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "GIRAR",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Rul_Pregunta",
+     "x": 50.29,
+     "y": 25.62,
+     "w": 44.25,
+     "h": 14.0,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Gira la ruleta para obtener una pregunta",
+         "sz": 1.667,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Rul_O_A",
+     "x": 50.29,
+     "y": 41.22,
+     "w": 44.25,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "A.",
+         "sz": 1.458,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_O_B",
+     "x": 50.29,
+     "y": 49.48,
+     "w": 44.25,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "B.",
+         "sz": 1.458,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_O_C",
+     "x": 50.29,
+     "y": 57.75,
+     "w": 44.25,
+     "h": 6.93,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "C.",
+         "sz": 1.458,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Rul_Retro",
+     "x": 37.5,
+     "y": 67.07,
+     "w": 44.25,
+     "h": 6.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Retroalimentación",
+         "sz": 1.458,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.5,
+      0.45,
+      1.5,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    }
+   ]
+  },
+  {
+   "img": "d13.webp",
+   "texto": "Juego 3: Ordena las letras HAZ CLIC EN LAS LETRAS EN ORDEN PARA FORMAR LA PALABRA",
+   "juego": "letras",
+   "formas": [
+    {
+     "n": "Ana_Pista",
+     "x": 17.9,
+     "y": 26.12,
+     "w": 56.25,
+     "h": 4.4,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "left",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Pista: se recomienda iniciarla en la primera hora de vida",
+         "sz": 1.667,
+         "b": true,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Ana_Contador",
+     "x": 72.65,
+     "y": 26.12,
+     "w": 21.75,
+     "h": 3.95,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "right",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Palabra 1 de 4",
+         "sz": 1.458,
+         "b": true,
+         "c": "#5E6E63"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start"
+    },
+    {
+     "n": "Ana_S_0",
+     "x": 17.9,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_1",
+     "x": 23.3,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_2",
+     "x": 28.7,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_3",
+     "x": 34.1,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_4",
+     "x": 39.5,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_5",
+     "x": 44.9,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_6",
+     "x": 50.3,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_7",
+     "x": 55.7,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_8",
+     "x": 61.1,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_S_9",
+     "x": 66.5,
+     "y": 34.52,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "rect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.5,
+         "b": true,
+         "c": "#203728",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "l": "#196C33",
+     "lw": 0.13,
+     "oculto": true
+    },
+    {
+     "n": "Ana_T_0",
+     "x": 17.9,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "C",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_1",
+     "x": 23.3,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "A",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_2",
+     "x": 28.7,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "N",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_3",
+     "x": 34.1,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "T",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_4",
+     "x": 39.5,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "I",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_5",
+     "x": 44.9,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "L",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_6",
+     "x": 50.3,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "A",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_7",
+     "x": 55.7,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "C",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_8",
+     "x": 61.1,
+     "y": 47.86,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "A",
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2
+    },
+    {
+     "n": "Ana_T_9",
+     "x": 66.5,
+     "y": 47.85,
+     "w": 4.65,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#E48FB0",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "sz": 2.292,
+         "b": true,
+         "c": "#FFFFFF",
+         "t": ""
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.2,
+     "oculto": true
+    },
+    {
+     "n": "Ana_Borrar",
+     "x": 72.27,
+     "y": 34.52,
+     "w": 22.12,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#FFFFFF",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "⌫ Borrar",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3,
+     "l": "#AF5A19",
+     "lw": 0.13
+    },
+    {
+     "n": "Ana_Siguiente",
+     "x": 72.27,
+     "y": 47.86,
+     "w": 22.12,
+     "h": 9.33,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Siguiente palabra ➜",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.3
+    },
+    {
+     "n": "Ana_Retro",
+     "x": 5.25,
+     "y": 60.67,
+     "w": 76.5,
+     "h": 7.33,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Retroalimentación",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    }
+   ]
+  },
+  {
+   "img": "d14.webp",
+   "texto": "Reto 1: Identificación HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Cuándo se debe confirmar la identidad del recién nacido?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "La identidad se confirma antes de procedimientos, medicamentos, traslados y entrega.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 19.38,
+     "y": 38.16,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Solo al momento de nacer",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 20.12,
+     "y": 39.22,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_ok",
+     "x": 19.38,
+     "y": 48.56,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Antes de procedimientos, medicamentos, traslados y de entregarlo",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 20.12,
+     "y": 49.62,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 19.38,
+     "y": 58.96,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Solo al egreso",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 20.12,
+     "y": 60.02,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 84.25,
+     "y": 22.82,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 89.12,
+    "y": 11.76,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d15.webp",
+   "texto": "Reto 2: Nacimiento múltiple HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO En un nacimiento múltiple, ¿qué es correcto?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "La identificación diferenciada previene confusiones o intercambios.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 20.38,
+     "y": 39.86,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Cada recién nacido debe tener identificación diferenciada",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 40.92,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 20.38,
+     "y": 50.26,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Identificarlos solo por la cuna",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 51.32,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 60.66,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Usar una sola manilla para ambos",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 61.72,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 24.52,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 13.46,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d16.webp",
+   "texto": "Reto 3: Lactancia HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Durante cuánto tiempo se promueve la lactancia materna exclusiva?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Lactancia exclusiva durante los primeros seis meses.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 20.38,
+     "y": 41.03,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "El primer mes",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 42.1,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 20.38,
+     "y": 51.43,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Hasta los dos años",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 52.5,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_ok",
+     "x": 20.38,
+     "y": 61.83,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Los primeros seis meses",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 62.9,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 25.7,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 14.63,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d17.webp",
+   "texto": "Reto 4: Piel a piel HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Si hay una contraindicación clínica para el contacto piel a piel, ¿qué se hace?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Primero la estabilización; el contacto se favorece en cuanto sea seguro.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_no",
+     "x": 20.38,
+     "y": 38.55,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Se omite de forma definitiva",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 39.62,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_ok",
+     "x": 20.38,
+     "y": 48.95,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Se prioriza la estabilización y se favorece el contacto tan pronto sea seguro",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 50.02,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 59.35,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Se realiza de todas formas",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 60.42,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 23.22,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 12.15,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d18.webp",
+   "texto": "Reto 5: Educación HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Qué estrategia permite verificar que la familia comprendió las indicaciones?",
+   "juego": "reto",
+   "formas": [
+    {
+     "n": "RetroSi",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "¡Correcto!  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#FFFFFF"
+        },
+        {
+         "t": "Teach-Back verifica la comprensión con las palabras de la madre o la familia.",
+         "sz": 1.562,
+         "b": false,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "RetroNo",
+     "x": 13.5,
+     "y": 71.33,
+     "w": 70.88,
+     "h": 10.67,
+     "g": "roundRect",
+     "f": "#FBEEE3",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Incorrecto.  ",
+         "sz": 1.771,
+         "b": true,
+         "c": "#AF5A19"
+        },
+        {
+         "t": "Intenta de nuevo para encontrar la respuesta (ya no suma punto).",
+         "sz": 1.562,
+         "b": false,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.875,
+      0.45,
+      1.875,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12,
+     "oculto": true
+    },
+    {
+     "n": "Op_A_ok",
+     "x": 20.38,
+     "y": 39.2,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Teach-Back: que explique con sus palabras lo aprendido",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_A_c",
+     "x": 21.12,
+     "y": 40.27,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "A",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_A",
+     "x": 79.65,
+     "y": 40.4,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✓",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_B_no",
+     "x": 20.38,
+     "y": 49.6,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Entregar solo un folleto",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_B_c",
+     "x": 21.12,
+     "y": 50.67,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "B",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_B",
+     "x": 79.65,
+     "y": 50.8,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Op_C_no",
+     "x": 20.38,
+     "y": 60.0,
+     "w": 75.0,
+     "h": 8.53,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "left",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Preguntar «¿entendió?» y continuar",
+         "sz": 1.667,
+         "b": false,
+         "c": "#203728"
+        }
+       ]
+      }
+     ],
+     "i": [
+      6.375,
+      0.45,
+      6.0,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    },
+    {
+     "n": "Op_C_c",
+     "x": 21.12,
+     "y": 61.07,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#196C33",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "C",
+         "sz": 1.562,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center"
+    },
+    {
+     "n": "Ic_C",
+     "x": 79.65,
+     "y": 61.2,
+     "w": 3.6,
+     "h": 6.4,
+     "g": "ellipse",
+     "f": "#C62828",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "✗",
+         "sz": 1.875,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.0,
+      0.45,
+      0.0,
+      0.45
+     ],
+     "an": "center",
+     "oculto": true
+    },
+    {
+     "n": "Fin del tiempo",
+     "x": 85.25,
+     "y": 23.87,
+     "w": 17.25,
+     "h": 5.33,
+     "g": "rect",
+     "f": null,
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.625,
+       "r": [
+        {
+         "t": "¡Tiempo!",
+         "sz": 1.667,
+         "b": true,
+         "c": "#AF5A19"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.45,
+      0.225,
+      0.45,
+      0.225
+     ],
+     "an": "flex-start",
+     "oculto": true
+    }
+   ],
+   "cronometro": {
+    "segundos": 30,
+    "x": 90.12,
+    "y": 12.8,
+    "w": 7.5,
+    "h": 7.47
+   }
+  },
+  {
+   "img": "d19.webp",
+   "texto": "Cierre: proteger al binomio es proteger la vida RECUERDA PROTEGER AL BINOMIO MADRE-HIJO ES GARANTIZAR UNA ATENCIÓN SEGURA, humanizada y centrada en la vida desde el nacimiento. Equipo interdisciplinario Identifica correctamente, promueve piel a piel y lactancia y reconoce signos de alarma. Madre y familia Participan en el cuidado y reciben educación clara, verificada con Teach-Back.",
+   "juego": "cierre",
+   "formas": [
+    {
+     "n": "Boton_Puntaje",
+     "x": 17.25,
+     "y": 65.33,
+     "w": 19.5,
+     "h": 8.27,
+     "g": "roundRect",
+     "f": "#AF5A19",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0.417,
+       "r": [
+        {
+         "t": "Ver mi puntaje",
+         "sz": 1.667,
+         "b": true,
+         "c": "#FFFFFF"
+        }
+       ]
+      }
+     ],
+     "i": [
+      0.375,
+      0.45,
+      0.375,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.5
+    },
+    {
+     "n": "Puntaje_Final",
+     "x": 38.25,
+     "y": 65.33,
+     "w": 44.25,
+     "h": 8.27,
+     "g": "roundRect",
+     "f": "#EAF5EC",
+     "p": [
+      {
+       "al": "center",
+       "sa": 0,
+       "r": [
+        {
+         "t": "Haz clic en «Ver mi puntaje»",
+         "sz": 1.458,
+         "b": true,
+         "c": "#196C33"
+        }
+       ]
+      }
+     ],
+     "i": [
+      1.125,
+      0.45,
+      1.125,
+      0.45
+     ],
+     "an": "center",
+     "adj": 0.12
+    }
+   ]
+  }
+ ]
+}

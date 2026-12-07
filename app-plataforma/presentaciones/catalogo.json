@@ -90,6 +90,15 @@
   "actividades": 8
  },
  {
+  "id": "modulo-8",
+  "curso": "9-seguridad-del-binomio-madre-hijo-2",
+  "titulo": "Seguridad del binomio madre-hijo",
+  "descripcion": "Ruta materno perinatal, IAMII, identificación segura, contacto piel a piel, lactancia, signos de alarma y educación con Teach-Back, con tres juegos (verifica la manilla, ruleta del binomio y ordena las letras) y cinco retos con puntaje.",
+  "portada": "modulo-8/d01.webp",
+  "diapositivas": 19,
+  "actividades": 8
+ },
+ {
   "id": "modulo-9",
   "curso": "modulo-10-10-hemovigilancia-y-seguridad-transfusional",
   "titulo": "Hemovigilancia y seguridad transfusional",
