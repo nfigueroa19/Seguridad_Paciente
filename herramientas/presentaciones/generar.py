@@ -329,6 +329,37 @@ MODULOS = [
         },
     },
     {
+        'id': 'modulo-12', 'curso': '12-reactivo-vigilancia', 'pptx': 'modulo-12-reactivovigilancia.pptm',
+        'portada': 1, 'macros': True,
+        'titulo': 'Reactivovigilancia',
+        'descripcion': 'Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT: clasificación por riesgo, evento adverso o incidente, reportes al INVIMA y seguimiento, con tres juegos (dominó, calendario de reporte y mapa de las pruebas POCT) y cinco retos con puntaje.',
+        'puntaje': [{'id': 'domino', 'nombre': 'Dominó', 'max': 6}, {'id': 'calendario', 'nombre': 'Calendario', 'max': 4},
+                    {'id': 'poct', 'nombre': 'Mapa', 'max': 3}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Transcrito de las macros (CalDato y MapDato del módulo Interactividad del .pptm). El dominó no lleva datos aparte:
+        # la ficha Dom_k va en la casilla Dom_slot_k (el orden de la cadena es el número del nombre de la forma).
+        'datos': {
+            # t: EA = evento adverso (reporte inmediato, hasta 5 días calendario) / INC = incidente (reporte trimestral);
+            # i y f: primer y último día de mayo de 2026 en que puede reportarse un evento adverso.
+            'calendario': {'casos': [
+                {'s': 'El lunes 4 de mayo se conoce un falso negativo que llegó al paciente por el desempeño del reactivo. ¿Hasta qué día puede reportarse al INVIMA?',
+                 't': 'EA', 'i': 4, 'f': 9, 'e': 'Evento adverso: reporte inmediato, máximo 5 días calendario. A más tardar el 9 de mayo.'},
+                {'s': 'El martes 12 de mayo llega un lote de tirillas con empaques dañados por humedad; no se usaron en pacientes. ¿Cuándo se reporta?',
+                 't': 'INC', 'i': 12, 'f': 12, 'e': 'Incidente (potencial daño): se incluye en el reporte trimestral al INVIMA.'},
+                {'s': 'El viernes 15 de mayo se detecta un diagnóstico errado por un resultado inconsistente del reactivo. ¿Hasta qué día puede reportarse?',
+                 't': 'EA', 'i': 15, 'f': 20, 'e': 'Evento adverso: máximo 5 días calendario, contando sábado y domingo. A más tardar el 20 de mayo.'},
+                {'s': 'El martes 26 de mayo se identifica que el inserto de un reactivo no está en castellano. ¿Cuándo se reporta?',
+                 't': 'INC', 'i': 26, 'f': 26, 'e': 'Incidente: es un defecto de calidad que va en el reporte trimestral.'}]},
+            # r: números de las salas correctas (Map_1 Urgencias, Map_2 UCI, Map_3 Hospitalización, Map_4 Cirugía, Map_5 Consulta externa, Map_6 Laboratorio clínico)
+            'poct': {'preguntas': [
+                {'q': '¿En qué servicios están los glucómetros? (puede haber más de uno)', 'r': '123',
+                 'e': 'Los glucómetros están en Urgencias, UCI y Hospitalización.'},
+                {'q': '¿Dónde está instalado el equipo POCT de gases arteriales GEM 5000?', 'r': '2',
+                 'e': 'El equipo de gases arteriales GEM 5000 está en las UCI.'},
+                {'q': '¿Dónde se entregan los insumos de gases arteriales y se diligencia el formato SLV ADG-LBC-15-F01?', 'r': '6',
+                 'e': 'Los insumos se entregan en el Laboratorio clínico, registrando la salida en el formato.'}]},
+        },
+    },
+    {
         'id': 'modulo-9', 'curso': 'modulo-10-10-hemovigilancia-y-seguridad-transfusional', 'pptx': 'modulo-9-hemovigilancia.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Hemovigilancia y seguridad transfusional',
@@ -705,6 +736,9 @@ JUEGOS = [  # (juego, patrón del nombre que lo identifica, patrón de las forma
     ('manillas', r'Man_[ABC]$', r'(Man_|Boton_Reiniciar$)'),                  # módulo 8: verifica la manilla
     ('ruleta', r'Rul_T_', r'(Rul_|Boton_Reiniciar$)'),                          # módulo 8: ruleta del binomio
     ('letras', r'Ana_S_\d', r'(Ana_|Boton_Reiniciar$)'),                        # módulo 8: ordena las letras (anagrama)
+    ('domino', r'Dom_slot_\d', r'(Dom_|Boton_Repetir$)'),                       # módulo 12: dominó de la reactivovigilancia
+    ('calendario', r'Cal_\d', r'(Cal_|Boton_Repetir$)'),                         # módulo 12: calendario de reporte al INVIMA
+    ('poct', r'Map_\d', r'(Map_|Boton_Repetir$)'),                               # módulo 12: mapa de las pruebas POCT
     ('vf', r'VF_', r'(VF_|Puntaje_VF$|Boton_Reiniciar$)'),
     ('caza', r'Caz_[RS]_', r'(Caz_|Puntaje_Caza$|Boton_Reiniciar$)'),
     ('ahorcado', r'Ahc_', r'(Ahc_|Tecla_|Boton_Reiniciar$)'),
@@ -943,6 +977,32 @@ def inicial(d, datos):
             d['oculto'] = True
     elif n == 'Ana_Retro':
         d['oculto'] = True
+    # --- Módulo 12: dominó, calendario y mapa POCT (estado de «Reiniciar» de las macros) ---
+    elif re.fullmatch(r'Dom_\d', n):
+        d['f'] = '#E1EEF6'   # C_AZUL_CLARO de la macro
+    elif n == 'Dom_Retro':
+        d['oculto'] = True
+    elif re.fullmatch(r'Cal_\d+', n):
+        d['f'] = '#FFFFFF'
+        _recolorear(d, '#203728')
+        if int(n[4:]) == datos['calendario']['casos'][0]['i']:   # MostrarCaso 1: el día del suceso va en naranja
+            d['f'] = NARANJA
+            _recolorear(d, '#FFFFFF')
+    elif n == 'Cal_Caso':
+        _texto(d, ['Caso 1 de %d' % len(datos['calendario']['casos'])])
+    elif n == 'Cal_Situacion':
+        _texto(d, [datos['calendario']['casos'][0]['s']])
+    elif n == 'Cal_Retro':
+        d['oculto'] = True
+    elif re.fullmatch(r'Map_[1-6]', n):
+        d['f'] = '#FFFFFF'
+        _recolorear(d, '#203728')
+    elif n == 'Map_Contador':
+        _texto(d, ['Pregunta 1 de %d' % len(datos['poct']['preguntas'])])
+    elif n == 'Map_Pregunta':
+        _texto(d, [datos['poct']['preguntas'][0]['q']])
+    elif n == 'Map_Retro':
+        d['oculto'] = True
     # --- Módulo 4: clasificar y verdadero o falso ---
     elif n.startswith('Con_'):
         d['f'] = VERDE
@@ -1088,6 +1148,11 @@ def generar_macros(mod, trabajo):
         sobrantes = [s for s, f in fs.items() if (f['nombre'] or '').startswith('Une_Linea_')]  # líneas guardadas de una prueba
         # notas del autor que quedaron en la diapositiva («Correcta la A»): no son contenido y delatan la respuesta
         sobrantes += [s for s, f in fs.items() if re.fullmatch(r'\s*(Respuesta )?correcta la [A-C]\s*', f['texto'] or '', re.I)]
+        # recuadros de imagen que el autor dejó sin llenar («Inserte la imagen y elimine este recuadro»)
+        sobrantes += [s for s, f in fs.items() if (f['nombre'] or '').startswith('Espacio para imagen')
+                      or 'Inserte la imagen y elimine este recuadro' in (f['texto'] or '')]
+        if juego == 'reto':   # «↺ Repetir» del PowerPoint: en el reproductor un reto no se repite, y quedaría un botón muerto en el fondo
+            sobrantes += [s for s, f in fs.items() if f['nombre'] == 'Boton_Repetir']
         quitar_por_slide[ruta] = set(exportar) | set(segundos) | set(sobrantes)
         diapositivas.append({'n': n, 'ruta': ruta, 'fs': fs, 'juego': juego, 'exportar': exportar, 'segundos': segundos, 'revela': revela})
 

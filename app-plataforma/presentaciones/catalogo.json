@@ -99,6 +99,15 @@
   "actividades": 8
  },
  {
+  "id": "modulo-12",
+  "curso": "12-reactivo-vigilancia",
+  "titulo": "Reactivovigilancia",
+  "descripcion": "Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT: clasificación por riesgo, evento adverso o incidente, reportes al INVIMA y seguimiento, con tres juegos (dominó, calendario de reporte y mapa de las pruebas POCT) y cinco retos con puntaje.",
+  "portada": "modulo-12/d01.webp",
+  "diapositivas": 20,
+  "actividades": 8
+ },
+ {
   "id": "modulo-9",
   "curso": "modulo-10-10-hemovigilancia-y-seguridad-transfusional",
   "titulo": "Hemovigilancia y seguridad transfusional",

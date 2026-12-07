@@ -445,6 +445,9 @@
     manillas: /^(Man_[ABC]|Boton_Reiniciar$)/,
     ruleta: /^(Rul_Girar|Rul_O_[ABC]|Boton_Reiniciar$)/,
     letras: /^(Ana_T_\d|Ana_Borrar|Ana_Siguiente|Boton_Reiniciar$)/,
+    domino: /^(Dom_\d|Boton_Reiniciar$)/,
+    calendario: /^(Cal_(\d+|Trim)|Boton_Reiniciar$)/,
+    poct: /^(Map_([1-6]|Verificar)|Boton_Reiniciar$)/,
     inspector: /^(Insp_P\d|Insp_Usar|Insp_Retirar|Boton_Reiniciar$)/,
     bingo: /^(Bin_\d_\d|Bin_Sacar|Boton_Reiniciar$)/,
     tablero: /^(Tab_\d_\d|Tab_O_[ABC]|Boton_Reiniciar$)/,
@@ -1397,6 +1400,146 @@
       })(kA);
       clic('Ana_Borrar', function () { if (finA || ocupadoA) return; limpiarA(); anunciar('Letras borradas.'); });
       clic('Ana_Siguiente', function () { if (ocupadoA || iA >= palA.length) return; prepararA(iA + 1); });
+    }
+
+    /* --- Módulo 12, juego 1: dominó (6 fichas; la ficha Dom_k va en la casilla Dom_slot_k, en orden) --- */
+    else if (juego === 'domino') {
+      var domSig = 1, domPts = 0, domFallo = {}, domOcupado = false, domPuesta = {};
+      if (F.Dom_Retro) { F.Dom_Retro.el.style.height = 'auto'; F.Dom_Retro.el.style.minHeight = F.Dom_Retro.f.h + '%'; }
+      nombres(/^Dom_\d$/).forEach(function (n) {
+        clic(n, function (el) {
+          var k = Number(n.slice(4));
+          if (domOcupado || domPuesta[k]) return;
+          var msg;
+          if (k === domSig) {   // macro JugarFicha: acierto
+            var casilla = F['Dom_slot_' + k];
+            if (casilla) { el.style.left = casilla.f.x + '%'; el.style.top = casilla.f.y + '%'; }
+            fondo_(n, COLOR.palido); domPuesta[k] = true; el.disabled = true;
+            if (!domFallo[k]) domPts++;
+            domSig = k + 1;
+            msg = k >= 6 ? '¡Cadena completa! ' + domPts + ' de 6 al primer intento.' : '¡Correcto! Busca la siguiente ficha.';
+            fondo_('Dom_Retro', COLOR.verde); texto('Dom_Retro', msg); ver('Dom_Retro', true);
+            anunciar(msg);
+            if (k >= 6) { guardar('domino', domPts); terminadoJuego = true; terminar(); }
+          } else {   // ficha que no continúa la cadena: la ficha esperada ya no suma punto
+            domFallo[domSig] = true; domOcupado = true;
+            fondo_(n, COLOR.rosaOpc);
+            msg = 'Esa ficha no continúa la cadena.';
+            fondo_('Dom_Retro', COLOR.naranja); texto('Dom_Retro', msg); ver('Dom_Retro', true);
+            anunciar(msg);
+            espera(function () { fondo_(n, '#E1EEF6'); domOcupado = false; }, 700);
+          }
+        });
+      });
+    }
+
+    /* --- Módulo 12, juego 2: calendario de reporte al INVIMA (4 casos; evento adverso = hasta 5 días calendario, incidente = trimestral) --- */
+    else if (juego === 'calendario') {
+      var calCasos = pres.datos.calendario.casos, calI = 1, calPts = 0, calOcupado = false;
+      if (F.Cal_Retro) { F.Cal_Retro.el.style.height = 'auto'; F.Cal_Retro.el.style.minHeight = F.Cal_Retro.f.h + '%'; }
+      var calMostrar = function (i) {   // macro MostrarCaso (con LimpiarCalendario)
+        var c = calCasos[i - 1];
+        for (var dd = 1; dd <= 31; dd++) { fondo_('Cal_' + dd, COLOR.blanco); tinta('Cal_' + dd, '#203728'); }
+        texto('Cal_Caso', 'Caso ' + i + ' de ' + calCasos.length);
+        texto('Cal_Situacion', c.s);
+        fondo_('Cal_' + c.i, COLOR.naranja); tinta('Cal_' + c.i, '#FFFFFF');
+        ver('Cal_Retro', false);
+        anunciar('Caso ' + i + ' de ' + calCasos.length + '. ' + c.s);
+      };
+      var calEvaluar = function (ok) {   // macro EvaluarCaso
+        var c = calCasos[calI - 1], dd, msg;
+        if (ok) calPts++;
+        calOcupado = true;
+        if (c.t === 'EA') for (dd = c.i + 1; dd <= c.f; dd++) fondo_('Cal_' + dd, COLOR.palido);
+        msg = (ok ? '¡Correcto! ' : 'Incorrecto. ') + c.e;
+        if (calI >= calCasos.length) { msg += '  Puntaje: ' + calPts + ' de ' + calCasos.length + '.'; guardar('calendario', calPts); }
+        fondo_('Cal_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Cal_Retro', msg); ver('Cal_Retro', true);
+        anunciar(msg);
+        espera(function () {
+          calI++;
+          if (calI <= calCasos.length) calMostrar(calI);
+          else {
+            var fin = '¡Terminaste! Acertaste ' + calPts + ' de ' + calCasos.length + ' casos.';
+            texto('Cal_Situacion', fin); texto('Cal_Caso', 'Juego terminado');
+            anunciar(fin);
+            terminadoJuego = true; terminar();
+          }
+          calOcupado = false;
+        }, 4000);
+      };
+      nombres(/^Cal_\d+$/).forEach(function (n) {
+        clic(n, function () {
+          if (calOcupado || calI > calCasos.length) return;
+          var c = calCasos[calI - 1], dia = Number(n.slice(4));
+          var ok = c.t === 'EA' && dia >= c.i && dia <= c.f;
+          if (!ok) fondo_(n, COLOR.rosaOpc);
+          calEvaluar(ok);
+        });
+      });
+      clic('Cal_Trim', function () {
+        if (calOcupado || calI > calCasos.length) return;
+        calEvaluar(calCasos[calI - 1].t === 'INC');
+      });
+    }
+
+    /* --- Módulo 12, juego 3: mapa de las pruebas POCT (3 preguntas; se marcan los servicios correctos y se verifica) --- */
+    else if (juego === 'poct') {
+      var pocPre = pres.datos.poct.preguntas, pocI = 1, pocPts = 0, pocOcupado = false, pocSel = {};
+      if (F.Map_Retro) { F.Map_Retro.el.style.height = 'auto'; F.Map_Retro.el.style.minHeight = F.Map_Retro.f.h + '%'; }
+      var pocLimpiar = function () {   // macro LimpiarMapa
+        for (var k = 1; k <= 6; k++) { fondo_('Map_' + k, COLOR.blanco); tinta('Map_' + k, '#203728'); }
+        pocSel = {};
+      };
+      for (var kP = 1; kP <= 6; kP++) (function (k) {
+        clic('Map_' + k, function () {   // macro TocarSala: marca o desmarca
+          if (pocOcupado || pocI > pocPre.length) return;
+          pocSel[k] = !pocSel[k];
+          fondo_('Map_' + k, pocSel[k] ? '#2E6F95' : COLOR.blanco);
+          tinta('Map_' + k, pocSel[k] ? '#FFFFFF' : '#203728');
+        });
+      })(kP);
+      clic('Map_Verificar', function () {   // macro VerificarMapa
+        if (pocOcupado || pocI > pocPre.length) return;
+        var q = pocPre[pocI - 1], ok = true, n = 0, k, sel, debe, msg;
+        for (k = 1; k <= 6; k++) {
+          sel = !!pocSel[k]; debe = q.r.indexOf(String(k)) >= 0;
+          if (sel) n++;
+          if (sel !== debe) ok = false;
+          if (sel && debe) fondo_('Map_' + k, COLOR.verde);
+          else if (sel) fondo_('Map_' + k, COLOR.rojo);
+          else if (debe) fondo_('Map_' + k, COLOR.seleccion);
+          if (sel || debe) tinta('Map_' + k, '#FFFFFF');
+        }
+        if (n === 0) {
+          pocLimpiar();
+          msg = 'Primero selecciona al menos un servicio en el plano.';
+          fondo_('Map_Retro', COLOR.naranja); texto('Map_Retro', msg); ver('Map_Retro', true);
+          anunciar(msg);
+          return;
+        }
+        if (ok) pocPts++;
+        msg = (ok ? '¡Correcto! ' : 'Verde: correcto; rojo: sobra; naranja: faltó. ') + q.e;
+        if (pocI >= pocPre.length) { msg += '  Puntaje: ' + pocPts + ' de ' + pocPre.length + '.'; guardar('poct', pocPts); }
+        fondo_('Map_Retro', ok ? COLOR.verde : COLOR.naranja); texto('Map_Retro', msg); ver('Map_Retro', true);
+        anunciar(msg);
+        pocOcupado = true;
+        espera(function () {
+          pocI++;
+          if (pocI <= pocPre.length) {
+            pocLimpiar();
+            texto('Map_Contador', 'Pregunta ' + pocI + ' de ' + pocPre.length);
+            texto('Map_Pregunta', pocPre[pocI - 1].q);
+            ver('Map_Retro', false);
+            anunciar('Pregunta ' + pocI + ' de ' + pocPre.length + '. ' + pocPre[pocI - 1].q);
+          } else {
+            var fin = '¡Terminaste el mapa! Puntaje: ' + pocPts + ' de ' + pocPre.length + '.';
+            texto('Map_Contador', 'Juego terminado'); texto('Map_Pregunta', fin);
+            anunciar(fin);
+            terminadoJuego = true; terminar();
+          }
+          pocOcupado = false;
+        }, 4000);
+      });
     }
 
     /* --- Módulo 4, juego 2: verdadero o falso (solo el primer intento de cada afirmación suma) --- */
