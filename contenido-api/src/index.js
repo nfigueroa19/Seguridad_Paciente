@@ -8,7 +8,7 @@
    Con secreto compartido (no con sesión): POST /api/interno/video (aviso de GitHub Actions al terminar de convertir).
    Cualquier usuario con sesión: GET /api/yo /api/contenido /api/cursos /api/videos /api/textos,
                                  POST /api/clave (cambio de clave propio)
-   Editores y admin:  /api/admin/cursos, /textos, /tarjetas, /zonas, /videos, /archivos (subida a R2)
+   Editores y admin:  /api/admin/indicadores, /cursos, /textos, /tarjetas, /zonas, /videos, /archivos (subida a R2)
    Solo admin:        /api/admin/usuarios (incluye /lote)
    ===================================================================== */
 
@@ -1458,6 +1458,123 @@ async function rutaProgresoAdmin(env, url) {
   return json(await progresoDe(env, u));
 }
 
+/* ---------- Indicadores (editor y admin) ----------
+   GET /api/admin/indicadores?area=&proceso=&entidad=&curso=
+   Todo se calcula aquí, con las mismas reglas del avance de cada persona (progresoDe / progreso.js):
+   - Se miden las cuentas de rol "usuario" activas; cada una con sus cursos vigentes (obligatorios, propios o de su grupo).
+   - Solo cuentan los cursos con puntaje (los que tienen clave en claves.js). Un curso se aprueba con 80 % o más
+     (suma del mejor resultado de cada actividad entre el máximo de la presentación). Detecta y Simula no cuentan.
+   - «Actividades con más fallos»: acierto del PRIMER intento de cada persona, mínimo MUESTRA_FALLOS personas por actividad. */
+const UMBRAL_APROBADO = 80;
+const MUESTRA_FALLOS = 3;
+let cacheCursosEvaluables = null;
+
+// { <curso_id>: { pres, titulo, max, acts: { <actividad>: max } } } desde el catálogo de presentaciones y la clave.
+async function cursosEvaluables(env, request) {
+  if (cacheCursosEvaluables) return cacheCursosEvaluables;
+  const r = await env.ASSETS.fetch(new Request(new URL('/presentaciones/catalogo.json', request.url)));
+  if (!r.ok) throw new Error('catalogo.json ' + r.status);
+  const mapa = {};
+  for (const p of await r.json()) {
+    const g = CLAVES['presentacion:' + p.id];
+    if (!g || !p.curso) continue;
+    const acts = {};
+    let max = 0;
+    for (const [a, v] of Object.entries(g)) { acts[a] = v.max; max += v.max; }
+    if (max > 0) mapa[p.curso] = { pres: p.id, titulo: p.titulo, max, acts };
+  }
+  cacheCursosEvaluables = mapa;
+  return mapa;
+}
+
+async function rutaIndicadores(env, request, url) {
+  const eval_ = await cursosEvaluables(env, request);
+  const q = (k) => (url.searchParams.get(k) || '').trim().slice(0, 120);
+  const filtros = { area: q('area'), proceso: q('proceso'), entidad: q('entidad') };
+  const cursoFiltro = eval_[q('curso')] ? q('curso') : '';
+
+  // Condición común (usuarios medidos y filtros de la persona), con sus valores.
+  let dondeU = "u.rol = 'usuario' AND u.activo = 1";
+  const bindsU = [];
+  for (const [k, v] of Object.entries(filtros)) if (v) { dondeU += ` AND pe.${k} = ?`; bindsU.push(v); }
+
+  const [usuarios, opciones, cursos, asig, grupos, intentos, fallos] = await Promise.all([
+    env.DB.prepare(`SELECT u.id, u.grupo_id FROM usuarios u LEFT JOIN personas pe ON pe.cedula = u.usuario WHERE ${dondeU}`).bind(...bindsU).all(),
+    env.DB.prepare(`SELECT pe.area, pe.proceso, pe.entidad FROM usuarios u JOIN personas pe ON pe.cedula = u.usuario
+                     WHERE u.rol = 'usuario' AND u.activo = 1 GROUP BY pe.area, pe.proceso, pe.entidad`).all(),
+    env.DB.prepare('SELECT id, obligatorio FROM cursos WHERE publicado = 1').all(),
+    env.DB.prepare('SELECT usuario_id, curso_id FROM curso_asignaciones').all(),
+    env.DB.prepare('SELECT curso_id, grupo_id FROM curso_grupos').all(),
+    env.DB.prepare(`SELECT pi.usuario_id, pi.clave, pi.actividad, MAX(pi.puntaje) AS mejor, COUNT(*) AS n
+                      FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
+                     WHERE pi.origen = 'presentacion' AND ${dondeU} GROUP BY pi.usuario_id, pi.clave, pi.actividad`).bind(...bindsU).all(),
+    env.DB.prepare(`SELECT pi.origen, pi.clave, pi.actividad, COUNT(*) AS n, SUM(pi.puntaje) AS p, SUM(pi.puntaje_max) AS m
+                      FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
+                     WHERE ${dondeU} ${cursoFiltro ? "AND pi.origen = 'presentacion' AND pi.clave = ?" : ''}
+                       AND pi.id IN (SELECT MIN(id) FROM progreso_intentos GROUP BY usuario_id, origen, clave, actividad)
+                     GROUP BY pi.origen, pi.clave, pi.actividad HAVING COUNT(*) >= ${MUESTRA_FALLOS} AND SUM(pi.puntaje_max) > 0
+                     ORDER BY 1.0 * SUM(pi.puntaje) / SUM(pi.puntaje_max) ASC, COUNT(*) DESC LIMIT 10`)
+      .bind(...bindsU, ...(cursoFiltro ? [eval_[cursoFiltro].pres] : [])).all(),
+  ]);
+
+  // Cursos vigentes por persona (solo los evaluables y publicados).
+  const publicados = new Map(cursos.results.map((c) => [c.id, c.obligatorio === 1]));
+  const obligatorios = [...publicados].filter(([id, ob]) => ob && eval_[id]).map(([id]) => id);
+  const porUsuario = new Map(), porGrupo = new Map();
+  for (const a of asig.results) (porUsuario.get(a.usuario_id) || porUsuario.set(a.usuario_id, []).get(a.usuario_id)).push(a.curso_id);
+  for (const g of grupos.results) (porGrupo.get(g.grupo_id) || porGrupo.set(g.grupo_id, []).get(g.grupo_id)).push(g.curso_id);
+  // Mejor resultado por persona y presentación (la suma del mejor de cada actividad, topada en su máximo).
+  const mejor = new Map(), veces = new Map();
+  for (const f of intentos.results) {
+    const act = CLAVES['presentacion:' + f.clave]?.[f.actividad];
+    if (!act) continue;
+    const k = f.usuario_id + '|' + f.clave;
+    mejor.set(k, (mejor.get(k) || 0) + Math.min(f.mejor, act.max));
+    veces.set(k, Math.max(veces.get(k) || 0, f.n));
+  }
+
+  const modulos = {};
+  for (const [id, c] of Object.entries(eval_)) if (publicados.has(id) && (!cursoFiltro || cursoFiltro === id)) {
+    modulos[id] = { curso: id, titulo: c.titulo, asignados: 0, aprobados: 0, presentados: 0, sumaPct: 0 };
+  }
+  const t = { aprobadas: 0, enCurso: 0, sinIniciar: 0, alto: 0, medio: 0, bajo: 0, sumaPct: 0, presentadas: 0, conCursos: 0, cumplen: 0, reforzar: 0 };
+  for (const u of usuarios.results) {
+    const ids = new Set([...obligatorios, ...(porUsuario.get(u.id) || []), ...(porGrupo.get(u.grupo_id) || [])]);
+    let tiene = 0, todos = true, reforzar = false;
+    for (const id of ids) {
+      const m = modulos[id];
+      if (!m) continue;
+      const c = eval_[id], k = u.id + '|' + c.pres;
+      const pct = Math.round((mejor.get(k) || 0) * 100 / c.max), presentado = (veces.get(k) || 0) > 0;
+      tiene++; m.asignados++;
+      if (pct >= UMBRAL_APROBADO) { t.aprobadas++; m.aprobados++; } else { todos = false; if (presentado) { t.enCurso++; reforzar = true; } else t.sinIniciar++; }
+      if (presentado) {
+        m.presentados++; m.sumaPct += pct; t.presentadas++; t.sumaPct += pct;
+        if (pct >= UMBRAL_APROBADO) t.alto++; else if (pct >= 50) t.medio++; else t.bajo++;
+      }
+    }
+    if (tiene) { t.conCursos++; if (todos) t.cumplen++; if (reforzar) t.reforzar++; }
+  }
+  const pc = (a, b) => (b ? Math.round(a * 100 / b) : null);
+  const media = (suma, n) => (n ? Math.round(suma / n) : null);
+  const lista = (i) => [...new Set(opciones.results.map((o) => o[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  return json({
+    umbral: UMBRAL_APROBADO, muestraFallos: MUESTRA_FALLOS,
+    filtros: { area: lista('area'), proceso: lista('proceso'), entidad: lista('entidad'),
+      curso: Object.entries(eval_).filter(([id]) => publicados.has(id)).map(([id, c]) => ({ id, titulo: c.titulo })) },
+    aplicado: { ...filtros, curso: cursoFiltro },
+    personas: usuarios.results.length, personasConCursos: t.conCursos,
+    cumplen: t.cumplen, cumplimiento: pc(t.cumplen, t.conCursos),
+    promedio: media(t.sumaPct, t.presentadas), presentadas: t.presentadas,
+    pendientes: t.enCurso + t.sinIniciar, reforzarPersonas: t.reforzar, asignaciones: t.aprobadas + t.enCurso + t.sinIniciar,
+    estado: { aprobadas: t.aprobadas, enCurso: t.enCurso, sinIniciar: t.sinIniciar },
+    distribucion: { alto: t.alto, medio: t.medio, bajo: t.bajo },
+    modulos: Object.values(modulos).map((m) => ({ curso: m.curso, titulo: m.titulo, asignados: m.asignados, aprobados: m.aprobados,
+      presentados: m.presentados, pctAprobados: pc(m.aprobados, m.asignados), promedio: media(m.sumaPct, m.presentados) })),
+    fallos: fallos.results.map((f) => ({ origen: f.origen, clave: f.clave, actividad: f.actividad, personas: f.n, acierto: Math.round(f.p * 100 / f.m) })),
+  });
+}
+
 /* ---------- Enrutador ---------- */
 const redirigir = (destino) => new Response(null, { status: 302, headers: { location: destino, 'cache-control': 'no-store' } });
 
@@ -1532,6 +1649,7 @@ const enrutar = {
       if (seccion === 'tarjetas') return await rutasTarjetas(request, env, usuario, partes);
       if (seccion === 'zonas' && request.method === 'GET') return json(Object.entries(ZONAS).map(([zona, nombre]) => ({ zona, nombre })));
       if (seccion === 'progreso' && request.method === 'GET') return await rutaProgresoAdmin(env, url);
+      if (seccion === 'indicadores' && request.method === 'GET') return await rutaIndicadores(env, request, url);
       if (seccion === 'personas') return await rutasPersonas(request, env, usuario, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);

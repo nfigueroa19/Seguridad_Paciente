@@ -1,0 +1,206 @@
+/* =====================================================================
+   INDICADORES — sección solo para admin y editor (#indicadores).
+   Pide todo calculado a GET /api/admin/indicadores (el servidor aplica las reglas del avance:
+   curso aprobado con 80 % o más, cursos vigentes de cada persona, Detecta y Simula aparte)
+   y lo dibuja: 4 tarjetas, 2 gráficos circulares, barras por módulo y actividades con más fallos.
+   Gráficos en SVG y CSS propios (sin librerías). Aislado: IIFE, sin globales.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var FILTROS = [['area', 'Área'], ['proceso', 'Servicio'], ['entidad', 'Entidad'], ['curso', 'Módulo']];
+  var JUEGOS_SIMULA = { 'neumonia-cero': 'Neumonía Cero', 'sbar-challenge': 'SBAR Challenge', 'broncoaspiracion': 'Alerta, se puede broncoaspirar',
+    'no-me-caigo': 'Misión ¡No me caigo!', 'barandas-arriba': 'Barandas Arriba' };
+  var raiz = null, cuerpo = null, estado = { area: '', proceso: '', entidad: '', curso: '' }, pedido = 0, cargado = false;
+  var cache = {};   // nombres de actividades: url -> promesa
+
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+  function svg(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function pct(n) { return n === null || n === undefined ? '—' : n + ' %'; }
+  function pedirJson(url) {
+    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).catch(function () { delete cache[url]; return null; });
+    return cache[url];
+  }
+
+  /* ---------- Piezas ---------- */
+  function tarjeta(clase, etq, valor, pie) {
+    var t = el('div', 'ind-tarjeta ' + clase);
+    t.append(el('span', 'ind-etq', etq), el('strong', 'ind-valor', valor), el('small', 'ind-pie', pie));
+    return t;
+  }
+
+  // Dona: trozos = [{ n, clase, etq }]; centro = texto grande; resumen para lectores de pantalla.
+  function dona(titulo, nota, trozos, centro, centroPie) {
+    var caja = el('section', 'ind-panel');
+    caja.append(el('h3', 'ind-t', titulo), el('p', 'ind-nota', nota));
+    var total = trozos.reduce(function (s, x) { return s + x.n; }, 0);
+    if (!total) { caja.append(el('p', 'ind-vacio', 'Aún no hay datos para mostrar.')); return caja; }
+    var cont = el('div', 'ind-dona');
+    var g = svg('svg', { viewBox: '0 0 42 42', class: 'ind-svg', role: 'img',
+      'aria-label': titulo + ': ' + trozos.map(function (x) { return x.etq + ' ' + x.n; }).join(', ') });
+    g.append(svg('circle', { cx: 21, cy: 21, r: 15.9155, fill: 'none', class: 'ind-pista', 'stroke-width': 6 }));
+    var acumulado = 0;
+    trozos.forEach(function (x) {
+      if (!x.n) return;
+      var parte = x.n * 100 / total;
+      var c = svg('circle', { cx: 21, cy: 21, r: 15.9155, fill: 'none', class: 'ind-trozo ' + x.clase, 'stroke-width': 6,
+        'stroke-dasharray': parte + ' ' + (100 - parte), 'stroke-dashoffset': 25 - acumulado, transform: '' });
+      g.append(c); acumulado += parte;
+    });
+    var tx = svg('text', { x: 21, y: 21.6, 'text-anchor': 'middle', class: 'ind-centro' }); tx.textContent = centro;
+    var tx2 = svg('text', { x: 21, y: 26.2, 'text-anchor': 'middle', class: 'ind-centro-pie' }); tx2.textContent = centroPie;
+    g.append(tx, tx2);
+    var leyenda = el('ul', 'ind-leyenda');
+    trozos.forEach(function (x) {
+      var li = el('li');
+      li.append(el('i', 'ind-punto ' + x.clase), el('span', 'ind-leyenda-t', x.etq), el('b', '', num(x.n) + ' · ' + Math.round(x.n * 100 / total) + ' %'));
+      leyenda.append(li);
+    });
+    cont.append(g, leyenda);
+    caja.append(cont);
+    return caja;
+  }
+
+  // Barras horizontales: filas = [{ etq, valor (0-100), texto, clase }].
+  function barras(titulo, nota, filas, vacio) {
+    var caja = el('section', 'ind-panel');
+    caja.append(el('h3', 'ind-t', titulo), el('p', 'ind-nota', nota));
+    if (!filas.length) { caja.append(el('p', 'ind-vacio', vacio)); return caja; }
+    var lista = el('ul', 'ind-barras');
+    filas.forEach(function (f) {
+      var li = el('li', 'ind-fila');
+      li.append(el('span', 'ind-fila-etq', f.etq));
+      var pista = el('div', 'ind-pista-h'); pista.setAttribute('role', 'img'); pista.setAttribute('aria-label', f.etq + ': ' + f.texto);
+      var r = el('div', 'ind-relleno ' + f.clase); r.style.width = Math.max(0, Math.min(100, f.valor)) + '%';
+      pista.append(r);
+      li.append(pista, el('b', 'ind-fila-val', f.texto));
+      if (f.pie) li.append(el('small', 'ind-fila-pie', f.pie));
+      lista.append(li);
+    });
+    caja.append(lista);
+    return caja;
+  }
+  function claveNivel(p, umbral) { return p >= umbral ? 'ind-ok' : (p >= 50 ? 'ind-medio' : 'ind-bajo'); }
+
+  /* ---------- Nombres de las actividades con más fallos ---------- */
+  function nombresFallos(d) {
+    var pres = {};
+    d.fallos.forEach(function (f) { if (f.origen === 'presentacion') pres[f.clave] = 1; });
+    return Promise.all([
+      pedirJson('./presentaciones/catalogo.json'),
+      pedirJson('./detecta/catalogo.json'),
+      Promise.all(Object.keys(pres).map(function (id) { return pedirJson('./presentaciones/' + encodeURIComponent(id) + '/presentacion.json').then(function (p) { return [id, p]; }); }))
+    ]).then(function (r) {
+      var cat = {}, det = {}, acts = {};
+      (r[0] || []).forEach(function (p) { cat[p.id] = p.titulo; });
+      ((r[1] && r[1].escenarios) || []).forEach(function (e) { det[e.id] = e.titulo; });
+      r[2].forEach(function (par) { ((par[1] && par[1].puntaje) || []).forEach(function (x) { acts[par[0] + '|' + x.id] = x.id === 'retos' ? 'Retos de selección' : x.nombre; }); });
+      return function (f) {
+        if (f.origen === 'presentacion') return (cat[f.clave] || f.clave) + ' · ' + (acts[f.clave + '|' + f.actividad] || f.actividad);
+        if (f.origen === 'detecta') return 'Detecta · ' + (det[f.clave] || f.clave);
+        return 'Simula · ' + (JUEGOS_SIMULA[f.clave] || f.clave) + (f.actividad.indexOf('casos-') === 0 ? ' (' + f.actividad.slice(6) + ')' : '');
+      };
+    });
+  }
+
+  /* ---------- Pintado ---------- */
+  function filtros(d) {
+    var barra = el('div', 'ind-filtros');
+    FILTROS.forEach(function (par) {
+      var k = par[0], lab = el('label', 'ind-filtro');
+      lab.append(el('span', '', par[1]));
+      var s = el('select'); s.name = k;
+      s.append(new Option('Todos', ''));
+      (d.filtros[k] || []).forEach(function (o) { s.append(typeof o === 'string' ? new Option(o, o) : new Option(o.titulo, o.id)); });
+      s.value = estado[k] || '';
+      s.addEventListener('change', function () { estado[k] = s.value; cargar(); });
+      lab.append(s); barra.append(lab);
+    });
+    var limpiar = el('button', 'ind-limpiar', 'Quitar filtros'); limpiar.type = 'button';
+    limpiar.hidden = !FILTROS.some(function (p) { return estado[p[0]]; });
+    limpiar.addEventListener('click', function () { estado = { area: '', proceso: '', entidad: '', curso: '' }; cargar(); });
+    barra.append(limpiar);
+    return barra;
+  }
+
+  function pintar(d, nombre) {
+    cuerpo.replaceChildren();
+    cuerpo.append(filtros(d));
+    var u = d.umbral;
+    if (!d.personas) {
+      cuerpo.append(el('p', 'ind-vacio', 'No hay personas registradas con estos filtros.'));
+      return;
+    }
+    var tarjetas = el('div', 'ind-tarjetas');
+    tarjetas.append(
+      tarjeta('ind-t-verde', 'Cumplimiento', pct(d.cumplimiento),
+        d.personasConCursos ? num(d.cumplen) + ' de ' + num(d.personasConCursos) + ' personas con todos sus cursos aprobados' : 'Aún no hay personas con cursos evaluables'),
+      tarjeta('ind-t-azul', 'Promedio de calificación', pct(d.promedio),
+        d.presentadas ? 'Entre ' + num(d.presentadas) + (d.presentadas === 1 ? ' curso presentado' : ' cursos presentados') : 'Aún no hay cursos presentados'),
+      tarjeta('ind-t-gris', 'Cursos pendientes', num(d.pendientes),
+        d.asignaciones ? 'de ' + num(d.asignaciones) + ' cursos asignados (sin iniciar o bajo ' + u + ' %)' : 'Aún no hay cursos asignados'),
+      tarjeta('ind-t-naranja', 'Por reforzar', num(d.reforzarPersonas),
+        d.reforzarPersonas === 1 ? 'persona con un curso presentado bajo ' + u + ' %' : 'personas con un curso presentado bajo ' + u + ' %')
+    );
+    cuerpo.append(tarjetas);
+
+    var donas = el('div', 'ind-doble');
+    var e = d.estado, x = d.distribucion;
+    donas.append(
+      dona('Estado de las asignaciones', 'Cada curso asignado a cada persona cuenta una vez.',
+        [{ n: e.aprobadas, clase: 'ind-ok', etq: 'Aprobadas' }, { n: e.enCurso, clase: 'ind-medio', etq: 'En curso (bajo ' + u + ' %)' }, { n: e.sinIniciar, clase: 'ind-neutro', etq: 'Sin iniciar' }],
+        d.asignaciones ? Math.round(e.aprobadas * 100 / d.asignaciones) + ' %' : '', 'aprobadas'),
+      dona('Distribución de calificaciones', 'Solo cursos presentados: la nota es el mejor resultado de cada actividad.',
+        [{ n: x.alto, clase: 'ind-ok', etq: u + ' % o más' }, { n: x.medio, clase: 'ind-medio', etq: '50 a ' + (u - 1) + ' %' }, { n: x.bajo, clase: 'ind-bajo', etq: 'Menos de 50 %' }],
+        d.presentadas ? num(d.presentadas) : '', 'presentados')
+    );
+    cuerpo.append(donas);
+
+    var filasMod = d.modulos.filter(function (m) { return m.asignados > 0; }).map(function (m) {
+      return { etq: m.titulo, valor: m.pctAprobados || 0, texto: pct(m.pctAprobados), clase: claveNivel(m.pctAprobados || 0, u),
+        pie: num(m.aprobados) + ' de ' + num(m.asignados) + ' aprobaron · promedio ' + pct(m.promedio) + (m.presentados ? ' (' + num(m.presentados) + ' presentaron)' : '') };
+    });
+    cuerpo.append(barras('Aprobación por módulo', 'Porcentaje de personas con el curso asignado que lo aprobó (' + u + ' % o más).', filasMod, 'Ningún módulo tiene personas asignadas con estos filtros.'));
+
+    var filasFallo = d.fallos.map(function (f) {
+      return { etq: nombre(f), valor: f.acierto, texto: f.acierto + ' %', clase: claveNivel(f.acierto, u), pie: num(f.personas) + ' personas · acierto en su primer intento' };
+    });
+    cuerpo.append(barras('Actividades con más fallos', 'Las 10 con menor acierto en el primer intento de cada persona (mínimo ' + d.muestraFallos + ' personas). Sirve para reforzar esos temas.',
+      filasFallo, 'Aún no hay actividades con al menos ' + d.muestraFallos + ' personas que las hayan jugado.'));
+
+    cuerpo.append(el('p', 'ind-aviso', 'Se miden las cuentas de personal (no editores ni administradores). Detecta y Simula no cuentan para aprobar; solo aparecen en las actividades con más fallos.'));
+  }
+
+  function cargar() {
+    var mio = ++pedido;
+    var qs = new URLSearchParams();
+    FILTROS.forEach(function (p) { if (estado[p[0]]) qs.set(p[0], estado[p[0]]); });
+    cuerpo.setAttribute('aria-busy', 'true');
+    fetch('/api/admin/indicadores' + (qs.toString() ? '?' + qs : ''), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { return nombresFallos(d).then(function (n) { return [d, n]; }); })
+      .then(function (r) { if (mio !== pedido) return; cargado = true; pintar(r[0], r[1]); })
+      .catch(function () { if (mio !== pedido) return; cuerpo.replaceChildren(el('p', 'ind-vacio', 'No se pudieron cargar los indicadores. Intenta de nuevo en un momento.')); })
+      .then(function () { if (mio === pedido) cuerpo.removeAttribute('aria-busy'); });
+  }
+
+  function alEntrar() {
+    if (location.hash.split('/')[0] !== '#indicadores') return;
+    raiz = document.getElementById('view-indicadores');
+    cuerpo = document.getElementById('indicadores-cuerpo');
+    if (raiz && cuerpo) cargar();   // cada vez que se entra se pide de nuevo: los datos cambian con el uso
+  }
+  window.addEventListener('hashchange', alEntrar);
+  document.addEventListener('DOMContentLoaded', alEntrar);
+})();

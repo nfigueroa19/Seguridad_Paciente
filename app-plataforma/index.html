@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./sesion.css">
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./progreso.css?v=2">
+<link rel="stylesheet" href="./indicadores.css?v=1">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./juegos/sbar/sbar.css?v=1">
 <link rel="stylesheet" href="./juegos/broncoaspiracion/broncoaspiracion.css?v=1">
@@ -28,7 +29,8 @@
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=arr1" defer></script>
-<script src="./sesion.js?v=salir1" defer></script>
+<script src="./sesion.js?v=ind1" defer></script>
+<script src="./indicadores.js?v=1" defer></script>
 <script src="./progreso.js?v=arr1" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=arr1" defer></script>
@@ -89,6 +91,7 @@
       <p data-texto="barra.grupo3" class="sidebar-label" id="barra-admin-titulo" hidden>Administración</p>
       <div class="sidebar-nav" id="barra-admin" hidden>
         <a href="#admin"><span data-texto="barra.admin.icono" class="nav-icon" aria-hidden="true">🛠️</span><span data-texto="barra.admin.nombre" data-vista="admin">Panel Admin</span></a>
+        <a href="#indicadores"><span class="nav-icon" aria-hidden="true">📈</span><span data-vista="indicadores">Indicadores</span></a>
       </div>
     </nav>
 
@@ -351,6 +354,16 @@
           <h2 data-texto="admin.aviso.titulo">Sección en maquetación</h2>
           <p data-texto="admin.aviso.texto">El contenido de esta sección se integrará en una fase posterior.</p>
         </div>
+      </section>
+
+      <!-- ---------- Indicadores (solo admin y editor) ---------- -->
+      <section class="view" id="view-indicadores" data-title="Indicadores" hidden>
+        <div class="heading"><div>
+          <div class="eyebrow">Administración</div>
+          <h1>📈 Indicadores</h1>
+          <p class="sub">Cumplimiento, calificaciones y temas por reforzar de las capacitaciones de Aprende, con los mismos criterios del avance de cada persona.</p>
+        </div></div>
+        <div id="indicadores-cuerpo" aria-live="polite"><p class="ind-vacio">Cargando indicadores…</p></div>
       </section>
 
     </main>
