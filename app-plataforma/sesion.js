@@ -113,10 +113,14 @@
     document.head.append(personal);
   }
 
-  fetch('/api/yo', { credentials: 'same-origin', cache: 'no-store' })
-    .then(function (r) {
-      if (r.status === 401) { irAlLogin(); return null; }
-      return r.ok ? r.json() : null;
+  (window.SusanaArranque ? window.SusanaArranque.tomar('yo') : Promise.resolve(null))
+    .then(function (yo) {
+      if (yo) return yo;
+      return fetch('/api/yo', { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) {
+          if (r.status === 401) { irAlLogin(); return null; }
+          return r.ok ? r.json() : null;
+        });
     })
     .then(function (yo) {
       if (!yo) return;

@@ -162,12 +162,23 @@
   });
   window.addEventListener('hashchange', alNavegarConoce);
 
+  var primeraCarga = true;
+  function pedirContenido() {
+    // Solo la primera carga del aplicativo reutiliza el arranque; las posteriores (p. ej. tras editar) piden lo último.
+    var del_arranque = primeraCarga && window.SusanaArranque ? window.SusanaArranque.tomar('contenido') : Promise.resolve(null);
+    primeraCarga = false;
+    return del_arranque.then(function (datos) {
+      if (datos) return datos;
+      return fetch('/api/contenido', { cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+    });
+  }
+
   function cargar() {
-    return fetch('/api/contenido', { cache: 'no-store', credentials: 'same-origin' })
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
+    return pedirContenido()
       .then(function (datos) {
         if (datos && datos.textos) aplicarTextos(datos.textos);
         if (datos && datos.tarjetas && Array.isArray(datos.tarjetas.conoce)) {

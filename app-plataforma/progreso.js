@@ -225,7 +225,9 @@
   function pintarMiProgreso() {
     var cont = document.getElementById('mi-progreso');
     if (!cont) return;
-    fetch('/api/progreso').then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    // Entrar directo al perfil reutiliza el arranque; si se abre más tarde (o tras guardar) se pide de nuevo.
+    (window.SusanaArranque ? window.SusanaArranque.tomar('progreso') : Promise.resolve(null))
+      .then(function (d) { return d || fetch('/api/progreso').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); })
       .then(function (r) { return montar(cont, r, 'Cuando completes actividades de Aprende, Detecta o Simula, tus resultados aparecerán aquí.'); })
       .catch(function () { cont.replaceChildren(el('p', 'pg-vacio', 'No se pudieron cargar tus resultados.')); });
   }
@@ -279,11 +281,17 @@
   }
 
   // Barra lateral «Tu progreso»: el mismo avance general de la pantalla de avance (cursos aprobados entre los evaluables de hoy).
-  function actualizarBarra() {
+  function actualizarBarra(fresco) {
     var caja = document.querySelector('.sidebar-progress');
     if (!caja) return Promise.resolve();
-    return fetch('/api/progreso', { credentials: 'same-origin', cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    // La primera vez (al abrir la app) se usa el avance que ya trajo el arranque; después de guardar (fresco) se pide de nuevo.
+    var previo = !fresco && window.SusanaArranque ? window.SusanaArranque.tomar('progreso') : Promise.resolve(null);
+    return previo
+      .then(function (d) {
+        if (d) return d;
+        return fetch('/api/progreso', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+      })
       .then(function (datos) { return calcular(datos).then(function (r) { r.resumen = datos.resumen || []; return r; }); })
       .then(function (r) {
         try { actualizarInicio(r); } catch (e) { console.warn('Inicio:', e.message); }
@@ -296,10 +304,10 @@
       })
       .catch(function () { /* sin sesión o sin conexión: la barra queda como está */ });
   }
-  document.addEventListener('DOMContentLoaded', actualizarBarra);
+  document.addEventListener('DOMContentLoaded', function () { actualizarBarra(false); });
   // Tras guardar un resultado se vuelve a calcular (el envío ya terminó cuando se resuelve enviar()).
   var enviarBase = enviar;
-  enviar = function () { return enviarBase.apply(null, arguments).then(actualizarBarra); };
+  enviar = function () { return enviarBase.apply(null, arguments).then(function () { return actualizarBarra(true); }); };
 
   window.SusanaProgreso = { enviar: enviar, montar: montar, pintarMiProgreso: pintarMiProgreso, actualizarBarra: actualizarBarra };
 })();

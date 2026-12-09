@@ -139,8 +139,10 @@ async function login(request, env) {
 
 async function abrirSesion(env, usuarioId, referencia, accion) {
   const token = aHex(crypto.getRandomValues(new Uint8Array(32)));
+  // La purga recorre toda la tabla `sesiones` (no tiene índice por expira): se hace solo en 1 de cada 20 aperturas.
+  // Las vencidas no molestan mientras tanto: usuarioActual ya exige expira > ahora.
   await env.DB.batch([
-    env.DB.prepare(`DELETE FROM sesiones WHERE expira <= datetime('now')`), // SQLITE: datetime
+    ...(Math.random() < 0.05 ? [env.DB.prepare(`DELETE FROM sesiones WHERE expira <= datetime('now')`)] : []), // SQLITE: datetime
     env.DB.prepare(`INSERT INTO sesiones (token_hash, usuario_id, expira) VALUES (?, ?, datetime('now', '+${SESION_HORAS} hours'))`)
       .bind(await sha256Hex(token), usuarioId),
     stmtAuditoria(env, usuarioId, accion, 'sesion', referencia, null),
@@ -664,6 +666,45 @@ async function contenidoPublico(env) {
   const porZona = Object.fromEntries(Object.keys(ZONAS).map((z) => [z, []]));
   for (const t of tarjetas) if (porZona[t.zona]) porZona[t.zona].push({ id: t.id, icono: t.icono, titulo: t.titulo, texto: t.texto, boton: t.boton, enlace: t.enlace });
   return { textos: Object.fromEntries(textos.map((t) => [t.clave, t.valor])), tarjetas: porZona };
+}
+
+/* ---------- Caché en memoria (por instancia del Worker) ---------- */
+// Contenido, tarjetas y lista de videos son iguales para todo el personal y casi nunca cambian: se leen de D1 una vez
+// cada CACHE_MS y se reparten desde la memoria. Editor y admin saltan la caché (ven siempre lo último). Una escritura
+// de edición vacía la caché de esa instancia; las demás se ponen al día solas en CACHE_MS como máximo.
+const CACHE_MS = 30000;
+const cache = { contenido: null, videos: null };
+const invalidarCaches = () => { cache.contenido = null; cache.videos = null; };
+async function conCache(clave, usuario, leer) {
+  if (usuario.rol !== 'usuario') return await leer();
+  const c = cache[clave];
+  if (c && Date.now() - c.t < CACHE_MS) return c.v;
+  const v = await leer();
+  cache[clave] = { t: Date.now(), v };
+  return v;
+}
+const contenidoPara = (env, usuario) => conCache('contenido', usuario, () => contenidoPublico(env));
+const videosListosPara = (env, usuario) => conCache('videos', usuario, async () => (await listarVideos(env)).filter((v) => v.estado === 'listo'));
+
+// Arranque de la aplicación en una sola llamada: quién es, contenido y avance (antes eran tres peticiones).
+async function datosDeInicio(env, usuario) {
+  const [contenido, progreso] = await Promise.all([contenidoPara(env, usuario), progresoDe(env, usuario)]);
+  return { yo: usuario, contenido, progreso };
+}
+
+// Vista Curso en una sola llamada: sus cursos y SOLO los videos que esos cursos usan (editor y admin reciben todos).
+async function cursosYVideos(env, usuario) {
+  const [cursos, videos] = await Promise.all([
+    listarCursos(env, true, usuario.rol === 'usuario' ? usuario.id : null),
+    videosListosPara(env, usuario),
+  ]);
+  if (usuario.rol !== 'usuario') return { cursos, videos };
+  const usados = new Set();
+  for (const c of cursos) {
+    if (c.video) usados.add(c.video);
+    for (const v of c.videos) if (v.video) usados.add(v.video);
+  }
+  return { cursos, videos: videos.filter((v) => usados.has(v.id)) };
 }
 
 /* ---------- Textos del sitio (editores) ---------- */
@@ -1473,9 +1514,11 @@ const enrutar = {
       if (recurso === 'clave' && request.method === 'POST') return await cambiarClavePropia(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'POST') return await guardarProgreso(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
-      if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPublico(env));
+      if (recurso === 'inicio' && request.method === 'GET') return json(await datosDeInicio(env, usuario));
+      if (recurso === 'cursos-y-videos' && request.method === 'GET') return json(await cursosYVideos(env, usuario));
+      if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPara(env, usuario));
       if (recurso === 'cursos' && request.method === 'GET') return json(await listarCursos(env, true, usuario.rol === 'usuario' ? usuario.id : null));
-      if (recurso === 'videos' && request.method === 'GET') return json((await listarVideos(env)).filter((v) => v.estado === 'listo'));
+      if (recurso === 'videos' && request.method === 'GET') return json(await videosListosPara(env, usuario));
       if (recurso === 'textos' && request.method === 'GET') {
         return json(Object.fromEntries((await listarTextos(env)).map((t) => [t.clave, t.valor])));
       }
@@ -1504,7 +1547,10 @@ const enrutar = {
 
 export default {
   async fetch(request, env) {
-    return conCabecerasSeguridad(await enrutar.fetch(request, env));
+    const respuesta = await enrutar.fetch(request, env);
+    // Tras editar contenido o terminar una conversión de video, esta instancia deja de servir lo viejo.
+    if (request.method !== 'GET' && request.method !== 'HEAD' && /^\/api\/(admin|interno)\//.test(new URL(request.url).pathname)) invalidarCaches();
+    return conCabecerasSeguridad(respuesta);
   },
 };
 

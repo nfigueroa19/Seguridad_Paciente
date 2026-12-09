@@ -69,6 +69,22 @@
       });
   }
 
+  // Una sola petición trae sus cursos y solo los videos que esos cursos usan. Si falla, se hace como antes (dos peticiones y respaldo).
+  function pedirCursosYVideos() {
+    return fetch('/api/cursos-y-videos', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.cursos) || !Array.isArray(d.videos)) throw new Error('Respuesta inválida');
+        return [d.cursos, d.videos];
+      })
+      .catch(function () {
+        return Promise.all([pedirConRespaldo('/api/cursos', CURSOS, true), pedirConRespaldo('/api/videos', CATALOGO)]);
+      });
+  }
+
   /* ---------- Lista de cursos ---------- */
   function crearTarjeta(curso) {
     var boton = document.createElement('button');
@@ -108,7 +124,7 @@
     aviso.hidden = false;
     aviso.textContent = 'Cargando cursos…';
 
-    promesaDatos = Promise.all([pedirConRespaldo('/api/cursos', CURSOS, true), pedirConRespaldo('/api/videos', CATALOGO)])
+    promesaDatos = pedirCursosYVideos()
       .then(function (r) {
         var items = r[0];
         r[1].forEach(function (v) { videos[v.id] = v; });
