@@ -12,4 +12,9 @@ const BANCOS = ['medico', 'clinico', 'camillero', 'laboratorio', 'consulta', 'fo
 const GRUPOS = {};
 for (const banco of BANCOS) GRUPOS[`casos-${banco}`] = { max: 12, modo: 'servidor', clave: CLAVE };
 
-export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS };
+// Alerta, se puede broncoaspirar (5 casos): A/B/C = posición original de la opción en casos.json; el caso 3 es de
+// arrastre y se manda la lista de señales elegidas (índices "0", "1", "2" = tos súbita, dificultad respiratoria,
+// caída de saturación). Si se cambian los casos o sus opciones hay que cambiar esta clave.
+const BRONCO = { retos: { max: 5, modo: 'servidor', clave: { 1: 'B', 2: 'B', 3: '0|1|2', 4: 'A', 5: 'B' } } };
+
+export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO };

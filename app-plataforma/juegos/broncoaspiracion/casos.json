@@ -1,0 +1,77 @@
+{
+ "casos": [
+  {
+   "titulo": "Paciente somnoliento",
+   "escenario": "Después de recibir un medicamento, un paciente está somnoliento, tiene secreciones y permanece completamente horizontal.",
+   "pregunta": "¿Qué intervención inicial es más segura?",
+   "opciones": [
+    "Dejarlo descansar en la misma posición.",
+    "Valorar respiración y nivel de conciencia, y elevar la cabecera si su condición lo permite.",
+    "Ofrecerle líquidos para movilizar secreciones."
+   ],
+   "correcta": 1,
+   "porque": "Valora de inmediato la respiración, el nivel de conciencia y la capacidad de proteger la vía aérea. Adopta una posición segura según el estado clínico y solicita apoyo si hay compromiso respiratorio."
+  },
+  {
+   "titulo": "Tos durante la alimentación",
+   "escenario": "Un paciente con dificultad para deglutir empieza a toser mientras recibe alimentos.",
+   "pregunta": "¿Qué debes hacer primero?",
+   "opciones": [
+    "Continuar con porciones pequeñas.",
+    "Suspender la alimentación, valorar respiración y deglución y solicitar valoración según el protocolo.",
+    "Darle agua para facilitar el paso del alimento."
+   ],
+   "correcta": 1,
+   "porque": "La tos durante la ingesta es una señal de posible disfagia o aspiración. Suspende la vía oral hasta que sea seguro reanudarla y comunica el hallazgo al equipo tratante; fonoaudiología puede intervenir según la ruta institucional."
+  },
+  {
+   "titulo": "Señales de alarma después del vómito",
+   "escenario": "Un paciente vomita mientras está acostado. Después presenta tos súbita, dificultad respiratoria y disminución de la saturación.",
+   "pregunta": "¿Qué conjunto de hallazgos exige atención inmediata?",
+   "opciones": [
+    "Sed, hambre y deseo de dormir.",
+    "Solo la presencia de vómito sin cambios respiratorios.",
+    "Tos súbita, dificultad respiratoria y caída de saturación después del vómito."
+   ],
+   "correcta": 2,
+   "porque": "Sospecha aspiración y activa la respuesta clínica según gravedad y protocolo institucional. Valora ABC, posición y oxigenación, solicita ayuda inmediata y no administres alimentos ni líquidos."
+  },
+  {
+   "titulo": "Higiene antes del contacto",
+   "escenario": "Antes de ayudar a un paciente a comer, el profesional va a iniciar el contacto directo con él.",
+   "pregunta": "¿Qué práctica debe realizar antes del contacto?",
+   "opciones": [
+    "Realizar higiene de manos con la técnica e indicación apropiadas.",
+    "Ponerse guantes sin higiene de manos.",
+    "Limpiar únicamente la mesa de alimentación."
+   ],
+   "correcta": 0,
+   "porque": "La higiene de manos antes de tocar al paciente es un momento fundamental de prevención de infecciones. Los guantes no reemplazan la higiene de manos."
+  },
+  {
+   "titulo": "Educación al paciente y la familia",
+   "escenario": "Un paciente y su familia preguntan cómo disminuir el riesgo de broncoaspiración durante la alimentación.",
+   "pregunta": "¿Cuál es la mejor respuesta educativa?",
+   "opciones": [
+    "Indicar que la prevención solo es necesaria en UCI.",
+    "Explicar posición erguida, precauciones individualizadas y señales para suspender la alimentación y pedir ayuda.",
+    "Decirles que no necesitan conocer las medidas."
+   ],
+   "correcta": 1,
+   "porque": "Educa con lenguaje claro: posición apropiada, supervisión y consistencia indicada según valoración de deglución. Enseña a reconocer tos, voz húmeda, ahogo o dificultad respiratoria y a avisar oportunamente."
+  }
+ ],
+ "senales": [
+  "Tos súbita",
+  "Dificultad respiratoria",
+  "Caída de saturación",
+  "Sed",
+  "Descanso",
+  "Hambre"
+ ],
+ "senalesCorrectas": [
+  0,
+  1,
+  2
+ ]
+}

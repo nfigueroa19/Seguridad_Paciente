@@ -19,18 +19,20 @@
 <link rel="stylesheet" href="./progreso.css?v=2">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./juegos/sbar/sbar.css?v=1">
+<link rel="stylesheet" href="./juegos/broncoaspiracion/broncoaspiracion.css?v=1">
 <link rel="stylesheet" href="./detecta/detecta.css?v=2">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=conoce3" defer></script>
 <script src="./sesion.js?v=sinclave" defer></script>
-<script src="./progreso.js?v=sbar1" defer></script>
+<script src="./progreso.js?v=bronco1" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
 <script src="./juegos/sbar/sbar.js?v=2" defer></script>
+<script src="./juegos/broncoaspiracion/broncoaspiracion.js?v=1" defer></script>
 <script src="./detecta/detecta.js?v=2" defer></script>
 </head>
 <body>
@@ -237,11 +239,26 @@
                 <button class="btn btn-acento" type="button" data-action="abrir-sbar">▶ Jugar</button>
               </div>
             </article>
+            <article class="game-card">
+              <img class="game-card-cover" src="./juegos/broncoaspiracion/img/caso-1.jpg" alt="Paciente somnoliento acostado en la cama: Alerta, se puede broncoaspirar" width="1120" height="631" loading="lazy">
+              <div class="game-card-body">
+                <span class="game-card-tag">Prevención de broncoaspiración</span>
+                <h3>¡Alerta, se puede broncoaspirar!</h3>
+                <p>Identifica riesgos y toma decisiones seguras en 5 casos clínicos. Tienes 3 vidas y necesitas 80 % para aprobar.</p>
+                <ul class="game-card-meta">
+                  <li>🧩 5 casos</li>
+                  <li>❤️ 3 vidas</li>
+                  <li>🔊 Con sonido</li>
+                </ul>
+                <button class="btn btn-acento" type="button" data-action="abrir-broncoaspiracion">▶ Jugar</button>
+              </div>
+            </article>
           </div>
         </div>
 
         <div class="nz" id="neumonia-cero" aria-label="Juego Neumonía Cero" role="region" hidden></div>
         <div class="sb" id="sbar-challenge" aria-label="Juego SBAR Challenge" role="region" hidden></div>
+        <div class="br" id="broncoaspiracion" aria-label="Juego Alerta, se puede broncoaspirar" role="region" hidden></div>
       </section>
 
       <!-- ---------- Detecta ---------- -->
