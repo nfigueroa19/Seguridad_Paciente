@@ -11,7 +11,8 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var FILTROS = [['area', 'Área'], ['proceso', 'Servicio'], ['entidad', 'Entidad'], ['curso', 'Módulo']];
   var JUEGOS_SIMULA = { 'neumonia-cero': 'Neumonía Cero', 'sbar-challenge': 'SBAR Challenge', 'broncoaspiracion': 'Alerta, se puede broncoaspirar',
-    'no-me-caigo': 'Misión ¡No me caigo!', 'barandas-arriba': 'Barandas Arriba' };
+    'no-me-caigo': 'Misión ¡No me caigo!', 'barandas-arriba': 'Barandas Arriba',
+    'identificacion-segura': 'Identificación segura' };
   var raiz = null, cuerpo = null, estado = { area: '', proceso: '', entidad: '', curso: '' }, pedido = 0, cargado = false;
   var cache = {};   // nombres de actividades: url -> promesa
 

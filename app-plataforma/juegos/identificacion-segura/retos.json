@@ -1,0 +1,186 @@
+{
+ "momentos": [
+  "Ingreso o admisión",
+  "Administración de medicamentos",
+  "Procedimientos diagnósticos o terapéuticos",
+  "Toma y rotulado de muestras",
+  "Transfusión",
+  "Cirugía",
+  "Traslado o transferencia",
+  "Egreso hospitalario"
+ ],
+ "retos": [
+  {
+   "titulo": "Identificadores",
+   "area": "Admisión",
+   "caso": "Juan Carlos Ruiz, de 45 años, ingresa a urgencias por dolor abdominal. Antes de iniciar la atención debes confirmar su identidad.",
+   "indicacion": "Selecciona los datos que permiten identificar al paciente.",
+   "documento": "Ficha de ingreso\nJuan Carlos Ruiz · CC 105824\nNacimiento: 12/05/1981\nHabitación 204 · Medicina interna",
+   "opciones": [
+    "Nombre completo",
+    "Número de documento",
+    "Habitación 204",
+    "Servicio de hospitalización",
+    "Fecha de nacimiento"
+   ],
+   "correctas": [
+    0,
+    1,
+    4
+   ],
+   "tipo": "multiple",
+   "porque": "La cama, habitación y servicio no identifican al paciente. Usa los identificadores definidos institucionalmente.",
+   "pista": "Selecciona nombre completo, documento y fecha de nacimiento. La habitación y el servicio pueden cambiar.",
+   "zona": true,
+   "barajar": true
+  },
+  {
+   "titulo": "Manilla segura",
+   "area": "Hospitalización",
+   "caso": "Juan está hospitalizado. Durante el turno encuentras su manilla deteriorada y los datos son ilegibles.",
+   "indicacion": "Inspecciona la manilla y organiza las acciones para corregirla.",
+   "documento": "MANILLA DETERIORADA\nJuan R… · 105…\nDatos ilegibles",
+   "opciones": [
+    "Colocar la nueva manilla y verificar concordancia",
+    "Confirmar identidad con fuentes confiables",
+    "Generar una manilla legible según protocolo"
+   ],
+   "correctas": [
+    1,
+    2,
+    0
+   ],
+   "tipo": "orden",
+   "porque": "Una manilla ilegible debe reemplazarse después de confirmar la identidad.",
+   "pista": "Primero confirma la identidad; después genera la manilla y finalmente colócala y verifica sus datos.",
+   "zona": true,
+   "barajar": true
+  },
+  {
+   "titulo": "Medicamentos",
+   "area": "Hospitalización",
+   "caso": "Juan Carlos Ruiz está hospitalizado por neumonía. Antes de administrar el antibiótico prescrito, compara la orden con la manilla.",
+   "indicacion": "Selecciona la manilla que coincide con la orden.",
+   "documento": "ORDEN MÉDICA\nJuan Carlos Ruiz\nCC 105824 · Nacimiento 12/05/1981",
+   "opciones": [
+    "MANILLA A\nJuan Carlos Ruiz · 105842 · 12/05/1981",
+    "MANILLA B\nJuan Carlos Ruiz · 105824 · 12/05/1981",
+    "MANILLA C\nJuan Carlos Ríos · 105824 · 12/05/1981"
+   ],
+   "correctas": [
+    1
+   ],
+   "tipo": "unica",
+   "porque": "Los tres datos coinciden. Confirma activamente la identidad antes de administrar.",
+   "pista": "Compara cada dato: una diferencia en el nombre, documento o fecha impide continuar.",
+   "zona": false,
+   "barajar": false
+  },
+  {
+   "titulo": "Identificación activa",
+   "area": "Consulta",
+   "caso": "Un paciente consciente y orientado requiere una curación. Antes de comenzar, debes confirmar su identidad sin inducir sus respuestas.",
+   "indicacion": "Construye el diálogo de verificación seleccionando las preguntas abiertas.",
+   "documento": "Paciente consciente y orientado.",
+   "opciones": [
+    "¿Cuál es su nombre completo?",
+    "¿Usted es Juan Ruiz?",
+    "¿Cuál es su número de documento?",
+    "¿Es de la cama 4?",
+    "¿Cuál es su fecha de nacimiento?"
+   ],
+   "correctas": [
+    0,
+    2,
+    4
+   ],
+   "tipo": "multiple",
+   "porque": "Las preguntas abiertas evitan inducir respuestas. Contrasta los datos con la documentación.",
+   "pista": "Evita preguntas que se respondan con sí o no. Pide al paciente que diga sus datos.",
+   "zona": false,
+   "barajar": true
+  },
+  {
+   "titulo": "Homónimos",
+   "area": "Neonatología",
+   "caso": "Dos recién nacidos gemelos tienen los mismos apellidos. Debes tomar una muestra al recién nacido con código individual 2081. Compara la solicitud con las manillas.",
+   "indicacion": "Selecciona la manilla que corresponde a la solicitud.",
+   "documento": "Solicitud de muestra: RN Pérez Ruiz · código individual 2081 (simulado).",
+   "opciones": [
+    "Manilla A · RN Pérez Ruiz · código 2018",
+    "Manilla B · RN Pérez Ruiz · código 2081"
+   ],
+   "correctas": [
+    1
+   ],
+   "tipo": "unica",
+   "porque": "Los apellidos coinciden, pero cada recién nacido tiene una identificación individual. Verifica todos los identificadores institucionales y aplica la alerta de homonimia antes de realizar el procedimiento.",
+   "pista": "Aunque los apellidos sean iguales, debes seleccionar el código que corresponde a la solicitud. Detén el procedimiento y verifica nuevamente.",
+   "zona": false,
+   "barajar": false
+  },
+  {
+   "titulo": "Muestras clínicas",
+   "area": "Laboratorio",
+   "caso": "Juan requiere una muestra sanguínea para control de laboratorio. Organiza las acciones desde la identificación hasta el rotulado.",
+   "indicacion": "Organiza los pasos de identificación y rotulado.",
+   "documento": "Solicitud de muestra sanguínea · Juan Ruiz",
+   "opciones": [
+    "Rotular inmediatamente junto al paciente",
+    "Obtener la muestra",
+    "Verificar identidad y solicitud"
+   ],
+   "correctas": [
+    2,
+    1,
+    0
+   ],
+   "tipo": "orden",
+   "porque": "Rotula inmediatamente después de la toma, junto al paciente, según el procedimiento institucional.",
+   "pista": "Identifica antes de tomar la muestra y rotula junto al paciente inmediatamente después, según protocolo.",
+   "zona": true,
+   "barajar": true
+  },
+  {
+   "titulo": "Traslado seguro",
+   "area": "Traslado",
+   "caso": "Luis Mora requiere una radiografía. El camillero llega a la habitación y debes verificar su identidad antes del traslado.",
+   "indicacion": "Completa la lista de verificación antes de salir.",
+   "documento": "Solicitud de traslado · Luis Mora · 3021",
+   "opciones": [
+    "Confirmar nombre completo",
+    "Confirmar documento, fecha de nacimiento y concordancia con solicitud",
+    "Usar únicamente la cama como referencia"
+   ],
+   "correctas": [
+    0,
+    1
+   ],
+   "tipo": "multiple",
+   "porque": "Verifica la identidad y concordancia con la solicitud antes del traslado.",
+   "pista": "No uses la cama como identificador. Confirma los datos y la solicitud de traslado.",
+   "zona": false,
+   "barajar": true
+  },
+  {
+   "titulo": "Discrepancias",
+   "area": "Hospitalización",
+   "caso": "Luis Mora requiere un procedimiento programado. Al revisar la manilla y la orden detectas una diferencia en el documento.",
+   "indicacion": "Decide cómo actuar antes de iniciar el procedimiento.",
+   "documento": "ORDEN: Luis Mora · 3021\nMANILLA: Luis Mora · 3201",
+   "opciones": [
+    "Continuar porque coincide el nombre",
+    "Detener el procedimiento y resolver la discrepancia",
+    "Modificar la orden sin verificar"
+   ],
+   "correctas": [
+    1
+   ],
+   "tipo": "unica",
+   "porque": "No continúes un procedimiento no urgente hasta resolver la discrepancia.",
+   "pista": "No modifiques documentos sin verificar ni continúes un procedimiento programado con datos discordantes.",
+   "zona": false,
+   "barajar": true
+  }
+ ]
+}

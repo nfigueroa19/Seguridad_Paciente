@@ -48,5 +48,11 @@ TOTALES_DOWNTON.forEach((total, i) => {
 });
 const DOWNTON = { downton: { max: TOTALES_DOWNTON.length * 2, modo: 'servidor', clave: CLAVE_DOWNTON } };
 
+// Identificación segura (8 prácticas). "<n>" = primera respuesta de la práctica n, con los índices de las opciones tal como están en
+// retos.json: varias correctas → 'a|b|c' (sin importar el orden); práctica de ordenar → 'a-b-c' (el orden importa); única → 'a'.
+// Si se cambian las prácticas o sus opciones hay que cambiar esta clave.
+const IDENTIFICACION = { practicas: { max: 8, modo: 'servidor', clave: {
+  1: '0|1|4', 2: '1-2-0', 3: '1', 4: '0|2|4', 5: '1', 6: '2-1-0', 7: '0|1', 8: '1' } } };
+
 export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO, 'simula:no-me-caigo': NO_ME_CAIGO,
-  'simula:barandas-arriba': DOWNTON };
+  'simula:barandas-arriba': DOWNTON, 'simula:identificacion-segura': IDENTIFICACION };
