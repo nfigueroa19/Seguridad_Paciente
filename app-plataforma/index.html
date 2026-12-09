@@ -49,16 +49,7 @@
     <img src="./assets/logo/hslv-horizontal-blanco.webp" alt="" width="900" height="224" fetchpriority="high">
   </div>
 </div>
-<script>
-(function(){
-  var sp=document.getElementById('splash'); sp.classList.add('show');
-  var t0=Date.now(), listo=false;
-  function ocultar(){ if(listo) return; listo=true; sp.classList.remove('show'); setTimeout(function(){ sp.remove(); },500); }
-  function alCargar(){ setTimeout(ocultar, Math.max(0,1200-(Date.now()-t0))); }
-  if(document.readyState==='complete') alCargar(); else window.addEventListener('load',alCargar);
-  setTimeout(ocultar,8000);
-})();
-</script>
+<script src="./splash.js"></script>
 <a class="skip" href="#content">Ir al contenido</a>
 
 <div class="shell">

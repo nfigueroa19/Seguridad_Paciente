@@ -16,3 +16,6 @@ PersonalHSLV*.xlsx
 
 # Documentos generados para entregar (hojas de respuestas, informes). No se versionan.
 /entregables/
+
+# Salida minificada del aplicativo (se genera con herramientas/build/construir.mjs al desplegar)
+/dist/

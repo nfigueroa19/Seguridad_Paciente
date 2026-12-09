@@ -1,0 +1,7 @@
+{
+  "name": "segpaciente-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "construir": "node construir.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

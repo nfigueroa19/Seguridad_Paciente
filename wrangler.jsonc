@@ -2,9 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "segpaciente",
   "main": "contenido-api/src/index.js",
+  "minify": true,
+  "build": { "command": "node herramientas/build/construir.mjs" },
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./app-plataforma",
+    "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/", "/index.html", "/login", "/login.html", "/admin", "/admin/*", "/media/documentos/*"]
   },

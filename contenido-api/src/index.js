@@ -13,6 +13,7 @@
    ===================================================================== */
 
 import { CLAVES } from './claves.js';
+import { CABECERAS_SEGURIDAD } from './seguridad.js';
 
 const SESION_HORAS = 8;
 const PBKDF2_ITERACIONES = 100000; // máximo que permite Workers
@@ -1292,7 +1293,15 @@ async function rutaProgresoAdmin(env, url) {
 /* ---------- Enrutador ---------- */
 const redirigir = (destino) => new Response(null, { status: 302, headers: { location: destino, 'cache-control': 'no-store' } });
 
-export default {
+/* ---------- Cabeceras de seguridad (todas las respuestas del Worker; los estáticos las llevan en dist/_headers) ---------- */
+function conCabecerasSeguridad(respuesta) {
+  if (respuesta.status === 101) return respuesta;
+  const r = new Response(respuesta.body, respuesta);
+  for (const [k, v] of Object.entries(CABECERAS_SEGURIDAD)) r.headers.set(k, v);
+  return r;
+}
+
+const enrutar = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const ruta = url.pathname;
@@ -1365,3 +1374,10 @@ export default {
     }
   },
 };
+
+export default {
+  async fetch(request, env) {
+    return conCabecerasSeguridad(await enrutar.fetch(request, env));
+  },
+};
+
