@@ -108,6 +108,7 @@ button{font:inherit; cursor:pointer;}
 
 .sidebar-nav{display:flex; flex-direction:column; gap:4px;}
 .sidebar-nav[hidden], .sidebar-label[hidden]{display:none;}
+.sidebar-nav a[hidden], .module-card[hidden]{display:none;}
 .sidebar-nav a{
   display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px;
   color:var(--sidebar-texto); font-size:.93rem; font-weight:500; text-decoration:none;

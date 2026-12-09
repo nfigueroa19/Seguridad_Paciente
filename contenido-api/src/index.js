@@ -219,6 +219,28 @@ async function registrar(request, env) {
   return json({ ok: true }, 201, { 'set-cookie': cookie });
 }
 
+// «Olvidé mi contraseña» (sin sesión): solo cuentas de rol `usuario`; admin y editor piden ayuda al equipo.
+// Cierra todas las sesiones abiertas de la cuenta y abre una nueva con la clave nueva.
+async function restablecerClave(request, env) {
+  const d = await leerJson(request);
+  if (!d || !cadena(d.usuario, 64, 1) || !cadena(d.nueva, 200, 1)) return error(400, 'Faltan datos.');
+  if (await demasiadasConsultas(request, env, 'restablecer_intento')) return error(429, 'Demasiados intentos. Espera unos minutos.');
+  if (d.nueva.length < CLAVE_MIN_PERSONAL) return error(400, `La clave debe tener al menos ${CLAVE_MIN_PERSONAL} caracteres.`);
+  const usuario = normalizarUsuario(d.usuario);
+
+  const fila = await env.DB.prepare('SELECT id, rol, activo FROM usuarios WHERE usuario = ?').bind(usuario).first();
+  if (!fila || fila.activo !== 1) return error(404, 'No encontramos esa cuenta.');
+  if (fila.rol !== 'usuario') return error(403, 'Esta cuenta no se puede restablecer aquí. Escribe al equipo de Seguridad del Paciente.');
+
+  const { sal, hash } = await nuevaClave(d.nueva);
+  await env.DB.batch([
+    env.DB.prepare('UPDATE usuarios SET clave_hash = ?, clave_sal = ? WHERE id = ?').bind(hash, sal, fila.id),
+    env.DB.prepare('DELETE FROM sesiones WHERE usuario_id = ?').bind(fila.id),
+    stmtAuditoria(env, fila.id, 'restablecer_clave', 'usuario', usuario, null),
+  ]);
+  return await abrirSesion(env, fila.id, usuario, 'ingreso');
+}
+
 async function logout(request, env) {
   const token = leerCookie(request, 'sid');
   if (token) await env.DB.prepare('DELETE FROM sesiones WHERE token_hash = ?').bind(await sha256Hex(token)).run();
@@ -1305,6 +1327,7 @@ export default {
       if (recurso === 'logout' && request.method === 'POST') return await logout(request, env);
       if (recurso === 'verificar' && request.method === 'POST') return await verificarAcceso(request, env);
       if (recurso === 'registro' && request.method === 'POST') return await registrar(request, env);
+      if (recurso === 'restablecer' && request.method === 'POST') return await restablecerClave(request, env);
 
       // Todo lo demás exige sesión (cualquier rol).
       const usuario = await usuarioActual(request, env);

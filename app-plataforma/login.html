@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./login.css?v=cedula2">
-<script src="./login.js" defer></script>
+<link rel="stylesheet" href="./login.css?v=olvide1">
+<script src="./login.js?v=olvide1" defer></script>
 </head>
 <body>
 <main class="login">
@@ -85,8 +85,34 @@
         <button class="login-boton" type="submit" id="entrar">Continuar</button>
       </form>
 
-      <p class="login-ayuda">¿Olvidaste tu clave o tienes problemas para ingresar? Escribe al equipo de Seguridad del Paciente.</p>
+      <p class="login-ayuda" id="ayuda" hidden><button class="login-olvide" type="button" id="olvide">Olvidé mi contraseña</button></p>
     </div>
+    <dialog class="login-modal" id="modal-clave" aria-labelledby="modal-titulo">
+      <form id="f-clave" novalidate>
+        <h2 id="modal-titulo">Nueva contraseña</h2>
+        <div class="campo">
+          <label for="nueva">Contraseña nueva</label>
+          <div class="entrada">
+            <span class="entrada-icono" aria-hidden="true">🔑</span>
+            <input id="nueva" type="password" autocomplete="new-password" required>
+            <button class="ver-clave" type="button" id="ver-nueva" aria-label="Mostrar las contraseñas" aria-pressed="false">Ver</button>
+          </div>
+          <p class="campo-nota" id="nota-nueva"></p>
+        </div>
+        <div class="campo">
+          <label for="confirmar">Confirmar contraseña</label>
+          <div class="entrada">
+            <span class="entrada-icono" aria-hidden="true">🔑</span>
+            <input id="confirmar" type="password" autocomplete="new-password" required>
+          </div>
+        </div>
+        <p class="login-error" id="error-clave" role="alert" hidden></p>
+        <div class="login-modal-botones">
+          <button class="login-boton" type="submit" id="guardar-clave">Guardar y entrar</button>
+          <button class="login-secundario" type="button" id="cancelar-clave">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
     <footer class="login-pie"><img src="./assets/logo/pie-logos.webp" alt="Acreditación en Salud, ICONTEC ISO 14001, IQNET, IAMII, Hospirank, Sala Amiga de la Familia Lactante, Red Global de Hospitales Verdes y Saludables, Red Nacional para el Fomento de la Investigación" width="1716" height="194" loading="lazy" decoding="async"></footer>
   </section>
 

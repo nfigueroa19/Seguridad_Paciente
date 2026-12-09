@@ -112,6 +112,15 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
 .login-boton:disabled{opacity:.65;cursor:wait}
 .login-ayuda{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--borde);font-size:.8rem;color:var(--texto-suave);text-align:center}
 
+.login-olvide{border:0;background:none;padding:6px 8px;font:inherit;font-weight:600;color:var(--verde);text-decoration:underline;cursor:pointer;border-radius:8px}
+.login-olvide:hover{background:var(--verde-claro)}
+.login-modal{width:min(420px,calc(100vw - 32px));border:0;border-radius:var(--radio);padding:26px 24px;box-shadow:var(--sombra-md);color:var(--texto)}
+.login-modal::backdrop{background:rgba(31,42,36,.55)}
+.login-modal h2{margin:0 0 18px;font-family:var(--fuente-titulos);font-size:1.25rem}
+.login-modal-botones{display:grid;gap:10px}
+.login-secundario{height:46px;border:1px solid var(--borde);border-radius:var(--radio-md);background:#fff;color:var(--texto);font:inherit;font-weight:600;cursor:pointer}
+.login-secundario:hover{background:var(--verde-claro)}
+
 .login-logo-tarjeta{display:none;width:min(220px,70%);height:auto;margin:0 0 18px}
 .login-pie{width:100%;max-width:560px;margin-top:28px}
 .login-pie img{display:block;width:100%;height:auto}

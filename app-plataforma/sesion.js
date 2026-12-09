@@ -1,7 +1,7 @@
 /* =====================================================================
    SUSANA SEGURA — sesión
    - Muestra quién está dentro (chip de la barra superior), cierra sesión y
-     permite cambiar la propia clave.
+     (el cambio de clave se hace desde el ingreso: «Olvidé mi contraseña»).
    - Si la persona es editora o administradora, carga el modo de edición
      (edicion.js). El resto del personal nunca descarga ese código.
    - Ofrece utilidades compartidas en window.Susana (api, h, avisar, modal).
@@ -85,32 +85,6 @@
 
   var Susana = window.Susana = { yo: null, h: h, api: api, avisar: avisar, modal: modal, accion: accion };
 
-  /* ---------- Cambiar mi clave ---------- */
-  function dialogoClave() {
-    var m = modal('Cambiar mi clave', 'ss-chico');
-    var actual = h('input', { type: 'password', autocomplete: 'current-password', required: true });
-    var nueva = h('input', { type: 'password', autocomplete: 'new-password', minlength: 10, required: true });
-    var repite = h('input', { type: 'password', autocomplete: 'new-password', required: true });
-    var guardar = h('button', { class: 'btn', type: 'submit' }, 'Guardar clave');
-    var form = h('form', {},
-      h('label', {}, 'Clave actual', actual),
-      h('label', {}, h('span', {}, 'Clave nueva ', h('small', {}, '(mínimo 10 caracteres)')), nueva),
-      h('label', {}, 'Repite la clave nueva', repite),
-      h('div', { class: 'ss-fila' }, guardar, h('button', { class: 'btn btn-outline', type: 'button', onclick: m.cerrar }, 'Cancelar')));
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (nueva.value !== repite.value) return avisar('Las claves nuevas no coinciden.', false);
-      accion(guardar, function () {
-        return api('POST', 'clave', { actual: actual.value, nueva: nueva.value }).then(function () {
-          avisar('Clave cambiada. Se cerraron tus otras sesiones.');
-          m.cerrar();
-        });
-      });
-    });
-    m.cuerpo.append(form);
-    actual.focus();
-  }
-
   /* ---------- Chip de usuario ---------- */
   function pintarChip(yo) {
     var avatar = document.querySelector('.user-chip-avatar');
@@ -121,8 +95,6 @@
     if (nombre) nombre.textContent = yo.usuario;
     if (rol) rol.textContent = ETIQUETA_ROL[yo.rol] || yo.rol;
     if (salir) {
-      var clave = h('button', { class: 'btn-link', type: 'button', onclick: dialogoClave }, 'Cambiar clave');
-      salir.before(clave);
       salir.addEventListener('click', function () {
         api('POST', 'logout').catch(function () {}).then(irAlLogin);
       });

@@ -16,6 +16,14 @@
   const grupoEl = document.getElementById('grupo');
   const subtitulo = document.getElementById('subtitulo');
   const notaClave = document.getElementById('nota-clave');
+  const ayuda = document.getElementById('ayuda');
+  const modalClave = document.getElementById('modal-clave');
+  const fClave = document.getElementById('f-clave');
+  const nueva = document.getElementById('nueva');
+  const confirmar = document.getElementById('confirmar');
+  const verNueva = document.getElementById('ver-nueva');
+  const errorClave = document.getElementById('error-clave');
+  const guardarClave = document.getElementById('guardar-clave');
 
   let paso = 'usuario';      // 'usuario' | 'clave' | 'registro'
   let claveMin = 10;
@@ -45,7 +53,7 @@
   function volverAlUsuario() {
     paso = 'usuario';
     usuarioEl.readOnly = false;
-    persona.hidden = campoGrupo.hidden = campoClave.hidden = notaClave.hidden = true;
+    persona.hidden = campoGrupo.hidden = campoClave.hidden = notaClave.hidden = ayuda.hidden = true;
     clave.value = '';
     ocultarVerClave();
     errorEl.hidden = true;
@@ -64,6 +72,7 @@
     document.getElementById('persona-proceso').hidden = !d.proceso;
     persona.hidden = false;
     campoClave.hidden = false;
+    ayuda.hidden = paso !== 'clave'; // «Olvidé mi contraseña» solo con el usuario ya escrito y con cuenta
     if (paso === 'registro') {
       claveMin = d.clave_min || claveMin;
       grupoEl.replaceChildren(new Option('Elige tu perfil…', ''), ...d.grupos.map((g) => new Option(g.nombre, String(g.id))));
@@ -98,6 +107,39 @@
     if (!r.ok) throw new Error((d && d.error) || 'No se pudo completar la solicitud (error ' + r.status + ').');
     return d;
   }
+
+  /* ---------- Olvidé mi contraseña ---------- */
+  function verNuevas(visible) {
+    nueva.type = confirmar.type = visible ? 'text' : 'password';
+    verNueva.textContent = visible ? 'Ocultar' : 'Ver';
+    verNueva.setAttribute('aria-pressed', String(visible));
+    verNueva.setAttribute('aria-label', visible ? 'Ocultar las contraseñas' : 'Mostrar las contraseñas');
+  }
+  verNueva.addEventListener('click', () => verNuevas(nueva.type === 'password'));
+  document.getElementById('olvide').addEventListener('click', () => {
+    fClave.reset();
+    verNuevas(false);
+    errorClave.hidden = true;
+    document.getElementById('nota-nueva').textContent = 'Mínimo ' + claveMin + ' caracteres.';
+    modalClave.showModal();
+    nueva.focus();
+  });
+  document.getElementById('cancelar-clave').addEventListener('click', () => modalClave.close());
+  fClave.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    errorClave.hidden = true;
+    const falla = (t) => { errorClave.textContent = t; errorClave.hidden = false; };
+    if (nueva.value.length < claveMin) return falla('La contraseña debe tener al menos ' + claveMin + ' caracteres.');
+    if (nueva.value !== confirmar.value) return falla('Las contraseñas no coinciden.');
+    guardarClave.disabled = true;
+    try {
+      await pedir('/api/restablecer', { usuario: usuarioEl.value.trim(), nueva: nueva.value });
+      location.replace('/');
+    } catch (e) {
+      falla(e.message);
+      guardarClave.disabled = false;
+    }
+  });
 
   f.addEventListener('submit', async (ev) => {
     ev.preventDefault();
