@@ -452,22 +452,6 @@ export const CLAVES = {
     "6": "6"
    }
   },
-  "calendario": {
-   "max": 4,
-   "modo": "servidor",
-   "clave": {
-    "1": {
-     "min": 4,
-     "max": 9
-    },
-    "2": "trimestral",
-    "3": {
-     "min": 15,
-     "max": 20
-    },
-    "4": "trimestral"
-   }
-  },
   "poct": {
    "max": 3,
    "modo": "servidor",

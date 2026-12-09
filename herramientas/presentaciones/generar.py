@@ -332,23 +332,13 @@ MODULOS = [
         'id': 'modulo-12', 'curso': '12-reactivo-vigilancia', 'pptx': 'modulo-12-reactivovigilancia.pptm',
         'portada': 1, 'macros': True,
         'titulo': 'Reactivovigilancia',
-        'descripcion': 'Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT: clasificación por riesgo, evento adverso o incidente, reportes al INVIMA y seguimiento, con tres juegos (dominó, calendario de reporte y mapa de las pruebas POCT) y cinco retos con puntaje.',
-        'puntaje': [{'id': 'domino', 'nombre': 'Dominó', 'max': 6}, {'id': 'calendario', 'nombre': 'Calendario', 'max': 4},
-                    {'id': 'poct', 'nombre': 'Mapa', 'max': 3}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
-        # Transcrito de las macros (CalDato y MapDato del módulo Interactividad del .pptm). El dominó no lleva datos aparte:
+        'descripcion': 'Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT: clasificación por riesgo, evento adverso o incidente, reportes al INVIMA y seguimiento, con dos juegos (dominó y mapa de las pruebas POCT) y cinco retos con puntaje.',
+        'puntaje': [{'id': 'domino', 'nombre': 'Dominó', 'max': 6}, {'id': 'poct', 'nombre': 'Mapa', 'max': 3}, {'id': 'retos', 'nombre': 'Retos', 'max': 5}],
+        # Transcrito de las macros (MapDato del módulo Interactividad del .pptm). El dominó no lleva datos aparte:
         # la ficha Dom_k va en la casilla Dom_slot_k (el orden de la cadena es el número del nombre de la forma).
+        # 2026-12-09: el hospital quitó del .pptm la diapositiva del calendario de reporte (las macros todavía lo cuentan, pero ya no existe):
+        # el módulo queda con 14 puntos (dominó 6 + mapa 3 + retos 5).
         'datos': {
-            # t: EA = evento adverso (reporte inmediato, hasta 5 días calendario) / INC = incidente (reporte trimestral);
-            # i y f: primer y último día de mayo de 2026 en que puede reportarse un evento adverso.
-            'calendario': {'casos': [
-                {'s': 'El lunes 4 de mayo se conoce un falso negativo que llegó al paciente por el desempeño del reactivo. ¿Hasta qué día puede reportarse al INVIMA?',
-                 't': 'EA', 'i': 4, 'f': 9, 'e': 'Evento adverso: reporte inmediato, máximo 5 días calendario. A más tardar el 9 de mayo.'},
-                {'s': 'El martes 12 de mayo llega un lote de tirillas con empaques dañados por humedad; no se usaron en pacientes. ¿Cuándo se reporta?',
-                 't': 'INC', 'i': 12, 'f': 12, 'e': 'Incidente (potencial daño): se incluye en el reporte trimestral al INVIMA.'},
-                {'s': 'El viernes 15 de mayo se detecta un diagnóstico errado por un resultado inconsistente del reactivo. ¿Hasta qué día puede reportarse?',
-                 't': 'EA', 'i': 15, 'f': 20, 'e': 'Evento adverso: máximo 5 días calendario, contando sábado y domingo. A más tardar el 20 de mayo.'},
-                {'s': 'El martes 26 de mayo se identifica que el inserto de un reactivo no está en castellano. ¿Cuándo se reporta?',
-                 't': 'INC', 'i': 26, 'f': 26, 'e': 'Incidente: es un defecto de calidad que va en el reporte trimestral.'}]},
             # r: números de las salas correctas (Map_1 Urgencias, Map_2 UCI, Map_3 Hospitalización, Map_4 Cirugía, Map_5 Consulta externa, Map_6 Laboratorio clínico)
             'poct': {'preguntas': [
                 {'q': '¿En qué servicios están los glucómetros? (puede haber más de uno)', 'r': '123',

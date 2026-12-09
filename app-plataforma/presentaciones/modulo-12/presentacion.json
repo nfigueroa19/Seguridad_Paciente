@@ -9,11 +9,6 @@
    "max": 6
   },
   {
-   "id": "calendario",
-   "nombre": "Calendario",
-   "max": 4
-  },
-  {
    "id": "poct",
    "nombre": "Mapa",
    "max": 3
@@ -25,38 +20,6 @@
   }
  ],
  "datos": {
-  "calendario": {
-   "casos": [
-    {
-     "s": "El lunes 4 de mayo se conoce un falso negativo que llegó al paciente por el desempeño del reactivo. ¿Hasta qué día puede reportarse al INVIMA?",
-     "t": "EA",
-     "i": 4,
-     "f": 9,
-     "e": "Evento adverso: reporte inmediato, máximo 5 días calendario. A más tardar el 9 de mayo."
-    },
-    {
-     "s": "El martes 12 de mayo llega un lote de tirillas con empaques dañados por humedad; no se usaron en pacientes. ¿Cuándo se reporta?",
-     "t": "INC",
-     "i": 12,
-     "f": 12,
-     "e": "Incidente (potencial daño): se incluye en el reporte trimestral al INVIMA."
-    },
-    {
-     "s": "El viernes 15 de mayo se detecta un diagnóstico errado por un resultado inconsistente del reactivo. ¿Hasta qué día puede reportarse?",
-     "t": "EA",
-     "i": 15,
-     "f": 20,
-     "e": "Evento adverso: máximo 5 días calendario, contando sábado y domingo. A más tardar el 20 de mayo."
-    },
-    {
-     "s": "El martes 26 de mayo se identifica que el inserto de un reactivo no está en castellano. ¿Cuándo se reporta?",
-     "t": "INC",
-     "i": 26,
-     "f": 26,
-     "e": "Incidente: es un defecto de calidad que va en el reporte trimestral."
-    }
-   ]
-  },
   "poct": {
    "preguntas": [
     {
@@ -80,50 +43,46 @@
  "diapositivas": [
   {
    "img": "d01.webp",
-   "texto": ""
+   "texto": "MÓDULO 12 · POLÍTICA INSTITUCIONAL DE SEGURIDAD DEL PACIENTE Reactivovigilancia Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT"
   },
   {
    "img": "d02.webp",
-   "texto": "MÓDULO 12 · POLÍTICA INSTITUCIONAL DE SEGURIDAD DEL PACIENTE Reactivovigilancia Uso seguro de reactivos de diagnóstico in vitro y pruebas POCT Línea de acción 12 | Inducción a colaboradores"
-  },
-  {
-   "img": "d03.webp",
    "texto": "¿Qué es la reactivovigilancia? CONCEPTO CLAVE Sistema de vigilancia permanente y activo del hospital que monitorea e identifica efectos indeseados, no descritos o desconocidos, causados por defectos en la calidad de los reactivos in vitro. Reactivo de diagnóstico in vitro: reactivo, calibrador o material de control que se usa en el laboratorio para estudiar muestras del cuerpo humano, incluidas donaciones de sangre, órganos y tejidos. Normativa: Resolución 2013038979 de 2013 (Colombia)."
   },
   {
-   "img": "d04.webp",
+   "img": "d03.webp",
    "texto": "Clasificación de los reactivos según su riesgo REACTIVOS DE DIAGNÓSTICO IN VITRO EN COLOMBIA Categoría I BAJO RIESGO Medios de cultivo, componentes de reposición, colorantes, diluyentes, tampones, lisantes y soluciones de lavado. Categoría II MEDIANO RIESGO Biología molecular, química sanguínea, hematología, inmunología, microbiología, uroanálisis, coagulación, gases arteriales, autodiagnóstico, entre otros. Categoría III ALTO RIESGO Tamizaje de enfermedades transmisibles en donantes de sangre, tejidos y órganos, y diagnóstico de enfermedades transmisibles de alto riesgo, incluidas pruebas rápidas."
   },
   {
-   "img": "d05.webp",
+   "img": "d04.webp",
    "texto": "Articulación con la seguridad del paciente PROGRAMAS DE VIGILANCIA POSCOMERCIALIZACIÓN Calidad y seguridad de los reactivos in vitro Programa de vigilancia posmercado de reactivos Programa de seguridad del paciente Calidad y seguridad en la atención del paciente La articulación del Programa Nacional de Reactivovigilancia con la Política de Seguridad del Paciente permite implementar programas institucionales con gestión de riesgo clínico proactiva."
   },
   {
-   "img": "d06.webp",
+   "img": "d05.webp",
    "texto": "Efecto indeseado: evento adverso o incidente CONSECUENCIAS NEGATIVAS DERIVADAS DEL USO DE UN REACTIVO Evento adverso: DAÑO Falsos positivos o negativos que llegaron al paciente Demora en el diagnóstico por el desempeño del reactivo Diagnóstico errado por un resultado inconsistente Reporte inmediato al INVIMA: máximo 5 días calendario. Incidente: POTENCIAL DAÑO Humedad, empaques dañados, derrames o abolladuras Etiquetado incorrecto o inconsistente Sin inserto, incompleto o no en castellano Falsos resultados o errores persistentes Reporte trimestral al INVIMA."
   },
   {
-   "img": "d07.webp",
+   "img": "d06.webp",
    "texto": "Reportes al INVIMA y referente institucional INFORMACIÓN CLARA, VERAZ Y CONFIABLE 1 Reporte periódico Consolidado trimestral de efectos indeseados. 2 Retiro del mercado El fabricante o importador informa el retiro de un producto o lote que es un riesgo. 3 Alertas internacionales El importador informa alertas de la casa matriz o de agencias sanitarias. REFERENTE INSTITUCIONAL Nayibe Guzmán Velasco Profesional, Área de Laboratorio Clínico Apoyo al programa: Liliana María Ñañez, bacterióloga Objetivo: determinar frecuencia, gravedad e incidencia de los problemas para prevenir su aparición."
   },
   {
-   "img": "d08.webp",
+   "img": "d07.webp",
    "texto": "Pruebas POCT: cerca del paciente POINT OF CARE TESTING Pruebas realizadas en el punto de atención del paciente, según el uso previsto por el fabricante, con resultado rápido para tomar decisiones a tiempo. Gases arteriales (GEM 5000): Unidades de Cuidado Intensivo Glucómetros: Urgencias, UCI y Hospitalización Normas: Resolución 200 de 2021 y NTC 6154 de 2015 (con la NTC 15189)."
   },
   {
-   "img": "d09.webp",
+   "img": "d08.webp",
    "texto": "Utilidad y beneficios de las pruebas POCT EN URGENCIAS E INTERNACIÓN HOSPITALARIA Agilizan la atención Reducen los tiempos Conservan la calidad 1 Decisiones oportunas Definir más rápido la salida u hospitalización. 2 Resultados en poco tiempo Menos espera y menos congestión del servicio. 3 Tratamientos apropiados Intervenciones más adecuadas y a tiempo. 4 Menos desplazamientos Menos transporte de muestras y alistamiento preanalítico. Facilitan diagnósticos oportunos bajo condiciones de aseguramiento de la calidad."
   },
   {
-   "img": "d10.webp",
+   "img": "d09.webp",
    "texto": "Acciones que aseguran el buen uso de las POCT CALIDAD DE LOS RESULTADOS 1 Almacenar reactivos e insumos con temperatura y humedad apropiadas, vigentes y en buen estado 2 Solicitar a tiempo los insumos de gases arteriales para garantizar el stock 3 Glucómetros: el laboratorio guarda las soluciones de control y distribuye las tirillas 4 Retirar insumos de gases en el laboratorio, diligenciando el formato SLV ADG-LBC-15-F01 5 Procesar y seguir el control de calidad interno y externo 6 Vigilar almacenamiento, manejo de insumos y mantenimiento de los equipos"
   },
   {
-   "img": "d11.webp",
+   "img": "d10.webp",
    "texto": "Seguimiento al manejo de las pruebas POCT LISTA DE CHEQUEO SLV-ADG-LBC-15-F02 El laboratorio clínico evalúa la adherencia a los protocolos y la correcta ejecución de las pruebas. La lista de chequeo verifica Almacenamiento y mantenimiento de los equipos POCT Control de calidad interno y externo Registro y trazabilidad en la historia clínica Notificación y manejo de valores críticos Capacitación y certificación del operador ¿Para qué sirve? Identifica no conformidades y evalúa el desempeño del personal. Sus hallazgos generan acciones correctivas y planes de mejora."
   },
   {
-   "img": "d12.webp",
+   "img": "d11.webp",
    "texto": "Juego 1: Dominó de la reactivovigilancia HAZ CLIC EN LA FICHA CUYA DEFINICIÓN CORRESPONDE AL ÚLTIMO TÉRMINO DE LA CADENA",
    "juego": "domino",
    "formas": [
@@ -664,1164 +623,8 @@
    ]
   },
   {
-   "img": "d13.webp",
-   "texto": "Juego 2: Calendario de reporte al INVIMA HAZ CLIC EN EL ÚLTIMO DÍA PERMITIDO O EN «REPORTE TRIMESTRAL», SEGÚN EL CASO MAYO 2026 Lun Mar Mié Jue Vie Sáb Dom",
-   "juego": "calendario",
-   "formas": [
-    {
-     "n": "Cal_1",
-     "x": 26.55,
-     "y": 36.67,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "1",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_2",
-     "x": 31.87,
-     "y": 36.67,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "2",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_3",
-     "x": 37.2,
-     "y": 36.67,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "3",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_4",
-     "x": 5.25,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#AF5A19",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "4",
-         "sz": 1.458,
-         "b": true,
-         "c": "#FFFFFF"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_5",
-     "x": 10.57,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "5",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_6",
-     "x": 15.9,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "6",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_7",
-     "x": 21.22,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "7",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_8",
-     "x": 26.55,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "8",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_9",
-     "x": 31.87,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "9",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_10",
-     "x": 37.2,
-     "y": 43.73,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "10",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_11",
-     "x": 5.25,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "11",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_12",
-     "x": 10.57,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "12",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_13",
-     "x": 15.9,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "13",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_14",
-     "x": 21.22,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "14",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_15",
-     "x": 26.55,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "15",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_16",
-     "x": 31.87,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "16",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_17",
-     "x": 37.2,
-     "y": 50.8,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "17",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_18",
-     "x": 5.25,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "18",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_19",
-     "x": 10.57,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "19",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_20",
-     "x": 15.9,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "20",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_21",
-     "x": 21.22,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "21",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_22",
-     "x": 26.55,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "22",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_23",
-     "x": 31.87,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "23",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_24",
-     "x": 37.2,
-     "y": 57.87,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "24",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_25",
-     "x": 5.25,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "25",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_26",
-     "x": 10.57,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "26",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_27",
-     "x": 15.9,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "27",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_28",
-     "x": 21.22,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "28",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_29",
-     "x": 26.55,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "29",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_30",
-     "x": 31.87,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "30",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_31",
-     "x": 37.2,
-     "y": 64.93,
-     "w": 4.95,
-     "h": 6.27,
-     "g": "rect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "31",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.0,
-      0.45,
-      0.0,
-      0.45
-     ],
-     "an": "center",
-     "l": "#2E6F95",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_Caso",
-     "x": 44.62,
-     "y": 26.0,
-     "w": 24.0,
-     "h": 4.8,
-     "g": "rect",
-     "f": null,
-     "p": [
-      {
-       "al": "left",
-       "sa": 0,
-       "r": [
-        {
-         "t": "Caso 1 de 4",
-         "sz": 1.458,
-         "b": true,
-         "c": "#5E6E63"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.45,
-      0.225,
-      0.45,
-      0.225
-     ],
-     "an": "flex-start"
-    },
-    {
-     "n": "Boton_Reiniciar",
-     "x": 68.62,
-     "y": 25.73,
-     "w": 13.12,
-     "h": 5.07,
-     "g": "roundRect",
-     "f": "#FFFFFF",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "↺ Jugar de nuevo",
-         "sz": 1.25,
-         "b": true,
-         "c": "#196C33"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.225,
-      0.45,
-      0.225,
-      0.45
-     ],
-     "an": "center",
-     "adj": 0.5,
-     "l": "#196C33",
-     "lw": 0.13
-    },
-    {
-     "n": "Cal_Situacion",
-     "x": 44.62,
-     "y": 31.33,
-     "w": 37.12,
-     "h": 20.67,
-     "g": "roundRect",
-     "f": "#E1EEF6",
-     "p": [
-      {
-       "al": "left",
-       "sa": 0,
-       "r": [
-        {
-         "t": "El lunes 4 de mayo se conoce un falso negativo que llegó al paciente por el desempeño del reactivo. ¿Hasta qué día puede reportarse al INVIMA?",
-         "sz": 1.458,
-         "b": true,
-         "c": "#203728"
-        }
-       ]
-      }
-     ],
-     "i": [
-      1.125,
-      0.45,
-      1.125,
-      0.45
-     ],
-     "an": "center",
-     "adj": 0.12
-    },
-    {
-     "n": "Cal_Trim",
-     "x": 44.62,
-     "y": 53.6,
-     "w": 37.12,
-     "h": 7.33,
-     "g": "roundRect",
-     "f": "#AF5A19",
-     "p": [
-      {
-       "al": "center",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "Va en el reporte trimestral",
-         "sz": 1.562,
-         "b": true,
-         "c": "#FFFFFF"
-        }
-       ]
-      }
-     ],
-     "i": [
-      1.125,
-      0.45,
-      1.125,
-      0.45
-     ],
-     "an": "center",
-     "adj": 0.3
-    },
-    {
-     "n": "Cal_Retro",
-     "x": 44.62,
-     "y": 62.4,
-     "w": 37.12,
-     "h": 10.93,
-     "g": "roundRect",
-     "f": "#196C33",
-     "p": [
-      {
-       "al": "left",
-       "sa": 0.417,
-       "r": [
-        {
-         "t": "Retroalimentación",
-         "sz": 1.25,
-         "b": true,
-         "c": "#FFFFFF"
-        }
-       ]
-      }
-     ],
-     "i": [
-      0.9,
-      0.45,
-      0.9,
-      0.45
-     ],
-     "an": "center",
-     "adj": 0.12,
-     "oculto": true
-    }
-   ]
-  },
-  {
-   "img": "d14.webp",
-   "texto": "Juego 3: Mapa de las pruebas POCT SELECCIONA EN EL PLANO LOS SERVICIOS CORRECTOS Y PRESIONA «VERIFICAR»",
+   "img": "d12.webp",
+   "texto": "Juego 2 : Mapa de las pruebas POCT SELECCIONA EN EL PLANO LOS SERVICIOS CORRECTOS Y PRESIONA «VERIFICAR»",
    "juego": "poct",
    "formas": [
     {
@@ -2176,7 +979,7 @@
    ]
   },
   {
-   "img": "d15.webp",
+   "img": "d13.webp",
    "texto": "Reto 1: Reactivovigilancia HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Qué vigila la reactivovigilancia?",
    "juego": "reto",
    "formas": [
@@ -2258,8 +1061,8 @@
     },
     {
      "n": "Op_A_ok",
-     "x": 9.38,
-     "y": 39.33,
+     "x": 20.38,
+     "y": 38.68,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2289,8 +1092,8 @@
     },
     {
      "n": "Op_A_c",
-     "x": 10.12,
-     "y": 40.4,
+     "x": 21.12,
+     "y": 39.75,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2350,8 +1153,8 @@
     },
     {
      "n": "Op_B_no",
-     "x": 9.38,
-     "y": 49.73,
+     "x": 20.38,
+     "y": 49.08,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2381,8 +1184,8 @@
     },
     {
      "n": "Op_B_c",
-     "x": 10.12,
-     "y": 50.8,
+     "x": 21.12,
+     "y": 50.15,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2442,8 +1245,8 @@
     },
     {
      "n": "Op_C_no",
-     "x": 9.38,
-     "y": 60.13,
+     "x": 20.38,
+     "y": 59.48,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2473,8 +1276,8 @@
     },
     {
      "n": "Op_C_c",
-     "x": 10.12,
-     "y": 61.2,
+     "x": 21.12,
+     "y": 60.55,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2566,14 +1369,14 @@
    ],
    "cronometro": {
     "segundos": 30,
-    "x": 79.12,
-    "y": 12.93,
+    "x": 90.12,
+    "y": 12.28,
     "w": 7.5,
     "h": 7.47
    }
   },
   {
-   "img": "d16.webp",
+   "img": "d14.webp",
    "texto": "Reto 2: Clasificación HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Los reactivos para tamizaje de enfermedades transmisibles en donantes de sangre son de:",
    "juego": "reto",
    "formas": [
@@ -2655,8 +1458,8 @@
     },
     {
      "n": "Op_A_no",
-     "x": 9.38,
-     "y": 39.33,
+     "x": 19.3,
+     "y": 39.07,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2686,8 +1489,8 @@
     },
     {
      "n": "Op_A_c",
-     "x": 10.12,
-     "y": 40.4,
+     "x": 20.05,
+     "y": 40.14,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2747,8 +1550,8 @@
     },
     {
      "n": "Op_B_no",
-     "x": 9.38,
-     "y": 49.73,
+     "x": 19.3,
+     "y": 49.47,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2778,8 +1581,8 @@
     },
     {
      "n": "Op_B_c",
-     "x": 10.12,
-     "y": 50.8,
+     "x": 20.05,
+     "y": 50.54,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2839,8 +1642,8 @@
     },
     {
      "n": "Op_C_ok",
-     "x": 9.38,
-     "y": 60.13,
+     "x": 19.3,
+     "y": 59.87,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -2870,8 +1673,8 @@
     },
     {
      "n": "Op_C_c",
-     "x": 10.12,
-     "y": 61.2,
+     "x": 20.05,
+     "y": 60.94,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -2931,8 +1734,8 @@
     },
     {
      "n": "Fin del tiempo",
-     "x": 74.25,
-     "y": 24.0,
+     "x": 84.18,
+     "y": 23.74,
      "w": 17.25,
      "h": 5.33,
      "g": "rect",
@@ -2963,14 +1766,14 @@
    ],
    "cronometro": {
     "segundos": 30,
-    "x": 79.12,
-    "y": 12.93,
+    "x": 89.05,
+    "y": 12.67,
     "w": 7.5,
     "h": 7.47
    }
   },
   {
-   "img": "d17.webp",
+   "img": "d15.webp",
    "texto": "Reto 3: Evento adverso HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO Un falso negativo que llegó al paciente por el desempeño del reactivo es:",
    "juego": "reto",
    "formas": [
@@ -3052,8 +1855,8 @@
     },
     {
      "n": "Op_A_no",
-     "x": 9.38,
-     "y": 39.33,
+     "x": 19.3,
+     "y": 38.42,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3083,8 +1886,8 @@
     },
     {
      "n": "Op_A_c",
-     "x": 10.12,
-     "y": 40.4,
+     "x": 20.05,
+     "y": 39.48,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3144,8 +1947,8 @@
     },
     {
      "n": "Op_B_ok",
-     "x": 9.38,
-     "y": 49.73,
+     "x": 19.3,
+     "y": 48.82,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3175,8 +1978,8 @@
     },
     {
      "n": "Op_B_c",
-     "x": 10.12,
-     "y": 50.8,
+     "x": 20.05,
+     "y": 49.88,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3236,8 +2039,8 @@
     },
     {
      "n": "Op_C_no",
-     "x": 9.38,
-     "y": 60.13,
+     "x": 19.3,
+     "y": 59.22,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3267,8 +2070,8 @@
     },
     {
      "n": "Op_C_c",
-     "x": 10.12,
-     "y": 61.2,
+     "x": 20.05,
+     "y": 60.28,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3328,8 +2131,8 @@
     },
     {
      "n": "Fin del tiempo",
-     "x": 74.25,
-     "y": 24.0,
+     "x": 84.18,
+     "y": 23.08,
      "w": 17.25,
      "h": 5.33,
      "g": "rect",
@@ -3360,14 +2163,14 @@
    ],
    "cronometro": {
     "segundos": 30,
-    "x": 79.12,
-    "y": 12.93,
+    "x": 89.05,
+    "y": 12.02,
     "w": 7.5,
     "h": 7.47
    }
   },
   {
-   "img": "d18.webp",
+   "img": "d16.webp",
    "texto": "Reto 4: Pruebas POCT HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Qué es una prueba POCT?",
    "juego": "reto",
    "formas": [
@@ -3449,8 +2252,8 @@
     },
     {
      "n": "Op_A_no",
-     "x": 9.38,
-     "y": 39.33,
+     "x": 20.38,
+     "y": 36.46,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3480,8 +2283,8 @@
     },
     {
      "n": "Op_A_c",
-     "x": 10.12,
-     "y": 40.4,
+     "x": 21.12,
+     "y": 37.52,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3541,8 +2344,8 @@
     },
     {
      "n": "Op_B_no",
-     "x": 9.38,
-     "y": 49.73,
+     "x": 20.38,
+     "y": 46.86,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3572,8 +2375,8 @@
     },
     {
      "n": "Op_B_c",
-     "x": 10.12,
-     "y": 50.8,
+     "x": 21.12,
+     "y": 47.92,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3633,8 +2436,8 @@
     },
     {
      "n": "Op_C_ok",
-     "x": 9.38,
-     "y": 60.13,
+     "x": 20.38,
+     "y": 57.26,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3664,8 +2467,8 @@
     },
     {
      "n": "Op_C_c",
-     "x": 10.12,
-     "y": 61.2,
+     "x": 21.12,
+     "y": 58.32,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3725,8 +2528,8 @@
     },
     {
      "n": "Fin del tiempo",
-     "x": 74.25,
-     "y": 24.0,
+     "x": 85.25,
+     "y": 21.12,
      "w": 17.25,
      "h": 5.33,
      "g": "rect",
@@ -3757,14 +2560,14 @@
    ],
    "cronometro": {
     "segundos": 30,
-    "x": 79.12,
-    "y": 12.93,
+    "x": 90.12,
+    "y": 10.06,
     "w": 7.5,
     "h": 7.47
    }
   },
   {
-   "img": "d19.webp",
+   "img": "d17.webp",
    "texto": "Reto 5: Seguimiento HAZ CLIC EN LA RESPUESTA CORRECTA · SOLO EL PRIMER INTENTO SUMA PUNTO ¿Con qué herramienta evalúa el laboratorio la adherencia en las pruebas POCT?",
    "juego": "reto",
    "formas": [
@@ -3846,8 +2649,8 @@
     },
     {
      "n": "Op_A_no",
-     "x": 9.38,
-     "y": 39.33,
+     "x": 19.23,
+     "y": 39.07,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3877,8 +2680,8 @@
     },
     {
      "n": "Op_A_c",
-     "x": 10.12,
-     "y": 40.4,
+     "x": 19.98,
+     "y": 40.14,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -3938,8 +2741,8 @@
     },
     {
      "n": "Op_B_ok",
-     "x": 9.38,
-     "y": 49.73,
+     "x": 19.23,
+     "y": 49.47,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -3969,8 +2772,8 @@
     },
     {
      "n": "Op_B_c",
-     "x": 10.12,
-     "y": 50.8,
+     "x": 19.98,
+     "y": 50.54,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -4030,8 +2833,8 @@
     },
     {
      "n": "Op_C_no",
-     "x": 9.38,
-     "y": 60.13,
+     "x": 19.23,
+     "y": 59.87,
      "w": 75.0,
      "h": 8.53,
      "g": "roundRect",
@@ -4061,8 +2864,8 @@
     },
     {
      "n": "Op_C_c",
-     "x": 10.12,
-     "y": 61.2,
+     "x": 19.98,
+     "y": 60.94,
      "w": 3.6,
      "h": 6.4,
      "g": "ellipse",
@@ -4122,8 +2925,8 @@
     },
     {
      "n": "Fin del tiempo",
-     "x": 74.25,
-     "y": 24.0,
+     "x": 84.1,
+     "y": 23.74,
      "w": 17.25,
      "h": 5.33,
      "g": "rect",
@@ -4154,14 +2957,14 @@
    ],
    "cronometro": {
     "segundos": 30,
-    "x": 79.12,
-    "y": 12.93,
+    "x": 88.98,
+    "y": 12.67,
     "w": 7.5,
     "h": 7.47
    }
   },
   {
-   "img": "d20.webp",
+   "img": "d18.webp",
    "texto": "Cierre: reactivos seguros, resultados confiables RECUERDA UN RESULTADO CONFIABLE PROTEGE AL PACIENTE. Vigila la calidad de los reactivos, usa bien las pruebas POCT y reporta oportunamente. Todos los colaboradores Almacenan bien, usan correctamente, registran y notifican valores críticos. Ante un efecto indeseado Evento adverso: reporte inmediato. Incidente: reporte trimestral. ↺ Reiniciar todo",
    "juego": "cierre",
    "formas": [
