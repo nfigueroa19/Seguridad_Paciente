@@ -20,19 +20,21 @@
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./juegos/sbar/sbar.css?v=1">
 <link rel="stylesheet" href="./juegos/broncoaspiracion/broncoaspiracion.css?v=1">
+<link rel="stylesheet" href="./juegos/no-me-caigo/no-me-caigo.css?v=1">
 <link rel="stylesheet" href="./detecta/detecta.css?v=2">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=conoce3" defer></script>
 <script src="./sesion.js?v=sinclave" defer></script>
-<script src="./progreso.js?v=bronco1" defer></script>
+<script src="./progreso.js?v=nmc1" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
 <script src="./juegos/sbar/sbar.js?v=2" defer></script>
 <script src="./juegos/broncoaspiracion/broncoaspiracion.js?v=1" defer></script>
+<script src="./juegos/no-me-caigo/no-me-caigo.js?v=1" defer></script>
 <script src="./detecta/detecta.js?v=2" defer></script>
 </head>
 <body>
@@ -253,12 +255,27 @@
                 <button class="btn btn-acento" type="button" data-action="abrir-broncoaspiracion">▶ Jugar</button>
               </div>
             </article>
+            <article class="game-card">
+              <img class="game-card-cover" src="./juegos/no-me-caigo/img/escena-habitacion.webp" alt="Habitación de hospitalización con cama, suero y ventana: Misión ¡No me caigo!" width="1120" height="630" loading="lazy">
+              <div class="game-card-body">
+                <span class="game-card-tag">Prevención de caídas</span>
+                <h3>Misión ¡No me caigo!</h3>
+                <p>Recorre la habitación, el pasillo y el baño y encuentra en 6 niveles las medidas que previenen caídas. Tienes 3 vidas en total.</p>
+                <ul class="game-card-meta">
+                  <li>🧩 6 niveles</li>
+                  <li>❤️ 3 vidas</li>
+                  <li>🔊 Con voz</li>
+                </ul>
+                <button class="btn btn-acento" type="button" data-action="abrir-no-me-caigo">▶ Jugar</button>
+              </div>
+            </article>
           </div>
         </div>
 
         <div class="nz" id="neumonia-cero" aria-label="Juego Neumonía Cero" role="region" hidden></div>
         <div class="sb" id="sbar-challenge" aria-label="Juego SBAR Challenge" role="region" hidden></div>
         <div class="br" id="broncoaspiracion" aria-label="Juego Alerta, se puede broncoaspirar" role="region" hidden></div>
+        <div class="nc" id="no-me-caigo" aria-label="Juego Misión ¡No me caigo!" role="region" hidden></div>
       </section>
 
       <!-- ---------- Detecta ---------- -->

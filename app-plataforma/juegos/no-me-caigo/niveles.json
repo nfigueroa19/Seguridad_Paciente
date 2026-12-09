@@ -1,0 +1,349 @@
+{
+ "escenas": {
+  "habitacion": "Habitación de hospitalización",
+  "pasillo": "Pasillo del hospital",
+  "bano": "Baño de la habitación"
+ },
+ "niveles": [
+  {
+   "escena": "habitacion",
+   "icono": "🔍",
+   "titulo": "La habitación",
+   "instruccion": "Encuentra los 3 elementos que previenen caídas en la habitación",
+   "voz": "Nivel 1. Encuentra los 3 elementos que previenen caídas en la habitación.",
+   "items": [
+    {
+     "id": "barandas",
+     "nombre": "Barandas Elevadas",
+     "img": "barandas",
+     "segura": true,
+     "voz": "Correcto. Las barandas elevadas evitan caídas de la cama."
+    },
+    {
+     "id": "calzado",
+     "nombre": "Calzado Antideslizante",
+     "img": "calzado-seguro",
+     "segura": true,
+     "voz": "Correcto. El calzado cerrado y antideslizante te da firmeza al caminar."
+    },
+    {
+     "id": "timbre",
+     "nombre": "Timbre de Llamado",
+     "img": "timbre",
+     "segura": true,
+     "voz": "Correcto. Usa el timbre para pedir ayuda antes de levantarte solo."
+    },
+    {
+     "id": "cable",
+     "nombre": "Cable Suelto",
+     "img": "cable",
+     "segura": false,
+     "voz": "¡Cuidado! Un cable suelto en el piso es un riesgo de tropiezo."
+    },
+    {
+     "id": "chanclas",
+     "nombre": "Chanclas Sueltas",
+     "img": "chanclas",
+     "segura": false,
+     "voz": "¡Atención! Las chanclas sueltas o lisas pueden hacerte resbalar."
+    },
+    {
+     "id": "mesa",
+     "nombre": "Mesa Mal Ubicada",
+     "img": "mesa",
+     "segura": false,
+     "voz": "¡Cuidado! Una mesa auxiliar obstruyendo el paso puede hacerte tropezar."
+    }
+   ]
+  },
+  {
+   "escena": "pasillo",
+   "icono": "🦯",
+   "titulo": "El pasillo",
+   "instruccion": "Selecciona los 3 apoyos SEGUROS para movilizarte por el pasillo",
+   "voz": "Nivel 2. Selecciona los 3 apoyos seguros para movilizarte por el pasillo.",
+   "items": [
+    {
+     "id": "caminador",
+     "nombre": "Caminador",
+     "img": "caminador",
+     "segura": true,
+     "voz": "Excelente, el caminador te brinda estabilidad al desplazarte."
+    },
+    {
+     "id": "baston",
+     "nombre": "Bastón Firme",
+     "img": "baston",
+     "segura": true,
+     "voz": "Muy bien, el bastón apoya tus pasos de forma segura."
+    },
+    {
+     "id": "silla",
+     "nombre": "Silla de Ruedas",
+     "img": "silla-ruedas",
+     "segura": true,
+     "voz": "Correcto, si lo necesitas, usa la silla de ruedas con ayuda del personal."
+    },
+    {
+     "id": "piso_mojado",
+     "nombre": "Piso Mojado sin Señal",
+     "img": "piso-mojado",
+     "segura": false,
+     "voz": "Peligro, un piso mojado sin señalizar es una causa frecuente de caídas."
+    },
+    {
+     "id": "cable",
+     "nombre": "Cables en el Piso",
+     "img": "cable",
+     "segura": false,
+     "voz": "Peligro, evita zonas con obstáculos o cables sueltos en el pasillo."
+    },
+    {
+     "id": "chanclas",
+     "nombre": "Caminar con Chanclas",
+     "img": "chanclas",
+     "segura": false,
+     "voz": "Peligro, las chanclas no sostienen bien el pie al caminar."
+    }
+   ]
+  },
+  {
+   "escena": "bano",
+   "icono": "🚿",
+   "titulo": "El baño",
+   "instruccion": "Encuentra los 3 elementos que hacen seguro el baño",
+   "voz": "Nivel 3. Encuentra los 3 elementos que hacen seguro el baño.",
+   "items": [
+    {
+     "id": "barandas",
+     "nombre": "Barras de Apoyo",
+     "img": "barandas",
+     "segura": true,
+     "voz": "Correcto, sujétate siempre de las barras de apoyo en el baño."
+    },
+    {
+     "id": "calzado",
+     "nombre": "Calzado Antideslizante",
+     "img": "calzado-seguro",
+     "segura": true,
+     "voz": "Muy bien, usa calzado adecuado también dentro del baño."
+    },
+    {
+     "id": "timbre",
+     "nombre": "Timbre de Emergencia",
+     "img": "timbre",
+     "segura": true,
+     "voz": "Correcto, usa el timbre de emergencia si necesitas ayuda en el baño."
+    },
+    {
+     "id": "piso_mojado",
+     "nombre": "Piso Mojado",
+     "img": "piso-mojado",
+     "segura": false,
+     "voz": "Cuidado, el piso mojado del baño es una de las principales causas de caída."
+    },
+    {
+     "id": "medias",
+     "nombre": "Solo con Medias",
+     "img": "medias",
+     "segura": false,
+     "voz": "Incorrecto, caminar solo con medias sobre piso húmedo aumenta el riesgo de resbalar."
+    },
+    {
+     "id": "chanclas",
+     "nombre": "Calzado Inseguro",
+     "img": "chanclas",
+     "segura": false,
+     "voz": "¡Incorrecto! El calzado liso resbala fácilmente en pisos húmedos."
+    }
+   ]
+  },
+  {
+   "escena": "habitacion",
+   "icono": "🧸",
+   "titulo": "Niños hospitalizados",
+   "instruccion": "Encuentra los 3 elementos que previenen caídas en niños hospitalizados",
+   "voz": "Nivel 4. Encuentra los 3 elementos que previenen caídas en niños hospitalizados.",
+   "items": [
+    {
+     "id": "cuna_barandas",
+     "nombre": "Barandas Arriba",
+     "img": "nino-barandas-arriba",
+     "segura": true,
+     "voz": "Correcto, la cuna o cama con barandas aseguradas evita que el niño se caiga."
+    },
+    {
+     "id": "calzado",
+     "nombre": "Calzado Antideslizante",
+     "img": "calzado-seguro",
+     "segura": true,
+     "voz": "Muy bien, el calzado antideslizante también protege a los niños al caminar."
+    },
+    {
+     "id": "acompanante",
+     "nombre": "Acompañante Presente",
+     "img": "nino-acompanante",
+     "segura": true,
+     "voz": "Correcto, un acompañante o cuidador presente es la principal barrera de seguridad en pediatría."
+    },
+    {
+     "id": "juguetes_piso",
+     "nombre": "Juguetes en el Piso",
+     "img": "nino-juguetes-piso",
+     "segura": false,
+     "voz": "Cuidado, los juguetes regados en el piso son una causa frecuente de tropiezo en niños."
+    },
+    {
+     "id": "trepando_baranda",
+     "nombre": "Trepar la Baranda",
+     "img": "nino-trepando-baranda",
+     "segura": false,
+     "voz": "¡Peligro! Treparse por la baranda de la cama expone al niño a una caída."
+    },
+    {
+     "id": "nino_corriendo",
+     "nombre": "Niño Corriendo Solo",
+     "img": "nino-corriendo",
+     "segura": false,
+     "voz": "Cuidado, un niño corriendo sin supervisión de un adulto puede perder el equilibrio y caer."
+    }
+   ]
+  },
+  {
+   "escena": "habitacion",
+   "icono": "🤰",
+   "titulo": "Gestantes",
+   "instruccion": "Encuentra los 3 elementos que previenen caídas en gestantes",
+   "voz": "Nivel 5. Encuentra los 3 elementos que previenen caídas en gestantes.",
+   "items": [
+    {
+     "id": "calzado",
+     "nombre": "Calzado Bajo y Antideslizante",
+     "img": "gestante-calzado-seguro",
+     "segura": true,
+     "voz": "Correcto, el calzado bajo y antideslizante da mayor estabilidad durante el embarazo."
+    },
+    {
+     "id": "apoyo_personal",
+     "nombre": "Apoyo del Personal de Salud",
+     "img": "gestante-apoyo-personal",
+     "segura": true,
+     "voz": "Muy bien, pide ayuda y espera acompañamiento antes de levantarte o desplazarte."
+    },
+    {
+     "id": "levantarse_despacio",
+     "nombre": "Levantarse Despacio",
+     "img": "gestante-levantarse-despacio",
+     "segura": true,
+     "voz": "Correcto, siéntate al borde de la cama y levántate despacio para evitar mareos."
+    },
+    {
+     "id": "piso_mojado",
+     "nombre": "Piso Mojado",
+     "img": "piso-mojado",
+     "segura": false,
+     "voz": "Cuidado, el piso mojado es un riesgo aún mayor por el cambio de equilibrio en el embarazo."
+    },
+    {
+     "id": "fatiga",
+     "nombre": "Fatiga Extrema Ignorada",
+     "img": "gestante-fatiga",
+     "segura": false,
+     "voz": "¡Peligro! Ignorar el cansancio extremo puede provocar un desvanecimiento y una caída."
+    },
+    {
+     "id": "mareo",
+     "nombre": "Mareo Ignorado",
+     "img": "gestante-mareo",
+     "segura": false,
+     "voz": "¡Atención! Ignorar el mareo o la visión borrosa es una señal de alarma antes de una caída."
+    }
+   ]
+  },
+  {
+   "escena": "pasillo",
+   "icono": "🩺",
+   "titulo": "Personal de salud",
+   "instruccion": "Personal de Salud — Encuentra las 3 acciones correctas para prevenir caídas",
+   "voz": "Nivel 6, para personal de salud. Encuentra las 3 acciones correctas para prevenir caídas.",
+   "items": [
+    {
+     "id": "downton_ok",
+     "nombre": "Valorar el Riesgo con la Escala de Downton",
+     "img": "staff-downton-ok",
+     "segura": true,
+     "voz": "Correcto, valorar el riesgo con la Escala de Downton permite clasificar y actuar a tiempo."
+    },
+    {
+     "id": "educar_ok",
+     "nombre": "Educar al Paciente y la Familia",
+     "img": "staff-educar-ok",
+     "segura": true,
+     "voz": "Muy bien, educar al paciente y su familia sobre el riesgo de caídas es una barrera clave."
+    },
+    {
+     "id": "identificar_ok",
+     "nombre": "Identificar el Riesgo (Manilla y Tablero Azul)",
+     "img": "staff-identificar-ok",
+     "segura": true,
+     "voz": "Correcto, identificar visiblemente al paciente con manilla y tablero azul alerta a todo el equipo."
+    },
+    {
+     "id": "downton_no",
+     "nombre": "No Valorar el Riesgo",
+     "img": "staff-downton-no",
+     "segura": false,
+     "voz": "¡Riesgo inseguro! No valorar el riesgo con la Escala de Downton impide clasificar al paciente a tiempo."
+    },
+    {
+     "id": "educar_no",
+     "nombre": "Omitir la Educación",
+     "img": "staff-educar-no",
+     "segura": false,
+     "voz": "¡Riesgo inseguro! Omitir la educación al paciente y su familia los deja sin herramientas para prevenir una caída."
+    },
+    {
+     "id": "identificar_no",
+     "nombre": "Retirar la Manilla o no Diligenciar el Tablero",
+     "img": "staff-identificar-no",
+     "segura": false,
+     "voz": "¡Riesgo inseguro! Retirar la manilla o no diligenciar el tablero deja al paciente sin identificación visible de su riesgo."
+    }
+   ]
+  }
+ ],
+ "resumen": [
+  {
+   "img": "barandas",
+   "texto": "Mantén siempre las barandas de la cama arriba"
+  },
+  {
+   "img": "calzado-seguro",
+   "texto": "Usa calzado cerrado y antideslizante"
+  },
+  {
+   "img": "timbre",
+   "texto": "Pide ayuda con el timbre antes de levantarte"
+  },
+  {
+   "img": "caminador",
+   "texto": "Apóyate en caminador, bastón o silla de ruedas"
+  },
+  {
+   "img": "piso-mojado",
+   "texto": "Evita y señaliza los pisos mojados"
+  },
+  {
+   "img": "cable",
+   "texto": "Mantén los pisos libres de cables y objetos"
+  },
+  {
+   "img": "chanclas",
+   "texto": "Evita chanclas, medias solas o suelas lisas"
+  },
+  {
+   "img": "tablero-riesgo",
+   "texto": "Verifica que tu riesgo de caída esté identificado"
+  }
+ ]
+}

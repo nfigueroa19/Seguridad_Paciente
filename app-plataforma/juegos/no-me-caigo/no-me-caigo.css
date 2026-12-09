@@ -1,0 +1,93 @@
+/* =====================================================================
+   MISIÓN ¡NO ME CAIGO! — estilos del minijuego (sección Simula)
+   Todo acotado con el prefijo .nc-. Reutiliza los tokens de ../../styles.css y los componentes .game-card y .btn.
+   Sin reglas sobre body, *, h1 ni button.
+   ===================================================================== */
+
+#no-me-caigo{
+  scroll-margin-top:96px;
+  overflow:clip;
+  background:var(--blanco);
+  border:1px solid var(--borde); border-radius:var(--radio); box-shadow:var(--sombra);
+}
+#no-me-caigo[hidden]{display:none;}
+
+/* ---------- Barra (marco de la plataforma) ---------- */
+.nc-barra{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px;
+  padding:12px 20px; background:var(--verde-osc); color:var(--blanco);
+}
+.nc-marca{font-family:var(--fuente-titulos); font-weight:600; letter-spacing:.2px;}
+.nc-barra-acciones{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;}
+.nc-dato{font-size:.82rem; color:#CFE7DA; white-space:nowrap;}
+.nc-dato b{color:var(--blanco);}
+.nc-control{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 12px;
+  border:1px solid rgba(255,255,255,.25); border-radius:var(--radio-sm);
+  background:rgba(255,255,255,.08); color:var(--blanco); font-size:.82rem; font-weight:500; cursor:pointer;
+}
+.nc-control:hover{background:rgba(255,255,255,.16);}
+.nc-progreso{height:6px; background:var(--verde-claro);}
+.nc-progreso div{width:0; height:100%; background:var(--verde); transition:width .5s ease;}
+
+.nc-pantalla{max-width:780px; margin:0 auto; padding:20px;}
+.nc-tarjeta{
+  margin-bottom:16px; padding:20px;
+  background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio-md); box-shadow:var(--sombra);
+}
+.nc-centro{text-align:center;}
+.nc-etiqueta{display:block; margin-bottom:6px; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--verde);}
+.nc-titulo{margin:0 0 10px; font-size:clamp(1.3rem,2.6vw,1.8rem);}
+.nc-titulo:focus{outline:none;}
+.nc-tarjeta p{margin:0 0 10px; color:var(--texto-suave);}
+.nc-intro{padding:10px 14px; border-radius:var(--radio-sm); background:var(--verde-claro); color:var(--verde-osc) !important; font-size:.9rem;}
+.nc-error{padding:12px 16px; border-radius:var(--radio-sm); background:var(--naranja-claro); color:var(--naranja-texto); font-weight:600;}
+
+/* ---------- Nivel ---------- */
+.nc-escena{display:block; width:100%; max-height:300px; margin:0 auto 12px; object-fit:cover; border-radius:14px; background:var(--fondo);}
+.nc-pregunta{margin:0 0 10px; font-size:1.05rem;}
+.nc-contador{margin:0 0 10px !important; font-size:.85rem; font-weight:600;}
+.nc-items{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+.nc-item{
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; padding:10px 8px;
+  border:2px solid var(--borde); border-radius:14px; background:var(--blanco);
+  color:var(--texto); font:inherit; text-align:center; cursor:pointer; transition:border-color .15s, background .15s, transform .15s;
+}
+.nc-item img{display:block; width:100%; height:105px; object-fit:contain;}
+.nc-item span{font-weight:600; font-size:.85rem; line-height:1.25;}
+.nc-item:hover:not(:disabled){border-color:var(--verde-suave); background:var(--fondo); transform:translateY(-2px);}
+.nc-item:focus-visible{outline:3px solid var(--naranja); outline-offset:2px;}
+.nc-item:disabled{cursor:default;}
+.nc-item.is-segura{border-color:var(--verde); background:var(--verde-claro);}
+.nc-item.is-riesgo{border-color:var(--rojo); background:#FDECEC;}
+.nc-retro{margin-top:14px; padding:14px 16px; border-radius:12px; border:1.5px solid var(--verde-suave); background:var(--verde-claro);}
+.nc-retro[hidden]{display:none;}
+.nc-retro.is-error{border-color:var(--rojo); background:#FDECEC;}
+.nc-retro p{margin:6px 0 0; color:var(--texto);}
+.nc-siguiente{width:100%; margin-top:14px; padding:14px 22px;}
+.nc-siguiente[hidden]{display:none;}
+
+/* ---------- Resumen de aprendizaje ---------- */
+.nc-resumen{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;}
+.nc-resumen-item{display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 8px; border:1px solid var(--borde); border-radius:12px; border-top:4px solid var(--verde); text-align:center; font-size:.8rem; font-weight:600; line-height:1.25;}
+.nc-resumen-item img{width:56px; height:56px; object-fit:contain;}
+
+/* ---------- Resultado ---------- */
+.nc-medalla{font-size:3.4rem; line-height:1.1;}
+.nc-grande{font-family:var(--fuente-titulos); font-size:3.2rem; font-weight:700; line-height:1.1; color:var(--verde-osc);}
+.nc-estado{margin-top:12px; font-size:.82rem;}
+.nc-estado.is-ok{color:var(--verde-osc);}
+.nc-acciones{display:flex; flex-wrap:wrap; gap:10px;}
+.nc-acciones .btn{flex:1 1 200px; justify-content:center;}
+
+@media (max-width:640px){
+  .nc-resumen{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:520px){
+  .nc-items{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .nc-pantalla{padding:14px;}
+  .nc-grande{font-size:2.6rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .nc-progreso div{transition:none;}
+}

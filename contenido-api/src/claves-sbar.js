@@ -17,4 +17,13 @@ for (const banco of BANCOS) GRUPOS[`casos-${banco}`] = { max: 12, modo: 'servido
 // caída de saturación). Si se cambian los casos o sus opciones hay que cambiar esta clave.
 const BRONCO = { retos: { max: 5, modo: 'servidor', clave: { 1: 'B', 2: 'B', 3: '0|1|2', 4: 'A', 5: 'B' } } };
 
-export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO };
+// Misión ¡No me caigo! (6 niveles de 6 tarjetas, 3 seguras cada uno). Regla "errores": las claves son las 18 tarjetas seguras
+// ("<nivel>-<id>", ids de niveles.json); hay que haberlas tocado todas y cada tarjeta de riesgo distinta que se tocó resta un
+// punto (mínimo 0). Si se cambian las tarjetas seguras de niveles.json hay que cambiar esta clave.
+const SEGURAS_NO_ME_CAIGO = ['1-barandas', '1-calzado', '1-timbre', '2-caminador', '2-baston', '2-silla',
+  '3-barandas', '3-calzado', '3-timbre', '4-cuna_barandas', '4-calzado', '4-acompanante',
+  '5-calzado', '5-apoyo_personal', '5-levantarse_despacio', '6-downton_ok', '6-educar_ok', '6-identificar_ok'];
+const NO_ME_CAIGO = { mision: { max: SEGURAS_NO_ME_CAIGO.length, modo: 'servidor', regla: 'errores',
+  clave: Object.fromEntries(SEGURAS_NO_ME_CAIGO.map((k) => [k, 1])) } };
+
+export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO, 'simula:no-me-caigo': NO_ME_CAIGO };
