@@ -20,6 +20,8 @@ export function montar(ctx) {
   let hallados = new Set();
   let pistas = 0;
   let errores = 0;
+  const sinRetos = zonas.every((z) => !z.reto);
+  let primeras = {};   // primer intento de cada reto: letras elegidas (el servidor tiene la clave y califica)
   let terminado = false;
   let actual = -1;        // zona abierta en el diálogo
   let seleccion = new Set();
@@ -104,7 +106,7 @@ export function montar(ctx) {
 
   function reiniciar() {
     if (dialogo.open) dialogo.close();
-    hallados = new Set(); pistas = 0; errores = 0; terminado = false; ultimaZona = null;
+    hallados = new Set(); pistas = 0; errores = 0; primeras = {}; terminado = false; ultimaZona = null;
     foto.src = base + d.imagenes.antes.archivo;
     foto.alt = d.imagenes.antes.alt;
     q('.dt-vista').hidden = false;
@@ -152,6 +154,7 @@ export function montar(ctx) {
   function identificar(i) {
     if (hallados.has(i)) return;
     hallados.add(i);
+    if (sinRetos) primeras[i + 1] = 1;   // escenario sin retos de opciones (habitación segura): cada zona hallada es un riesgo identificado
     actualizar();
   }
 
@@ -179,6 +182,8 @@ export function montar(ctx) {
     const r = zonas[actual].reto;
     const caja = dialogo.querySelector('.dt-retro-caja');
     if (!sel.size) { caja.innerHTML = '<p>Selecciona una respuesta.</p>'; return; }
+    const num = zonas.slice(0, actual + 1).filter((x) => x.reto).length;
+    if (primeras[num] === undefined) primeras[num] = [...sel].sort((a, b) => a - b).map((j) => 'ABCDEF'[j]).join('');
     const ok = sel.size === r.correctas.length && r.correctas.every((c) => sel.has(c));
     ctx.sonar(ok);
     if (!ok) {
@@ -264,7 +269,7 @@ export function montar(ctx) {
     caja.hidden = false;
     caja.querySelector('.dt-cierre-titulo').focus({ preventScroll: true });
     caja.scrollIntoView({ block: 'nearest' });
-    ctx.completar({ total, aciertos: total, errores, pistas });
+    ctx.completar({ total, aciertos: total, errores, pistas, respuestas: primeras });
   }
 
   /* ---------- Eventos ---------- */

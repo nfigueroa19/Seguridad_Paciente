@@ -251,6 +251,14 @@
         h('h3', {}, 'Cursos asignados'),
         bloqueCursos(p, function () { pintarDetalle(m, cedula).catch(function (e) { avisar(e.message, false); }); })
       ].concat(bloqueHistorial(p) || []);
+      // Resultados en las actividades (los pinta progreso.js; solo si la persona ya tiene cuenta).
+      if (p.registrado && window.SusanaProgreso) {
+        var zonaRes = h('div', { class: 'pg-zona-admin' }, h('p', { class: 'ss-nota' }, 'Cargando resultados…'));
+        bloques.push(h('h3', {}, 'Resultados en las actividades'), zonaRes);
+        api('GET', 'admin/progreso?cedula=' + encodeURIComponent(p.cedula))
+          .then(function (r) { return window.SusanaProgreso.montar(zonaRes, r, 'Esta persona aún no ha completado actividades.'); })
+          .catch(function (e) { zonaRes.replaceChildren(h('p', { class: 'ss-nota' }, e.message)); });
+      }
       m.cuerpo.replaceChildren.apply(m.cuerpo, bloques);
     });
   }

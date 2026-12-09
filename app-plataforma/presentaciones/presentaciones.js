@@ -173,7 +173,7 @@
     datos[id].then(function (p) {
       pres = p;
       resueltas = {};
-      puntos = { retos: {} };
+      puntos = { retos: {}, resp: {} };
       hTitulo.textContent = p.titulo;
       escenario.style.setProperty('--pi-prop', p.proporcion || 16 / 9);
       if (!dlg.open) {
@@ -267,8 +267,18 @@
 
   function anunciar(t) { vivo.textContent = ''; setTimeout(function () { vivo.textContent = t; }, 30); }
 
+  // Presentaciones con el motor genérico (módulos 0 a 2): qué diapositiva es qué grupo del puntaje.
+  var GRUPO_PAREJAS = { 8: 'conceptos', 10: 'imagenes1', 11: 'imagenes2' };   // módulo 0: índices de diapositiva (9, 11 y 12)
+  function numeroReto() {   // posición de este reto entre los de la presentación (1, 2, ...)
+    return pres.diapositivas.slice(0, indice + 1).filter(function (x) {
+      return (x.elementos || []).some(function (e) { return e.tipo === 'opcion'; });
+    }).length;
+  }
+
   function montarActividad(d) {
     if (d.juego) { montarJuego(d); return; }
+    // Sin diapositiva de cierre (módulos 0 a 2): al llegar a la última, todo lo anterior ya está resuelto.
+    if (indice === pres.diapositivas.length - 1 && !pres.diapositivas.some(function (x) { return x.juego === 'cierre'; })) enviarResultados();
     var els = d.elementos || [];
     var piezas = els.filter(function (e) { return e.tipo === 'mover'; }).length;
     var colocadas = 0;
@@ -318,6 +328,8 @@
     // Comprueba la pareja. `primero` dice qué se eligió antes: eso queda elegido si se falla.
     function comprobar(e, b, i, primero) {
       var bd = botonesDestino[i];
+      var grupoPar = pres.id === 'modulo-0' ? GRUPO_PAREJAS[indice] : null;
+      if (grupoPar) registrar(grupoPar, i + 1, e.etiqueta);
       if (e.tipo === 'mover' && e.destino === i) {
         elegir(b, false); elegir(bd, false);
         bd.classList.add('pi-hecho'); bd.disabled = true;
@@ -357,6 +369,7 @@
         b.style.setProperty('--pi-color', e.color);
         posicionar(b, e);
         b.addEventListener('click', function () {
+          registrar('retos', numeroReto(), e.etiqueta.charAt(0));
           if (e.correcta) {
             b.classList.add('pi-ok'); marca(b, true);
             resolver();
@@ -463,7 +476,27 @@
   };
   var PT = 12700 / 12192000 * 100;   // un punto tipográfico en cqw (igual que PT_CQW del generador)
   var limpiezas = [];   // funciones que apagan temporizadores al salir de la diapositiva
-  var puntos = { retos: {} };   // puntaje de la presentación abierta (se reinicia al abrirla)
+  var puntos = { retos: {}, resp: {} };   // puntaje de la presentación abierta (se reinicia al abrirla)
+  // Lo que la persona eligió al primer intento, por grupo y ELEMENTO: es lo que se envía al servidor, que tiene la clave
+  // de respuestas (hoja de respuestas) y calcula el puntaje. Solo cuenta el primer intento de cada elemento.
+  function registrar(grupo, clave, valor) {
+    var o = puntos.resp[grupo] || (puntos.resp[grupo] = {});
+    if (o[String(clave)] === undefined) o[String(clave)] = valor;
+  }
+  // Puntaje de un grupo según el cliente (solo para mostrarlo; el que vale lo calcula el servidor).
+  function valorGrupo(p) {
+    return p.id === 'retos'
+      ? Object.keys(puntos.retos).filter(function (k) { return puntos.retos[k] === 1; }).length
+      : (puntos[p.id] || 0);
+  }
+  // Envía un intento por actividad (lo que no se jugó cuenta 0). Una sola vez por apertura.
+  function enviarResultados() {
+    if (!window.SusanaProgreso || puntos.enviado || !pres || !(pres.puntaje || []).length) return;
+    puntos.enviado = true;
+    window.SusanaProgreso.enviar('presentacion', pres.id, pres.puntaje.map(function (p) {
+      return { actividad: p.id, puntaje: valorGrupo(p), max: p.max, respuestas: puntos.resp[p.id] || {} };
+    }));
+  }
 
   function rgba(hex, a) {
     if (a == null || a >= 1) return hex;
@@ -558,7 +591,7 @@
       nombres(/^Zona_/).forEach(function (n) {
         clic(n, function (el) {
           if (marcadas[n] || enc >= 7) return;
-          marcadas[n] = true; el.disabled = true;
+          marcadas[n] = true; el.disabled = true; registrar('mapa', n, 1);
           var riesgo = n.charAt(5) === 'R', nombre = n.slice(n.indexOf('_', 5) + 1);
           if (riesgo) {
             fondo_(n, COLOR.rojo); enc++;
@@ -618,6 +651,7 @@
           }
           var izq = lado === 'I' ? n : sel, der = lado === 'D' ? n : sel;
           marcarSel(sel, false); sel = null;
+          registrar('une', izq.slice(6), der.slice(6));
           if (izq.slice(6) === der.slice(6)) {
             dibujar(izq, der, COLOR.verde);
             unidos[izq] = unidos[der] = true;
@@ -684,7 +718,7 @@
             return;
           }
           if (halladas[k]) return;
-          halladas[k] = true;
+          halladas[k] = true; registrar('sopa', k, palabras[k - 1]);
           ids.forEach(function (id) { celdasOk[id] = true; colorCelda(id); });
           if (F['Sopa_W_' + k]) {
             fondo_('Sopa_W_' + k, COLOR.verde);
@@ -717,7 +751,7 @@
       nombres(/^Det_[BE]/).forEach(function (n) {
         clic(n, function (el) {
           if (vistas[n] || det >= 4) return;
-          vistas[n] = true; el.disabled = true;
+          vistas[n] = true; el.disabled = true; registrar('detective', n, 1);
           var esError = n.charAt(4) === 'E';
           fondo_(n, esError ? COLOR.rojo : COLOR.verde);
           el.querySelectorAll('span').forEach(function (s) { s.style.color = '#fff'; });
@@ -747,6 +781,7 @@
       limpiezas.push(parar);
       var finalizar = function (detuvo) {
         parar(); corriendo = false; hecho = true;
+        registrar('monitor', r, detuvo && reacciono ? 'si' : 'no');
         var p = pacientes[r - 1], ok = false, msg;
         if (detuvo && reacciono) {
           ok = true; ptsM++;
@@ -802,6 +837,7 @@
         clic('Can_O_' + L, function () {
           if (act === null) return;
           var k = act, p = cd.pistas[k - 1], ok = L === p.ok;
+          registrar('candado', k, L);
           resp[k] = ok ? 1 : 0; if (ok) aciertosC++;
           act = null;
           puntos.candado = aciertosC;
@@ -905,6 +941,7 @@
           if (ubic[elegido]) return;
           [1, 2].some(function (j) { var s = F['Col_' + idx + '_s' + j]; if (s && !ocupados[s.f.n]) { slot = s; return true; } return false; });
           var nom = elegido;
+          registrar('clasifica', nom, idx);
           borde(nom, null); elegido = null;
           var centrar = function (s) {
             c.el.style.left = (s.f.x + (s.f.w - c.f.w) / 2) + '%';
@@ -952,6 +989,7 @@
       };
       var colocar = function (nom, idx) {
         var c = F[nom], slot = F['Def_' + idx + '_slot'];
+        registrar('concepto', nom, String(idx));
         soltarElegidos();
         if (!slot) return;
         c.el.style.left = (slot.f.x + (slot.f.w - c.f.w) / 2) + '%';
@@ -1014,6 +1052,7 @@
         clic(n, function (el) {
           var paso = Number(n.charAt(4)), c = F[n], slot = F['Ord_slot_' + paso];
           if (ocupadoO || c.ubicada) return;
+          registrar('orden', sigO, paso);
           if (paso === sigO) {
             if (slot) {   // se coloca en su casilla, pegada abajo (como la macro: 0,08 in sobre el borde inferior)
               el.style.left = (slot.f.x + (slot.f.w - c.f.w) / 2) + '%';
@@ -1045,7 +1084,7 @@
 
     /* --- Módulo 5, juego 2: memoria de aislamientos (4 parejas; cada error resta un punto) --- */
     else if (juego === 'memoria') {
-      var selM = null, parejasM = 0, erroresM = 0, ocupadoM = false;
+      var selM = null, parejasM = 0, erroresM = 0, ocupadoM = false, intentosM = 0;
       var cara = function (n) { return 'Mem_F_' + n.slice(6); };
       nombres(/^Mem_B_/).forEach(function (n) {
         F[n].el.setAttribute('aria-label', 'Carta tapada');
@@ -1056,6 +1095,7 @@
           if (!selM) { selM = n; return; }
           var a = selM, b = n;
           selM = null;
+          registrar('memoria', ++intentosM, [a, b]);
           if (a.charAt(6) === b.charAt(6)) {   // misma pareja (el número que sigue a Mem_B_)
             fondo_(cara(a), COLOR.palido); fondo_(cara(b), COLOR.palido);
             parejasM++;
@@ -1087,6 +1127,7 @@
         clic(par[0], function () {
           if (ocupadoT || im > sitM.length) return;
           var s = sitM[im - 1], ok = par[1] === s.agua;
+          registrar('metodo', im, par[1] ? 'agua' : 'alcohol');
           if (ok) ptsT++;
           var msg = (ok ? '¡Correcto! ' : 'Incorrecto. ') + s.exp;
           fondo_('Met_Retro', ok ? COLOR.verde : COLOR.rojo); texto('Met_Retro', msg); ver('Met_Retro', true);
@@ -1145,6 +1186,7 @@
           }
           var todoBien = eqI[rI - 1].h.every(function (x) { return x[0] === 1; });
           var usar = n === 'Insp_Usar', ok = usar === todoBien, msg;
+          registrar('inspector', rI, usar ? 'A' : 'B');
           if (ok) ptsI++;
           hechoI = true;
           if (ok && usar) msg = '¡Correcto! Todo está en buen estado: el equipo se puede usar.';
@@ -1187,6 +1229,7 @@
         clic(n, function (el) {
           if (!actB || ocupadoB || marcadasB[n]) return;
           var k = Number(n.charAt(4));
+          registrar('bingo', actB, k);
           if (k === actB) {
             marcadasB[n] = true; fondo_(n, COLOR.verde); tinta(n, '#fff');
             if (!falloB) ptsB++;
@@ -1233,6 +1276,7 @@
           if (!actT) return;
           var n = actT, c = n.charAt(4), v = Number(n.charAt(6)), q = casT[c + v], ok = L === q.ok;
           actT = ''; nT++;
+          registrar('tablero', (Number(c) - 1) * 3 + v, L);
           fondo_('Tab_O_' + q.ok, COLOR.palido);
           var msg;
           if (ok) {
@@ -1268,6 +1312,7 @@
         clic('Man_' + L, function () {
           if (ocupadoMa || iM > ronM.length) return;
           var o = ronM[iM - 1], ok = L === o.ok;
+          registrar('manillas', iM, L);
           if (ok) ptsMa++;
           fondo_('Man_' + o.ok, COLOR.palido);
           if (!ok) fondo_('Man_' + L, COLOR.rosaOpc);
@@ -1332,6 +1377,7 @@
         clic('Rul_O_' + L, function () {
           if (!actR) return;
           var k = actR, q = preR[k - 1], ok = L === q.ok;
+          registrar('ruleta', k, L);
           if (ok) ptsR++;
           nR++; actR = 0;
           fondo_('Rul_O_' + q.ok, COLOR.palido);
@@ -1380,6 +1426,7 @@
           txtA += letra; usadaA[k] = true;
           fondo_('Ana_T_' + k, '#C8C8C8');
           if (txtA.length < w.length) return;
+          registrar('letras', iA, txtA);
           var i, msg;
           if (txtA === w) {
             for (i = 0; i < w.length; i++) fondo_('Ana_S_' + i, COLOR.palido);
@@ -1410,6 +1457,7 @@
         clic(n, function (el) {
           var k = Number(n.slice(4));
           if (domOcupado || domPuesta[k]) return;
+          registrar('domino', domSig, k);
           var msg;
           if (k === domSig) {   // macro JugarFicha: acierto
             var casilla = F['Dom_slot_' + k];
@@ -1472,12 +1520,14 @@
           if (calOcupado || calI > calCasos.length) return;
           var c = calCasos[calI - 1], dia = Number(n.slice(4));
           var ok = c.t === 'EA' && dia >= c.i && dia <= c.f;
+          registrar('calendario', calI, dia);
           if (!ok) fondo_(n, COLOR.rosaOpc);
           calEvaluar(ok);
         });
       });
       clic('Cal_Trim', function () {
         if (calOcupado || calI > calCasos.length) return;
+        registrar('calendario', calI, 'trimestral');
         calEvaluar(calCasos[calI - 1].t === 'INC');
       });
     }
@@ -1517,6 +1567,7 @@
           anunciar(msg);
           return;
         }
+        registrar('poct', pocI, [1, 2, 3, 4, 5, 6].filter(function (k) { return pocSel[k]; }).map(String));
         if (ok) pocPts++;
         msg = (ok ? '¡Correcto! ' : 'Verde: correcto; rojo: sobra; naranja: faltó. ') + q.e;
         if (pocI >= pocPre.length) { msg += '  Puntaje: ' + pocPts + ' de ' + pocPre.length + '.'; guardar('poct', pocPts); }
@@ -1550,6 +1601,7 @@
         filas[m[1]] = true;
         clic(n, function (el) {
           var correcta = m[3] === 'ok';
+          registrar('vf', m[1], m[2]);
           if (respVF[m[1]] === undefined) respVF[m[1]] = correcta ? 1 : 0;
           fondo_(n, correcta ? COLOR.verde : COLOR.rojo); tinta(n, '#fff');
           anunciar(correcta ? '¡Correcto!' : 'Incorrecto.');
@@ -1575,7 +1627,7 @@
       nombres(/^Caz_[RS]_\d$/).forEach(function (n) {
         clic(n, function (el) {
           if (marcadasC[n]) return;
-          marcadasC[n] = true; el.disabled = true;
+          marcadasC[n] = true; el.disabled = true; registrar('caza', n, 1);
           var riesgo = n.charAt(4) === 'R';
           fondo_(n, riesgo ? COLOR.rojo : COLOR.verde); tinta(n, '#fff');
           el.classList.add(riesgo ? 'pi-ok' : 'pi-mal');
@@ -1612,6 +1664,9 @@
           var w = ah.palabras[iw - 1].p, letra = textoPlano(F[n].f);
           if (usadas.indexOf(letra) >= 0) return;
           usadas += letra; el.disabled = true;
+          // Se envían las letras en el orden probado de cada palabra (solo hasta terminarla la primera vez); el servidor repite la partida
+          var rA = puntos.resp.ahorcado || (puntos.resp.ahorcado = {}), cerr = puntos.ahorCerradas || (puntos.ahorCerradas = {});
+          if (!cerr[iw]) rA[iw] = usadas;
           var esta = w.indexOf(letra) >= 0;
           fondo_(n, esta ? COLOR.verde : COLOR.rojo); tinta(n, '#fff');
           if (!esta) errA++;
@@ -1627,6 +1682,7 @@
             fondo_('Ahc_Retro', COLOR.rojo);
           }
           if (finA) {
+            cerr[iw] = true;
             var ultima = iw >= ah.palabras.length;
             msg += ultima ? '   ·   Adivinaste ' + okA + ' de ' + ah.palabras.length + ' palabras' : '   ·   Pasa a la siguiente palabra';
             texto('Ahc_Retro', msg); ver('Ahc_Retro', true);
@@ -1657,6 +1713,7 @@
         clic('Caso_' + L, function () {
           if (ocupadoK || ic > pasos.length) return;
           var p = pasos[ic - 1], ok = L === p.ok;
+          registrar('caso', ic, L);
           if (ok) ptsK++;
           ocupadoK = true; activo('Caso_A', false); activo('Caso_B', false);
           fondo_('Caso_' + L, ok ? COLOR.palido : COLOR.rosa);
@@ -1701,6 +1758,7 @@
         clic('Buz_' + k, function () {
           if (ocupadoB || ib > bz.situaciones.length) return;
           var s = bz.situaciones[ib - 1], ok = k === s.ok, c = F.Buz_Tarjeta, b = F['Buz_' + k];
+          registrar('buzones', ib, k);
           if (ok) ptsB++;
           ocupadoB = true;
           if (c) {   // la tarjeta «entra» al buzón elegido
@@ -1756,6 +1814,7 @@
         var pts = 0;
         for (var g = 1; g <= campos; g++) {
           var buena = buenas.charAt(g - 1), el_ = elegidas[g];
+          registrar('reporte', g, el_);
           if (el_ === buena) pts++;
           fondo_('Rep_' + g + '_' + buena, COLOR.palido); tinta('Rep_' + g + '_' + buena, '#203728');
           if (el_ !== buena) { fondo_('Rep_' + g + '_' + el_, COLOR.rosaOpc); tinta('Rep_' + g + '_' + el_, '#203728'); }
@@ -1782,6 +1841,7 @@
         clic('Chat_' + L, function () {
           if (ocupadoC || ip > pc.length) return;
           var p = pc[ip - 1], ok = L === p.ok;
+          registrar('chat', ip, L);
           if (ok) ptsC++;
           ocupadoC = true; activo('Chat_A', false); activo('Chat_B', false);
           fondo_('Chat_' + L, ok ? COLOR.palido : COLOR.rosaOpc);
@@ -1819,6 +1879,7 @@
         var elegir = function () {
           if (acerto) return;
           if (puntos.retos[numReto] === undefined) puntos.retos[numReto] = correcta ? 1 : 0;   // solo el primer intento suma
+          registrar('retos', numReto, L);
           ver('Ic_' + L, true);
           if (correcta) {
             acerto = true;
@@ -1839,12 +1900,13 @@
 
     /* --- Cierre con el puntaje --- */
     else if (juego === 'cierre') {
+      var valorDe = valorGrupo;
+      // Al llegar a la diapositiva de cierre se guarda un intento por actividad.
+      enviarResultados();
       clic('Boton_Puntaje', function () {
         var suma = 0, max = 0;
         var partes = (pres.puntaje || []).map(function (p) {
-          var v = p.id === 'retos'
-            ? Object.keys(puntos.retos).filter(function (k) { return puntos.retos[k] === 1; }).length
-            : (puntos[p.id] || 0);
+          var v = valorDe(p);
           suma += v; max += p.max;
           return p.nombre + ': ' + v + '/' + p.max;
         });

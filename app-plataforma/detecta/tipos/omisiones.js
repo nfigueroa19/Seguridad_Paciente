@@ -14,6 +14,7 @@ export function montar(ctx) {
   const hayVoz = 'speechSynthesis' in window;
 
   let hallados = new Set();
+  let marcadas = new Set();   // tarjetas que la persona marcó (acertadas o no); el servidor tiene la clave y califica
   let activa = -1;     // narración que está sonando
 
   /* ---------- Marco ---------- */
@@ -94,13 +95,17 @@ export function montar(ctx) {
     const mostrar = hallados.size === total;
     const yaVisible = !cierreSec.hidden;
     cierreSec.hidden = !mostrar;
-    if (mostrar && !yaVisible) ctx.completar({ total, aciertos: total, errores });
+    if (mostrar && !yaVisible) {
+      const respuestas = {};
+      d.tarjetas.forEach((_, i) => { respuestas[i + 1] = marcadas.has(i) ? 'si' : 'no'; });
+      ctx.completar({ total, aciertos: total, errores, respuestas });
+    }
   }
   let errores = 0;
 
   function tarjeta(i, boton) {
     const x = d.tarjetas[i];
-    if (!hallados.has(i)) { ctx.sonar(x.omision); if (!x.omision) errores++; }
+    if (!hallados.has(i)) { ctx.sonar(x.omision); if (!x.omision) errores++; marcadas.add(i); }
     mensaje((x.omision ? t.omision : t.revisa) + ' ' + x.retro);
     if (x.omision) {
       hallados.add(i);
@@ -111,7 +116,7 @@ export function montar(ctx) {
   }
 
   function reiniciar() {
-    hallados = new Set(); errores = 0;
+    hallados = new Set(); marcadas = new Set(); errores = 0;
     cuerpo.querySelectorAll('.dt-tarjeta').forEach((b) => { b.classList.remove('dt-hecha'); b.setAttribute('aria-pressed', 'false'); });
     mensaje(t.inicial);
     detenerVoz();

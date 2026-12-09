@@ -152,7 +152,9 @@
     musicaActiva: true, // altavoz de las diapositivas (como el icono de audio del PPTX)
     musica: null,       // pista de música que corresponde a la pantalla actual
     opciones: [],       // opciones del reto actual, ya barajadas
-    elegidos: 0
+    elegidos: 0,
+    picks: [],          // lo elegido en el reto actual, en orden (se envía al servidor, que tiene la clave)
+    respuestas: {}      // reto (1..9) -> lo elegido al primer intento
   };
   const sonidos = {};
   let pantalla = null;
@@ -380,6 +382,7 @@
     const r = reto();
     estado.resuelto = false;
     estado.elegidos = 0;
+    estado.picks = [];
     estado.opciones = barajar(r.tipo === 'kit' ? r.elementos : r.opciones);
 
     let cuerpo;
@@ -431,6 +434,7 @@
     estado.resuelto = true;
     detenerTemporizador();
     if (!estado.fallo) estado.aciertos += 1;
+    estado.respuestas[estado.indice + 1] = reto().elementos ? estado.picks.slice() : estado.picks[0];
     const siguiente = pantalla.querySelector('[data-nz="siguiente"]');
     siguiente.disabled = false;
     siguiente.focus();
@@ -439,6 +443,7 @@
   function responder(boton) {
     if (estado.resuelto) return;
     const opcion = estado.opciones[Number(boton.dataset.i)];
+    estado.picks.push(opcion.texto);
     if (opcion.correcta) {
       boton.classList.add('is-correcta');
       pantalla.querySelectorAll('.nz-opcion').forEach((b) => { b.disabled = true; });
@@ -459,6 +464,7 @@
     const elemento = estado.opciones[Number(boton.dataset.i)];
     const objetivo = reto().elementos.filter((e) => e.correcta).length;
     boton.disabled = true;
+    estado.picks.push(elemento.texto);
 
     if (!elemento.correcta) {
       boton.classList.add('is-incorrecta');
@@ -497,6 +503,9 @@
 
   function mostrarFinal() {
     ponerMusica(null);
+    if (window.SusanaProgreso) {   // registro del resultado por persona (progreso.js)
+      window.SusanaProgreso.enviar('simula', 'neumonia-cero', [{ actividad: 'retos', puntaje: estado.aciertos, max: RETOS.length, respuestas: estado.respuestas }]);
+    }
     pintar('final', `
       ${escena('mision-cumplida', '¡Misión cumplida!', TEXTO_FINAL,
         botonPpt('VOLVER AL INICIO', 'inicio', posicion(1038225, 5943600, 2231227, 371474)))}
@@ -510,6 +519,7 @@
   function comenzarMision() {
     estado.indice = 0;
     estado.aciertos = 0;
+    estado.respuestas = {};
     estado.fallo = false;
     mostrarReto();
   }

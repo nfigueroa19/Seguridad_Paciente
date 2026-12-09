@@ -1,6 +1,7 @@
 {
  "id": "modulo-1",
  "titulo": "Identificación correcta del paciente",
+ "puntaje": [{"id": "retos", "nombre": "Retos", "max": 5}],
  "proporcion": 1.7778,
  "diapositivas": [
   {

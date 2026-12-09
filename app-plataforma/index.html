@@ -13,16 +13,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./vendor/plyr/plyr.css">
 <link rel="stylesheet" href="./splash.css?v=logos2">
-<link rel="stylesheet" href="./styles.css?v=conoce3">
+<link rel="stylesheet" href="./styles.css?v=inicio1">
 <link rel="stylesheet" href="./sesion.css">
 <link rel="stylesheet" href="./visor.css">
+<link rel="stylesheet" href="./progreso.css?v=2">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./detecta/detecta.css?v=2">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=conoce3" defer></script>
-<script src="./sesion.js?v=asig2" defer></script>
+<script src="./sesion.js?v=asig3" defer></script>
+<script src="./progreso.js?v=inicio1" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
@@ -84,8 +86,8 @@
         <a href="#perfil"><span data-texto="barra.perfil.icono" class="nav-icon" aria-hidden="true">👤</span><span data-texto="barra.perfil.nombre" data-vista="perfil">Perfil</span></a>
       </div>
 
-      <p data-texto="barra.grupo3" class="sidebar-label">Administración</p>
-      <div class="sidebar-nav">
+      <p data-texto="barra.grupo3" class="sidebar-label" id="barra-admin-titulo" hidden>Administración</p>
+      <div class="sidebar-nav" id="barra-admin" hidden>
         <a href="#admin"><span data-texto="barra.admin.icono" class="nav-icon" aria-hidden="true">🛠️</span><span data-texto="barra.admin.nombre" data-vista="admin">Panel Admin</span></a>
       </div>
     </nav>
@@ -93,13 +95,11 @@
     <div class="sidebar-progress">
       <div class="sidebar-progress-head"><b data-texto="barra.progreso.titulo">Tu progreso</b><b>0%</b></div>
       <div class="progress" role="progressbar" aria-label="Progreso del curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
-      <p data-texto="barra.progreso.texto">Tu avance en el curso aparecerá aquí.</p>
+      <p data-texto="barra.progreso.texto">Tu avance general aparecerá aquí.</p>
     </div>
 
     <div class="sidebar-bottom">
       <img class="sidebar-bottom-logo" src="./assets/logo/hslv-horizontal-blanco.webp" alt="Hospital Susana López de Valencia E.S.E." width="900" height="224">
-      <span data-texto="barra.acceso">🔒 Acceso privado</span>
-      <p data-texto="barra.institucion">Hospital Susana López de Valencia E.S.E.</p>
     </div>
   </aside>
   <div class="sidebar-backdrop" data-action="close-menu" aria-hidden="true"></div>
@@ -131,19 +131,20 @@
           </div>
         </div>
 
-        <div class="stats">
-          <div class="stat"><span class="stat-icon" aria-hidden="true">📖</span><div><span data-texto="inicio.indicador1">Curso</span><b>—</b></div></div>
-          <div class="stat"><span class="stat-icon" aria-hidden="true">🎮</span><div><span data-texto="inicio.indicador2">Juegos jugados</span><b>—</b></div></div>
-          <div class="stat"><span class="stat-icon" aria-hidden="true">🎯</span><div><span data-texto="inicio.indicador3">Necesidades de refuerzo</span><b>—</b></div></div>
+        <div class="stats" id="inicio-stats">
+          <div class="stat"><span class="stat-icon" aria-hidden="true">✅</span><div><span data-texto="inicio.indicador1">Cursos aprobados</span><b data-stat="aprobados">—</b><small class="stat-nota" data-stat-nota="aprobados"></small></div></div>
+          <div class="stat"><span class="stat-icon" aria-hidden="true">⏳</span><div><span data-texto="inicio.indicador2">Cursos pendientes</span><b data-stat="pendientes">—</b><small class="stat-nota" data-stat-nota="pendientes"></small></div></div>
+          <div class="stat"><span class="stat-icon" aria-hidden="true">🎯</span><div><span data-texto="inicio.indicador3">Por reforzar</span><b data-stat="reforzar">—</b><small class="stat-nota" data-stat-nota="reforzar"></small></div></div>
+          <div class="stat"><span class="stat-icon" aria-hidden="true">🕑</span><div><span data-texto="inicio.indicador4">Última actividad</span><b data-stat="ultima">—</b><small class="stat-nota" data-stat-nota="ultima"></small></div></div>
         </div>
 
-        <div class="resume">
+        <div class="resume" id="inicio-banner">
           <span class="resume-icon" aria-hidden="true">📖</span>
           <div>
-            <h2 data-texto="inicio.banner.titulo">Comienza por el Curso de Seguridad del Paciente</h2>
-            <p data-texto="inicio.banner.texto">Antes de jugar y practicar, completa el curso introductorio.</p>
+            <h2 data-texto="inicio.banner.titulo" id="inicio-banner-titulo">Comienza por el Curso de Seguridad del Paciente</h2>
+            <p data-texto="inicio.banner.texto" id="inicio-banner-texto">Antes de jugar y practicar, completa el curso introductorio.</p>
           </div>
-          <a data-texto="inicio.banner.boton" class="btn btn-acento" href="#curso">Ir al curso</a>
+          <a data-texto="inicio.banner.boton" id="inicio-banner-boton" class="btn btn-acento" href="#curso">Ir al curso</a>
         </div>
 
         <h2 data-texto="inicio.explora" class="section-title">Explora la plataforma</h2>
@@ -300,11 +301,11 @@
           <h1 data-texto="perfil.titulo">👤 Mi perfil</h1>
         </div></div>
         <div class="cards" data-zona="perfil"></div>
-        <div class="panel empty-state" data-vacio="perfil">
-          <div class="empty-state-icon" aria-hidden="true">🚧</div>
-          <h2 data-texto="perfil.aviso.titulo">Sección en maquetación</h2>
-          <p data-texto="perfil.aviso.texto">El contenido de esta sección se integrará en una fase posterior.</p>
-        </div>
+        <section class="panel pg-zona" aria-labelledby="mi-progreso-t">
+          <h2 id="mi-progreso-t">📊 Mi progreso</h2>
+          <p class="sub">Tus resultados en las actividades de Aprende, Detecta y Simula. Se cuenta tu mejor intento; abre cada tarjeta para ver el detalle.</p>
+          <div id="mi-progreso"></div>
+        </section>
       </section>
 
       <!-- ---------- Panel Admin ---------- -->

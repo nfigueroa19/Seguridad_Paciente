@@ -1,0 +1,34 @@
+/* Pantalla de resultados por persona (progreso.js). Prefijo .pg- para no chocar con otras hojas. */
+.pg-zona{margin-top:20px}
+.pg-zona h2{margin:0 0 4px;font-size:1.15rem}
+.pg-zona>.sub{margin:0 0 16px;color:var(--texto-suave)}
+.pg-vacio{margin:0;padding:18px;background:var(--verde-claro);border-radius:var(--radio-md);color:var(--texto-suave)}
+.pg-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.pg-tarjeta{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio-md);overflow:hidden}
+.pg-tarjeta[open]{box-shadow:var(--sombra)}
+.pg-resumen{display:grid;gap:8px;padding:14px 16px;cursor:pointer;list-style:none}
+.pg-resumen::-webkit-details-marker{display:none}
+.pg-resumen:focus-visible{outline:3px solid var(--naranja);outline-offset:-3px}
+.pg-cab{display:grid;gap:2px}
+.pg-etq{font-size:.78rem;font-weight:600;color:var(--verde-osc);text-transform:uppercase;letter-spacing:.04em}
+.pg-titulo{font-size:1rem;line-height:1.25}
+.pg-cifra{font-weight:700;font-size:1.05rem}
+.pg-barra{height:10px;background:var(--verde-claro);border-radius:999px;overflow:hidden}
+.pg-relleno{height:100%;border-radius:999px;background:var(--verde-suave)}
+.pg-relleno.pg-medio{background:var(--naranja)}
+.pg-relleno.pg-bajo{background:var(--rojo)}
+.pg-pie{color:var(--texto-suave)}
+.pg-tabla{width:100%;border-collapse:collapse;font-size:.88rem;border-top:1px solid var(--borde)}
+.pg-tabla th,.pg-tabla td{padding:8px 12px;text-align:left}
+.pg-tabla th{background:var(--fondo);color:var(--texto-suave);font-weight:600}
+.pg-tabla td+td,.pg-tabla th+th{text-align:center}
+.pg-tabla tbody tr+tr td{border-top:1px solid var(--borde)}
+.pg-general{display:grid;gap:8px;padding:16px;margin-bottom:8px;background:var(--verde-claro);border:1px solid var(--borde);border-radius:var(--radio-md)}
+.pg-general-t{font-size:1rem}
+.pg-general .pg-barra{background:var(--blanco)}
+.pg-sec{margin:22px 0 10px;font-size:1rem}
+.pg-nota{margin:0 0 12px;color:var(--texto-suave);font-size:.9rem}
+.pg-estado{justify-self:start;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:600}
+.pg-estado-a{background:var(--verde-claro);color:var(--verde-osc)}
+.pg-estado-e{background:var(--naranja-claro);color:var(--naranja-texto)}
+.pg-estado-s,.pg-estado-n{background:#EEF1EF;color:var(--texto-suave)}

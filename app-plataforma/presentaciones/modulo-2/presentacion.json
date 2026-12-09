@@ -1,6 +1,7 @@
 {
  "id": "modulo-2",
  "titulo": "Comunicación efectiva y segura",
+ "puntaje": [{"id": "retos", "nombre": "Retos", "max": 5}],
  "proporcion": 1.7778,
  "diapositivas": [
   {

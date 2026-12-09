@@ -107,6 +107,7 @@ button{font:inherit; cursor:pointer;}
 .sidebar-label:first-of-type{margin-top:0;}
 
 .sidebar-nav{display:flex; flex-direction:column; gap:4px;}
+.sidebar-nav[hidden], .sidebar-label[hidden]{display:none;}
 .sidebar-nav a{
   display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px;
   color:var(--sidebar-texto); font-size:.93rem; font-weight:500; text-decoration:none;
@@ -179,11 +180,13 @@ button{font:inherit; cursor:pointer;}
 .resume p{margin:0; color:var(--sidebar-texto); font-size:.92rem;}
 
 /* Indicadores */
-.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:28px;}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:28px;}
 .stat{display:flex; align-items:center; gap:14px; padding:18px 20px; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio-md); box-shadow:var(--sombra);}
 .stat-icon{display:grid; place-items:center; flex-shrink:0; width:44px; height:44px; border-radius:10px; background:var(--verde-claro); font-size:1.3rem;}
 .stat span{display:block; font-size:.78rem; color:var(--texto-suave);}
 .stat b{display:block; font-size:1.15rem; color:var(--verde-osc);}
+.stat-nota{display:block; font-size:.74rem; color:var(--texto-suave); line-height:1.25;}
+.stat-nota:empty{display:none;}
 
 /* Tarjetas de módulo */
 .section-title{margin:0 0 14px; font-size:1.05rem;}

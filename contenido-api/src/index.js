@@ -12,6 +12,8 @@
    Solo admin:        /api/admin/usuarios (incluye /lote)
    ===================================================================== */
 
+import { CLAVES } from './claves.js';
+
 const SESION_HORAS = 8;
 const PBKDF2_ITERACIONES = 100000; // máximo que permite Workers
 const MAX_FALLOS = 5;              // intentos de login fallidos por usuario cada 15 min
@@ -1080,6 +1082,191 @@ async function descartarVideoSubido(env, usuario, id) {
   return json({ ok: true });
 }
 
+/* ---------- Progreso (resultados de las actividades) ---------- */
+const ORIGENES_PROGRESO = new Set(['presentacion', 'detecta', 'simula']);
+const RE_CLAVE_PROGRESO = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const MAX_RESULTADOS = 12;          // actividades por solicitud
+const MAX_ENVIOS_HORA = 120;        // renglones por usuario y hora (freno ante un cliente desbocado)
+
+// Compara sin importar mayúsculas, tildes ni signos (las opciones del Simula se barajan y se comparan por texto).
+function normTexto(v) {
+  return String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function valorRespuesta(v) {
+  if (Array.isArray(v)) return v.slice(0, 20).map(normTexto).sort().join('|');
+  if (typeof v === 'string' || typeof v === 'number') return normTexto(v);
+  return null;
+}
+
+// Reglas de los juegos que no se califican ítem por ítem (g.regla en claves.js). Devuelve { puntaje, guardadas } o null si
+// lo recibido no tiene forma válida. Siempre se trabaja con los nombres de elementos que el servidor conoce.
+//  - 'errores' (mapa, caza, detective): respuestas = { <elemento tocado>: 1 }. Hay que haber tocado todos los de la clave;
+//    cada elemento tocado que no esté en la clave es un error y resta un punto (mínimo 0). Sin todos los aciertos, 0.
+//  - 'pares' (memoria): respuestas = { <n>: [carta, carta] } en orden. Cuenta los intentos que son pareja y los que no;
+//    con todas las parejas halladas, puntaje = max(0, parejas - intentos fallidos). Sin todas, 0.
+//  - 'ahorcado': respuestas = { <palabra>: "letras en el orden en que se probaron" }. Se repite la partida: la palabra se
+//    adivina si salen todas sus letras antes de acumular el máximo de errores.
+function calificarRegla(g, resp) {
+  const guardadas = {};
+  if (g.regla === 'errores') {
+    const claves = new Set(Object.keys(g.clave));
+    const tocados = Object.keys(resp).slice(0, 60);
+    let aciertos = 0, errores = 0;
+    for (const k of tocados) {
+      if (typeof k !== 'string' || k.length > 40) return null;
+      guardadas[k] = 1;
+      if (claves.has(k)) aciertos++; else errores++;
+    }
+    return { puntaje: aciertos === claves.size ? Math.max(0, g.max - errores) : 0, guardadas };
+  }
+  if (g.regla === 'pares') {
+    const pares = new Set(Object.values(g.clave).map(valorRespuesta));
+    const hallados = new Set();
+    let fallos = 0;
+    const intentos = Object.keys(resp).slice(0, 80);
+    for (const k of intentos) {
+      const par = resp[k];
+      if (!Array.isArray(par) || par.length !== 2) return null;
+      const val = valorRespuesta(par);
+      if (val === null || val.length > 200) return null;
+      guardadas[k] = par.map(String);
+      if (pares.has(val)) hallados.add(val); else fallos++;
+    }
+    return { puntaje: hallados.size === pares.size ? Math.max(0, g.max - fallos) : 0, guardadas };
+  }
+  if (g.regla === 'ahorcado') {
+    let puntaje = 0;
+    for (const [i, palabra] of Object.entries(g.clave)) {
+      const letras = resp[i];
+      if (letras === undefined) continue;
+      if (typeof letras !== 'string' || letras.length > 40) return null;
+      guardadas[i] = letras;
+      const w = String(palabra).toUpperCase(), usadas = new Set();
+      let errores = 0, listo = false;
+      for (const ch of letras.toUpperCase()) {
+        if (usadas.has(ch)) continue;
+        usadas.add(ch);
+        if (!w.includes(ch)) errores++;
+        if ([...w].every((c) => usadas.has(c))) { listo = true; break; }
+        if (errores >= (g.maxErrores || 6)) break;
+      }
+      if (listo) puntaje++;
+    }
+    return { puntaje, guardadas };
+  }
+  return null;
+}
+
+// POST /api/progreso { origen, clave, resultados: [...] }
+// Cada llamada agrega un intento por actividad; nada se sobrescribe. La CLAVE de respuestas vive aquí (claves.js,
+// generada desde la hoja de respuestas) y no se envía nunca al navegador:
+//  - grupo en modo "servidor": el navegador manda lo que la persona eligió ({ actividad, respuestas: { <ítem>: <valor> } })
+//    y el servidor calcula el puntaje. Un puntaje enviado por el navegador se ignora.
+//  - grupo en modo "cliente" (juegos de mecánica propia aún sin pasar a respuestas): se acepta { actividad, puntaje }
+//    pero el máximo lo fija el servidor y el puntaje no puede pasarlo.
+// Una actividad o una presentación que no estén en la clave se rechazan.
+async function guardarProgreso(request, env, usuario) {
+  const d = await leerJson(request);
+  if (!d || !ORIGENES_PROGRESO.has(d.origen) || typeof d.clave !== 'string' || !RE_CLAVE_PROGRESO.test(d.clave)
+    || !Array.isArray(d.resultados) || d.resultados.length < 1 || d.resultados.length > MAX_RESULTADOS) {
+    return error(400, 'Resultado inválido.');
+  }
+  const claves = CLAVES[d.origen + ':' + d.clave];
+  if (!claves) return error(400, 'Actividad desconocida.');
+  const filas = [], vistas = new Set();
+  for (const r of d.resultados) {
+    const g = r && typeof r.actividad === 'string' ? claves[r.actividad] : null;
+    if (!g || vistas.has(r.actividad)) return error(400, 'Actividad desconocida.');
+    vistas.add(r.actividad);
+    let puntaje, detalle = null;
+    if (g.modo === 'servidor') {
+      const resp = r.respuestas;
+      if (!resp || typeof resp !== 'object' || Array.isArray(resp)) return error(400, 'Faltan las respuestas.');
+      puntaje = 0;
+      const guardadas = {};
+      if (g.regla) {
+        // Juegos con errores o con varios pasos: el servidor repite la partida con lo que hizo la persona.
+        const r2 = calificarRegla(g, resp);
+        if (r2 === null) return error(400, 'Respuesta inválida.');
+        puntaje = r2.puntaje; Object.assign(guardadas, r2.guardadas);
+      } else for (const item of Object.keys(g.clave)) {
+        const v = resp[item];
+        if (v === undefined) continue;
+        const val = valorRespuesta(v);
+        if (val === null || val.length > 400) return error(400, 'Respuesta inválida.');
+        guardadas[item] = Array.isArray(v) ? v.slice(0, 20).map(String) : String(v).slice(0, 200);
+        const esperado = g.clave[item];   // varias correctas: 'a|b|c' (ya normalizadas); rango de días: { min, max }
+        if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) {
+          const n = Number(val);
+          if (Number.isInteger(n) && n >= esperado.min && n <= esperado.max) puntaje++;
+        } else if (val === valorRespuesta(typeof esperado === 'string' && esperado.includes('|') ? esperado.split('|') : esperado)) puntaje++;
+      }
+      detalle = JSON.stringify(guardadas);
+      if (detalle.length > 2000) detalle = detalle.slice(0, 2000);
+    } else {
+      if (!Number.isInteger(r.puntaje) || r.puntaje < 0 || r.puntaje > g.max) return error(400, 'Resultado inválido.');
+      puntaje = r.puntaje;
+      if (r.detalle !== undefined) { detalle = JSON.stringify(r.detalle); if (detalle.length > 2000) return error(400, 'Detalle demasiado largo.'); }
+    }
+    filas.push([r.actividad, puntaje, g.max, detalle]);
+  }
+  const reciente = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM progreso_intentos WHERE usuario_id = ? AND creado > datetime('now', '-1 hour')`, // SQLITE: datetime
+  ).bind(usuario.id).first();
+  if ((reciente?.n || 0) + filas.length > MAX_ENVIOS_HORA) return error(429, 'Demasiados resultados en poco tiempo.');
+  await env.DB.batch(filas.map(([actividad, puntaje, max, detalle]) => env.DB.prepare(
+    'INSERT INTO progreso_intentos (usuario_id, origen, clave, actividad, puntaje, puntaje_max, detalle) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  ).bind(usuario.id, d.origen, d.clave, actividad, puntaje, max, detalle)));
+  return json({ ok: true, guardados: filas.length, resultados: filas.map(([actividad, puntaje, max]) => ({ actividad, puntaje, max })) }, 201);
+}
+
+// Resumen por actividad: intentos, mejor, último y fecha del último. Sirve a la persona (lo suyo) y al admin (de una cédula).
+async function resumenProgreso(env, usuarioId) {
+  const { results } = await env.DB.prepare(
+    `SELECT origen, clave, actividad, puntaje, puntaje_max, creado, id
+       FROM progreso_intentos WHERE usuario_id = ? ORDER BY id`,
+  ).bind(usuarioId).all();
+  const mapa = new Map();
+  for (const f of results) {
+    const k = `${f.origen}|${f.clave}|${f.actividad}`;
+    const a = mapa.get(k) || { origen: f.origen, clave: f.clave, actividad: f.actividad, max: f.puntaje_max, intentos: 0, mejor: 0, ultimo: 0, fecha: null };
+    a.intentos++;
+    a.mejor = Math.max(a.mejor, f.puntaje);
+    a.ultimo = f.puntaje; a.max = f.puntaje_max; a.fecha = f.creado;
+    mapa.set(k, a);
+  }
+  return [...mapa.values()];
+}
+
+// Cursos publicados que la persona tiene hoy: obligatorios, asignados a ella o a su grupo (igual que listarCursos).
+// Editor y admin ven todos los publicados. El avance se calcula con esta lista al consultar; los resultados de un
+// curso que se quitó siguen guardados pero no se devuelven como curso (se ocultan a la persona y a los admins).
+async function cursosVigentes(env, u) {
+  const { results } = u.rol === 'usuario'
+    ? await env.DB.prepare(
+      `SELECT id FROM cursos WHERE publicado = 1 AND (obligatorio = 1
+         OR id IN (SELECT curso_id FROM curso_asignaciones WHERE usuario_id = ?)
+         OR id IN (SELECT cg.curso_id FROM curso_grupos cg JOIN usuarios x ON x.grupo_id = cg.grupo_id WHERE x.id = ?))`,
+    ).bind(u.id, u.id).all()
+    : await env.DB.prepare('SELECT id FROM cursos WHERE publicado = 1').all();
+  return results.map((c) => c.id);
+}
+
+// { cursos: [ids vigentes], resumen: [resultados por actividad] }
+async function progresoDe(env, u) {
+  const [cursos, resumen] = await Promise.all([cursosVigentes(env, u), resumenProgreso(env, u.id)]);
+  return { cursos, resumen };
+}
+
+// GET /api/admin/progreso?cedula=… (editor y admin)
+async function rutaProgresoAdmin(env, url) {
+  const cedula = (url.searchParams.get('cedula') || '').trim().toLowerCase();
+  if (!cadena(cedula, 64, 1)) return error(400, 'Falta la cédula.');
+  const u = await env.DB.prepare('SELECT id, rol FROM usuarios WHERE usuario = ?').bind(cedula).first();
+  if (!u) return error(404, 'Esa persona aún no tiene cuenta.');
+  return json(await progresoDe(env, u));
+}
+
 /* ---------- Enrutador ---------- */
 const redirigir = (destino) => new Response(null, { status: 302, headers: { location: destino, 'cache-control': 'no-store' } });
 
@@ -1125,6 +1312,8 @@ export default {
 
       if (recurso === 'yo' && request.method === 'GET') return json(usuario);
       if (recurso === 'clave' && request.method === 'POST') return await cambiarClavePropia(request, env, usuario);
+      if (recurso === 'progreso' && request.method === 'POST') return await guardarProgreso(request, env, usuario);
+      if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
       if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPublico(env));
       if (recurso === 'cursos' && request.method === 'GET') return json(await listarCursos(env, true, usuario.rol === 'usuario' ? usuario.id : null));
       if (recurso === 'videos' && request.method === 'GET') return json((await listarVideos(env)).filter((v) => v.estado === 'listo'));
@@ -1140,6 +1329,7 @@ export default {
       if (seccion === 'textos') return await rutasTextos(request, env, usuario, partes);
       if (seccion === 'tarjetas') return await rutasTarjetas(request, env, usuario, partes);
       if (seccion === 'zonas' && request.method === 'GET') return json(Object.entries(ZONAS).map(([zona, nombre]) => ({ zona, nombre })));
+      if (seccion === 'progreso' && request.method === 'GET') return await rutaProgresoAdmin(env, url);
       if (seccion === 'personas') return await rutasPersonas(request, env, usuario, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);

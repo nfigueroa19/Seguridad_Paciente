@@ -13,3 +13,6 @@ datos-personal/
 PersonalHSLV*.xlsx
 /Personal*.xlsx
 /personal-unificado-*
+
+# Documentos generados para entregar (hojas de respuestas, informes). No se versionan.
+/entregables/

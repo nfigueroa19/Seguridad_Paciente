@@ -1,6 +1,7 @@
 {
  "id": "modulo-0",
  "titulo": "Fundamentos de Seguridad del Paciente y Cultura Justa",
+ "puntaje": [{"id": "conceptos", "nombre": "Conceptos", "max": 6}, {"id": "imagenes1", "nombre": "Imágenes 1", "max": 4}, {"id": "imagenes2", "nombre": "Imágenes 2", "max": 4}],
  "proporcion": 1.7778,
  "diapositivas": [
   {

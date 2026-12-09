@@ -19,6 +19,7 @@ export function montar(ctx) {
   let errores = 0;
   let bloqueado = false;
   let respuestas = [];     // modo definitivo: lo elegido en cada paso
+  let primeras = {};       // primera respuesta de cada paso (letra o número): el servidor tiene la clave y califica
   let interceptado = -1;   // primer paso (anterior al límite) en el que se acertó
 
   /* ---------- Marco ---------- */
@@ -109,6 +110,7 @@ export function montar(ctx) {
     if (bloqueado) return;
     if (definitivo && respuestas.length !== i) return;
     const ok = p.numerico ? valor === p.numerico.correcta : valor === p.correcta;
+    if (primeras[i + 1] === undefined) primeras[i + 1] = p.numerico ? valor : 'ABCDEF'[valor];
     ctx.sonar(ok);
     if (!ok) errores++;
     const aviso = ok ? t.acierto : t.error;
@@ -166,7 +168,7 @@ export function montar(ctx) {
         <ol>${f.momentos.map((m) => `<li>${esc(m)}</li>`).join('')}</ol>
         <p><strong>${esc(f.cierre)}</strong></p>
         <button class="btn btn-acento" type="button" data-s="reiniciar">${esc(f.reiniciar)}</button>`;
-      detalle = { total, aciertos: aplicadas, errores: total - aplicadas, desenlace: seguro ? 'seguro' : 'adverso' };
+      detalle = { total, aciertos: aplicadas, errores: total - aplicadas, desenlace: seguro ? 'seguro' : 'adverso', respuestas: primeras };
     } else {
       caja.innerHTML = `
         <h3 class="dt-cierre-titulo" tabindex="-1">${esc(f.titulo)}</h3>
@@ -174,7 +176,7 @@ export function montar(ctx) {
         <h4>${esc(f.subtitulo)}</h4>
         ${pasos.map((p) => `<p><b>${esc(p.titulo)}:</b> ${esc(p.retro.map((b) => b.texto).join(' '))}</p>`).join('')}
         <button class="btn btn-acento" type="button" data-s="reiniciar">${esc(f.reiniciar)}</button>`;
-      detalle = { total, aciertos: total, errores };
+      detalle = { total, aciertos: total, errores, respuestas: primeras };
     }
     caja.hidden = false;
     caja.querySelector('.dt-cierre-titulo').focus({ preventScroll: true });
@@ -183,7 +185,7 @@ export function montar(ctx) {
   }
 
   function reiniciar() {
-    i = 0; hechos = 0; errores = 0; bloqueado = false; respuestas = []; interceptado = -1;
+    i = 0; hechos = 0; errores = 0; bloqueado = false; respuestas = []; primeras = {}; interceptado = -1;
     q('.dt-final').hidden = true;
     if (d.intro) {
       q('.dt-juego').hidden = true; q('.dt-intro').hidden = false;
