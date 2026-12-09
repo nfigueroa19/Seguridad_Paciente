@@ -87,15 +87,14 @@
 
   /* ---------- Chip de usuario ---------- */
   function pintarChip(yo) {
-    var avatar = document.querySelector('.user-chip-avatar');
     var nombre = document.querySelector('.user-chip-txt b');
     var rol = document.querySelector('.user-chip-txt small');
-    var salir = document.querySelector('.user-chip .btn-link');
-    if (avatar) avatar.textContent = yo.usuario.slice(0, 2).toUpperCase();
-    if (nombre) nombre.textContent = yo.usuario;
+    var salir = document.querySelector('.user-chip .btn-salir');
+    if (nombre) nombre.textContent = yo.nombre || yo.usuario;
     if (rol) rol.textContent = ETIQUETA_ROL[yo.rol] || yo.rol;
     if (salir) {
       salir.addEventListener('click', function () {
+        if (!window.confirm('¿Seguro que quieres cerrar sesión?')) return;
         api('POST', 'logout').catch(function () {}).then(irAlLogin);
       });
     }

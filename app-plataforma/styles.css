@@ -158,6 +158,12 @@ button{font:inherit; cursor:pointer;}
 .user-chip-txt{line-height:1.25;}
 .user-chip-txt b{display:block; font-weight:600;}
 .user-chip-txt small{color:var(--texto-suave); font-size:.74rem;}
+.btn-salir{
+  padding:8px 14px; border:1px solid #E7B4B4; border-radius:var(--radio-sm); background:var(--rojo-claro); color:#A83232;
+  font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:background .15s, color .15s, border-color .15s;
+}
+.btn-salir:hover{background:var(--rojo); border-color:var(--rojo); color:var(--blanco);}
+.btn-salir:focus-visible{outline:2px solid var(--rojo); outline-offset:2px;}
 .btn-link{padding:0; border:0; background:none; color:var(--texto-suave); font-size:.82rem; text-decoration:underline;}
 
 /* ---------- Contenido ---------- */
