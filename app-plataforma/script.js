@@ -54,7 +54,16 @@
   // Los hashes que no son secciones (p. ej. #content del enlace "Ir al contenido") no cambian la vista.
   function alCambiarHash() {
     var id = vistaDeHash();
+    if (id === '' && !location.hash) id = VISTA_INICIAL;   // dirección limpia = Inicio
     if (existeVista(id)) mostrarVista(id, true);
+    limpiarHashInicio();
+  }
+
+  // Inicio se muestra con la dirección limpia (sin "#inicio"); el resto de secciones sigue con su hash.
+  function limpiarHashInicio() {
+    if (location.hash === '#inicio') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
   }
 
   /* ---------- Historial para ventanas (presentaciones, visor) ----------
@@ -129,4 +138,5 @@
 
   var idInicial = vistaDeHash();
   mostrarVista(existeVista(idInicial) ? idInicial : VISTA_INICIAL, false);
+  limpiarHashInicio();
 })();

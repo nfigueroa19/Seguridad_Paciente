@@ -57,7 +57,7 @@
     clave.value = '';
     ocultarVerClave();
     errorEl.hidden = true;
-    subtitulo.textContent = 'Escribe tu usuario para continuar.';
+    subtitulo.textContent = 'Ingresa tu cédula para continuar.';
     entrar.textContent = 'Continuar';
     usuarioEl.focus();
     usuarioEl.select();
@@ -145,7 +145,7 @@
     ev.preventDefault();
     errorEl.hidden = true;
     const usuario = usuarioEl.value.trim();
-    if (!usuario) return mostrarError('Escribe tu usuario.', usuarioEl);
+    if (!usuario) return mostrarError('Ingresa tu cédula.', usuarioEl);
 
     if (paso === 'registro') {
       if (!grupoEl.value) return mostrarError('Elige tu perfil.', grupoEl);
