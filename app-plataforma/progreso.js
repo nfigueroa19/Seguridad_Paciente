@@ -55,7 +55,7 @@
   var EXTRAS_CUENTAN = false;
   var ORIGEN = { presentacion: { etq: 'Aprende', ico: '🎓' }, detecta: { etq: 'Detecta', ico: '🧭' }, simula: { etq: 'Simula', ico: '🎮' } };
   // Juegos de Simula (clave → título) y, en el SBAR Challenge, un grupo de actividad por rol.
-  var JUEGOS_SIMULA = { 'neumonia-cero': 'Neumonía Cero', 'sbar-challenge': 'SBAR Challenge', 'broncoaspiracion': 'Alerta, se puede broncoaspirar', 'no-me-caigo': 'Misión ¡No me caigo!' };
+  var JUEGOS_SIMULA = { 'neumonia-cero': 'Neumonía Cero', 'sbar-challenge': 'SBAR Challenge', 'broncoaspiracion': 'Alerta, se puede broncoaspirar', 'no-me-caigo': 'Misión ¡No me caigo!', 'barandas-arriba': 'Barandas Arriba' };
   var ROLES_SBAR = { medico: 'Médico/a', clinico: 'Enfermería y auxiliares', camillero: 'Camillero/a', laboratorio: 'Laboratorio',
     consulta: 'Consulta externa', fono: 'Fonoaudiología', terapiafisica: 'Terapia física', terapiarespiratoria: 'Terapia respiratoria' };
   function nombreActividad(a) {

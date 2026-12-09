@@ -1,0 +1,469 @@
+{
+ "criterios": [
+  {
+   "clave": "a",
+   "letra": "A",
+   "titulo": "Edad",
+   "tipo": "buttons",
+   "opciones": [
+    {
+     "label": "Entre 6 y 64 años",
+     "value": 0
+    },
+    {
+     "label": "≥ 65 años",
+     "value": 3
+    },
+    {
+     "label": "< 5 años",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "clave": "b",
+   "letra": "B",
+   "titulo": "Caídas previas",
+   "tipo": "buttons",
+   "opciones": [
+    {
+     "label": "No",
+     "value": 0
+    },
+    {
+     "label": "Sí",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "clave": "c",
+   "letra": "C",
+   "titulo": "Medicamentos",
+   "tipo": "select",
+   "opciones": [
+    {
+     "label": "Ninguno",
+     "value": 0
+    },
+    {
+     "label": "Tranquilizantes / sedantes",
+     "value": 1
+    },
+    {
+     "label": "Analgesia epidural",
+     "value": 1
+    },
+    {
+     "label": "Diuréticos",
+     "value": 1
+    },
+    {
+     "label": "Hipotensores",
+     "value": 1
+    },
+    {
+     "label": "Anticonvulsivante",
+     "value": 1
+    },
+    {
+     "label": "Antiparkinsonianos",
+     "value": 1
+    },
+    {
+     "label": "Antidepresivos",
+     "value": 1
+    },
+    {
+     "label": "Hipoglicemiantes",
+     "value": 1
+    },
+    {
+     "label": "Otros medicamentos",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "clave": "d",
+   "letra": "D",
+   "titulo": "Déficit sensorial / motor",
+   "tipo": "buttons",
+   "opciones": [
+    {
+     "label": "Ninguno",
+     "value": 0
+    },
+    {
+     "label": "Visuales",
+     "value": 1
+    },
+    {
+     "label": "Auditivas",
+     "value": 1
+    },
+    {
+     "label": "Debilidad muscular",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "clave": "e",
+   "letra": "E",
+   "titulo": "Estado mental",
+   "tipo": "select",
+   "opciones": [
+    {
+     "label": "Orientado",
+     "value": 0
+    },
+    {
+     "label": "Confuso",
+     "value": 1
+    },
+    {
+     "label": "Agitado",
+     "value": 1
+    },
+    {
+     "label": "Irritable",
+     "value": 1
+    },
+    {
+     "label": "Retraso psicomotor",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "clave": "f",
+   "letra": "F",
+   "titulo": "Deambulación",
+   "tipo": "buttons",
+   "opciones": [
+    {
+     "label": "Normal",
+     "value": 0
+    },
+    {
+     "label": "Segura con ayuda",
+     "value": 1
+    },
+    {
+     "label": "Insegura con ayuda / dispositivo de apoyo",
+     "value": 3
+    },
+    {
+     "label": "Imposible",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "clave": "g",
+   "letra": "G",
+   "titulo": "Estado clínico",
+   "tipo": "select",
+   "opciones": [
+    {
+     "label": "Normal",
+     "value": 0
+    },
+    {
+     "label": "Desarticulación",
+     "value": 1
+    },
+    {
+     "label": "Dispositivo ortopédico",
+     "value": 1
+    },
+    {
+     "label": "Dispositivo vascular central",
+     "value": 1
+    },
+    {
+     "label": "Incontinencia",
+     "value": 1
+    },
+    {
+     "label": "Ayuno prolongado (6-8 horas)",
+     "value": 1
+    },
+    {
+     "label": "Embarazo (I o II trimestre)",
+     "value": 1
+    },
+    {
+     "label": "Embarazo (III trimestre)",
+     "value": 3
+    }
+   ]
+  }
+ ],
+ "casos": [
+  {
+   "servicio": "Pediatría",
+   "ficha": "Niño, 3 años · Cama 108",
+   "vineta": "Hospitalizado por neumonía. Sin antecedente de caídas, sin déficit sensorial y sin medicación de riesgo. Orientado según su edad, tranquilo y colaborador. Deambula normalmente por la habitación, con la inquietud propia de su edad, sin apoyo.",
+   "ordenes": [
+    "Tratamiento de neumonía según formulación médica.",
+    "Supervisión permanente acorde con edad y condición clínica.",
+    "Traslado y movilización acompañado por adulto responsable o personal de salud."
+   ],
+   "personaje": "paciente-pediatrico",
+   "correcta": {
+    "a": 2,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "f": 0,
+    "g": 0
+   },
+   "total": 3,
+   "nivel": "alto"
+  },
+  {
+   "servicio": "Obstetricia",
+   "ficha": "Mujer, 29 años · Cama 112",
+   "vineta": "Cursa embarazo de 34 semanas (tercer trimestre), hospitalizada por amenaza de parto pretérmino. Sin antecedente de caídas, sin medicación de riesgo, sin déficit sensorial, orientada. Deambulación normal.",
+   "ordenes": [
+    "Reposo y movilización según condición obstétrica y orden médica.",
+    "Vigilancia clínica según protocolo obstétrico.",
+    "Solicitar asistencia para levantarse si presenta mareo, dolor o contracciones."
+   ],
+   "personaje": null,
+   "correcta": {
+    "a": 0,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "f": 0,
+    "g": 7
+   },
+   "total": 3,
+   "nivel": "alto"
+  },
+  {
+   "servicio": "Geriatría",
+   "ficha": "Mujer, 84 años · Cama 501",
+   "vineta": "Antecedente de dos caídas en el último año. En manejo con diurético. Presenta hipoacusia bilateral. Orientada. Deambula con andador de forma segura.",
+   "ordenes": [
+    "Continuar diurético según formulación y vigilar respuesta.",
+    "Movilización con andador y asistencia según valoración funcional.",
+    "Reforzar vigilancia durante traslados y uso del baño."
+   ],
+   "personaje": "paciente-elvira",
+   "correcta": {
+    "a": 1,
+    "b": 1,
+    "c": 3,
+    "d": 2,
+    "e": 0,
+    "f": 1,
+    "g": 0
+   },
+   "total": 7,
+   "nivel": "alto"
+  },
+  {
+   "servicio": "Cirugía Ortopédica",
+   "ficha": "Mujer, 45 años · Cama 308",
+   "vineta": "Primer día postoperatorio de osteosíntesis de cadera. Sin antecedente de caídas. Orientada, sin déficit sensorial. Recibe tramadol para manejo del dolor postoperatorio. Por el postoperatorio inmediato le es imposible deambular sin asistencia total de otra persona. Porta dispositivo ortopédico de fijación.",
+   "ordenes": [
+    "Analgesia según orden médica y vigilancia de efectos adversos.",
+    "Movilización progresiva según tolerancia y autorización del equipo tratante.",
+    "Deambulación inicial con asistencia de personal de salud."
+   ],
+   "personaje": null,
+   "correcta": {
+    "a": 0,
+    "b": 0,
+    "c": 9,
+    "d": 0,
+    "e": 0,
+    "f": 3,
+    "g": 2
+   },
+   "total": 3,
+   "nivel": "alto"
+  },
+  {
+   "servicio": "Cuidados Intermedios",
+   "ficha": "Mujer, 60 años · Cama 611",
+   "vineta": "En recuperación de un cuadro séptico, con catéter venoso central (dispositivo vascular central). En manejo con sedante a dosis bajas. Sin déficit sensorial. Presenta episodios de confusión fluctuante. Sin antecedente de caídas. Requiere apoyo físico de una persona para desplazarse, sin uso de dispositivo de apoyo.",
+   "ordenes": [
+    "Continuar manejo clínico según orden médica.",
+    "Vigilar respuesta al sedante y cambios en el estado mental.",
+    "Movilización con asistencia de una persona y vigilancia del catéter."
+   ],
+   "personaje": "paciente-lucia",
+   "correcta": {
+    "a": 0,
+    "b": 0,
+    "c": 1,
+    "d": 0,
+    "e": 1,
+    "f": 1,
+    "g": 3
+   },
+   "total": 4,
+   "nivel": "alto"
+  }
+ ],
+ "medidas": {
+  "sticker": "Colocar el sticker azul de riesgo de caída en la manilla de identificación y en el tablero de la habitación",
+  "pool": {
+   "timbre": {
+    "texto": "Timbre al alcance: garantiza que el sistema de llamado esté al alcance y que el paciente sepa utilizarlo.",
+    "nivel": "universal"
+   },
+   "entorno": {
+    "texto": "Entorno seguro: mantén el área despejada, bien iluminada y con superficies secas.",
+    "nivel": "universal"
+   },
+   "educa": {
+    "texto": "Educa y verifica: explica las medidas para prevenir caídas y verifica que el paciente y familia comprendan.",
+    "nivel": "universal"
+   },
+   "reevalua": {
+    "texto": "Reevalúa: reevalúa el riesgo de caída ante cambios en la condición clínica del paciente.",
+    "nivel": "medio"
+   },
+   "calzado": {
+    "texto": "Calzado seguro: verifica el uso de calzado cerrado y antideslizante durante la movilización.",
+    "nivel": "alto"
+   },
+   "cama": {
+    "texto": "Cama segura: mantén la cama en posición baja, frenos activados y barandas según indicación.",
+    "nivel": "alto"
+   },
+   "supervisa": {
+    "texto": "Supervisa: supervisa al paciente durante la movilización y actividades de riesgo.",
+    "nivel": "alto"
+   },
+   "ayudatec": {
+    "texto": "Ayuda técnica: revisa que el bastón, andador o silla de ruedas esté disponible, en buen estado y se use correctamente.",
+    "nivel": "alto"
+   },
+   "acompana": {
+    "texto": "Acompaña: acompaña y brinda asistencia al paciente durante la movilización según su condición clínica.",
+    "nivel": "alto"
+   }
+  },
+  "distractores": [
+   {
+    "id": "d1",
+    "texto": "Dejar las barandas abajo para facilitar la movilidad del paciente",
+    "soloAlto": false
+   },
+   {
+    "id": "d2",
+    "texto": "Retirar el bastón o andador para evitar tropiezos con el objeto",
+    "soloAlto": false
+   },
+   {
+    "id": "d3",
+    "texto": "Administrar un sedante adicional para que el paciente permanezca quieto",
+    "soloAlto": false
+   },
+   {
+    "id": "d4",
+    "texto": "Restringir físicamente al paciente sin valoración médica previa",
+    "soloAlto": false
+   },
+   {
+    "id": "d5",
+    "texto": "No es necesario reevaluar el riesgo durante la hospitalización",
+    "soloAlto": false
+   },
+   {
+    "id": "d6",
+    "texto": "Elevar la cama a su altura máxima para facilitar la atención de enfermería",
+    "soloAlto": false
+   },
+   {
+    "id": "d7",
+    "texto": "Indicar al paciente que puede levantarse solo sin acompañamiento",
+    "soloAlto": false
+   },
+   {
+    "id": "d8",
+    "texto": "Usar el sticker azul solo si la familia lo solicita",
+    "soloAlto": true
+   }
+  ]
+ },
+ "cuidado": {
+  "medico": {
+   "bajo": [
+    "Identificar y tratar factores clínicos modificables.",
+    "Revisar medicamentos asociados a riesgo de caída cuando esté indicado.",
+    "Comunicar la conducta clínica al equipo."
+   ],
+   "medio": [
+    "Revisar factores clínicos y medicamentos de riesgo.",
+    "Corregir causas de mareo, hipotensión o alteración de la marcha cuando corresponda.",
+    "Documentar y comunicar las precauciones."
+   ],
+   "alto": [
+    "Realizar valoración clínica integral del riesgo.",
+    "Definir y documentar conductas médicas para reducir factores modificables.",
+    "Solicitar valoración interdisciplinaria cuando se requiera."
+   ]
+  },
+  "enfermera": {
+   "bajo": [
+    "Aplicar y registrar la Escala de Downton según el protocolo.",
+    "Implementar medidas generales de prevención.",
+    "Educar al paciente y familia y verificar comprensión."
+   ],
+   "medio": [
+    "Reevaluar y registrar el riesgo ante cambios clínicos.",
+    "Planificar medidas preventivas individualizadas.",
+    "Comunicar y verificar cumplimiento de las medidas."
+   ],
+   "alto": [
+    "Implementar el plan integral de prevención de caídas.",
+    "Asegurar señalización/sticker institucional cuando corresponda.",
+    "Coordinar vigilancia, educación y medidas interdisciplinarias."
+   ]
+  },
+  "auxiliar": {
+   "bajo": [
+    "Mantener entorno seguro y timbre al alcance.",
+    "Verificar calzado y condiciones del entorno.",
+    "Informar cambios o riesgos identificados."
+   ],
+   "medio": [
+    "Aplicar las medidas indicadas en el plan de cuidado.",
+    "Acompañar movilización según indicación.",
+    "Reportar cambios en movilidad, conciencia o conducta."
+   ],
+   "alto": [
+    "No dejar al paciente deambular sin la asistencia indicada.",
+    "Verificar cama, entorno, ayudas técnicas y timbre.",
+    "Informar inmediatamente cambios o incidentes al profesional responsable."
+   ]
+  },
+  "otro": {
+   "bajo": [
+    "Aplicar las medidas de prevención propias de su disciplina.",
+    "Reforzar educación y entorno seguro.",
+    "Comunicar hallazgos relevantes al equipo."
+   ],
+   "medio": [
+    "Adaptar la intervención de su disciplina al riesgo identificado.",
+    "Coordinar movilización o terapia segura cuando corresponda.",
+    "Comunicar cambios clínicos o funcionales."
+   ],
+   "alto": [
+    "Realizar intervención dentro de su competencia profesional.",
+    "Coordinar acciones con enfermería y equipo tratante.",
+    "Reforzar medidas de prevención durante su atención."
+   ]
+  }
+ }
+}

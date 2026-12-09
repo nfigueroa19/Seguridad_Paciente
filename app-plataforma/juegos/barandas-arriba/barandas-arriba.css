@@ -1,0 +1,179 @@
+/* =====================================================================
+   BARANDAS ARRIBA — estilos del minijuego (sección Simula)
+   Todo acotado con el prefijo .ba-. Reutiliza los tokens de ../../styles.css y los componentes .game-card y .btn.
+   Sin reglas sobre body, *, h1 ni button.
+   ===================================================================== */
+
+#barandas-arriba{
+  scroll-margin-top:96px;
+  overflow:clip;
+  background:var(--blanco);
+  border:1px solid var(--borde); border-radius:var(--radio); box-shadow:var(--sombra);
+}
+#barandas-arriba[hidden]{display:none;}
+
+/* ---------- Barra (marco de la plataforma) ---------- */
+.ba-barra{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px;
+  padding:12px 20px; background:var(--verde-osc); color:var(--blanco);
+}
+.ba-marca{font-family:var(--fuente-titulos); font-weight:600; letter-spacing:.2px;}
+.ba-barra-acciones{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;}
+.ba-dato{font-size:.82rem; color:#CFE7DA;}
+.ba-dato b{color:var(--blanco);}
+.ba-control{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 12px;
+  border:1px solid rgba(255,255,255,.25); border-radius:var(--radio-sm);
+  background:rgba(255,255,255,.08); color:var(--blanco); font-size:.82rem; font-weight:500; cursor:pointer;
+}
+.ba-control:hover{background:rgba(255,255,255,.16);}
+.ba-progreso{height:6px; background:var(--verde-claro);}
+.ba-progreso div{width:0; height:100%; background:var(--verde); transition:width .5s ease;}
+
+/* Baranda de la cama: sube con cada caso asegurado */
+.ba-baranda{position:relative; max-width:780px; margin:14px auto 0; padding:0 20px;}
+.ba-baranda svg{display:block; width:100%; height:auto; border-radius:12px; overflow:hidden;}
+.ba-baranda-etq{
+  display:block; margin:0 0 6px; font-size:.78rem; font-weight:600; color:var(--verde-osc); text-align:center;
+}
+#ba-baranda-grupo{transition:transform .7s cubic-bezier(.34,1.56,.64,1);}
+
+.ba-pantalla{max-width:780px; margin:0 auto; padding:20px;}
+.ba-tarjeta{
+  margin-bottom:16px; padding:20px;
+  background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio-md); box-shadow:var(--sombra);
+}
+.ba-centro{text-align:center;}
+.ba-etiqueta{display:block; margin-bottom:6px; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--verde);}
+.ba-titulo{margin:0 0 10px; font-size:clamp(1.3rem,2.6vw,1.8rem);}
+.ba-titulo:focus,.ba-pregunta:focus,.ba-texto-vineta:focus{outline:none;}
+.ba-tarjeta p{margin:0 0 10px; color:var(--texto-suave);}
+.ba-intro{padding:10px 14px; border-radius:var(--radio-sm); background:var(--verde-claro); color:var(--verde-osc) !important; font-size:.9rem;}
+.ba-error{padding:12px 16px; border-radius:var(--radio-sm); background:var(--naranja-claro); color:var(--naranja-texto); font-weight:600;}
+.ba-reglas{margin:0 0 14px; padding-left:20px; color:var(--texto); line-height:1.7; font-size:.92rem;}
+.ba-etq-campo{display:block; margin:12px 0 6px; font-weight:600; font-size:.88rem; color:var(--texto);}
+.ba-campo{
+  width:100%; padding:11px 12px; border:1.5px solid var(--borde); border-radius:10px;
+  background:var(--blanco); color:var(--texto); font:inherit;
+}
+.ba-campo:focus-visible{outline:3px solid var(--naranja); outline-offset:2px;}
+.ba-nota{margin-top:10px !important; font-size:.82rem;}
+.ba-ancho{width:100%; justify-content:center; margin-top:14px; padding:14px 22px;}
+
+/* ---------- Caso ---------- */
+.ba-chip{display:inline-block; margin-bottom:10px; padding:4px 12px; border-radius:20px; background:var(--verde-osc); color:var(--blanco); font-size:.78rem; font-weight:600;}
+.ba-vineta{display:flex; align-items:center; gap:16px;}
+.ba-paciente{flex:0 0 auto; width:96px; height:auto; max-height:140px; object-fit:contain;}
+.ba-tarjeta .ba-texto-vineta{margin:0; color:var(--texto); font-size:1.02rem; line-height:1.6;}
+.ba-pregunta{margin:0 0 6px; font-size:1.05rem;}
+.ba-ayuda{font-size:.85rem;}
+.ba-crit{margin-bottom:12px; padding:12px 14px; border:1.5px solid var(--borde); border-radius:12px;}
+.ba-crit-titulo{margin-bottom:8px; font-weight:700; font-size:.92rem; color:var(--verde-osc);}
+.ba-opciones{display:flex; flex-wrap:wrap; gap:8px;}
+.ba-op{
+  flex:1 1 130px; padding:10px 12px; border:1.5px solid var(--borde); border-radius:10px; background:var(--blanco);
+  color:var(--texto); font:inherit; font-size:.88rem; text-align:left; cursor:pointer; transition:border-color .15s, background .15s;
+}
+.ba-op:hover{border-color:var(--verde-suave);}
+.ba-op:focus-visible,.ba-medida:focus-visible,.ba-palanca:focus-visible{outline:3px solid var(--naranja); outline-offset:2px;}
+.ba-op.is-sel{border-color:var(--verde-osc); background:var(--verde-osc); color:var(--blanco); font-weight:600;}
+.ba-contador{margin-top:6px; text-align:right; font-size:.82rem; font-weight:600; color:var(--verde-osc);}
+.ba-ancho:disabled{opacity:.5; cursor:not-allowed;}
+
+/* ---------- Retroalimentación de la escala ---------- */
+.ba-retro{padding:14px 16px; border-radius:12px; border:1.5px solid var(--verde-suave); background:var(--verde-claro);}
+.ba-retro.is-error{border-color:var(--rojo); background:#FDECEC;}
+.ba-retro p{margin:8px 0 0; color:var(--texto);}
+.ba-retro-mascota{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+.ba-retro-mascota img{flex:0 0 auto; width:56px; height:auto;}
+.ba-retro-mascota p{margin:2px 0 0;}
+.ba-comparar{display:flex; align-items:center; gap:14px; margin:6px 0;}
+.ba-comparar div{text-align:center;}
+.ba-comparar small{display:block; font-size:.74rem; color:var(--texto-suave);}
+.ba-comparar strong{font-family:var(--fuente-titulos); font-size:1.7rem; line-height:1.1;}
+.ba-comparar .is-mal{color:var(--rojo);}
+.ba-comparar .is-bien{color:var(--verde-osc);}
+.ba-riesgo{display:inline-block; padding:4px 14px; border-radius:20px; font-weight:700; font-size:.8rem;}
+.ba-riesgo-alto{background:var(--rojo); color:var(--blanco);}
+.ba-riesgo-medio{background:#E8A33D; color:#3A2A0A;}
+.ba-riesgo-bajo{background:var(--verde); color:var(--blanco);}
+.ba-revela{margin:14px 0; padding:14px 16px; border:1.5px dashed var(--verde-suave); border-radius:12px; background:var(--fondo);}
+.ba-fila{display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--borde);}
+.ba-fila:last-child{border-bottom:none;}
+.ba-letra{
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto; width:24px; height:24px; border-radius:6px;
+  background:var(--verde-osc); color:var(--blanco); font-weight:700; font-size:.78rem;
+}
+.ba-fila.is-mala .ba-letra{background:var(--rojo);}
+.ba-fila-titulo{font-size:.85rem; font-weight:700; color:var(--verde-osc);}
+.ba-fila-tuya{font-size:.85rem; color:var(--rojo); text-decoration:line-through;}
+.ba-fila-bien{font-size:.85rem; font-weight:600; color:var(--verde-osc);}
+.ba-stickers{display:flex; gap:16px; flex-wrap:wrap; margin-top:14px;}
+.ba-stickers figure{flex:1 1 150px; margin:0; text-align:center;}
+.ba-stickers img{width:100%; max-width:170px; height:auto; border-radius:10px;}
+.ba-stickers figcaption{margin-top:4px; font-size:.78rem; color:var(--texto-suave);}
+.ba-stickers.is-apagado img{opacity:.35; filter:grayscale(85%);}
+.ba-sticker-nota{
+  display:flex; gap:10px; align-items:flex-start; margin-top:14px; padding:12px 14px;
+  border:1.5px solid #2F6FED; border-radius:10px; background:#EAF0FC; color:#1E3A7A; font-size:.88rem;
+}
+.ba-sticker-nota.is-medio{border-color:#E8A33D; background:#FBF2E2; color:#7A4E0A;}
+.ba-punto{flex:0 0 auto; width:16px; height:16px; margin-top:2px; border-radius:50%; background:#2F6FED;}
+.ba-sticker-nota.is-medio .ba-punto{background:#E8A33D;}
+
+/* ---------- Medidas ---------- */
+.ba-lista{display:flex; flex-direction:column; gap:9px; margin:12px 0;}
+.ba-medida{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--borde); border-radius:10px;
+  background:var(--blanco); color:var(--texto); font:inherit; font-size:.92rem; text-align:left; cursor:pointer;
+}
+.ba-medida:hover{background:var(--fondo);}
+.ba-marca-caja{
+  display:flex; align-items:center; justify-content:center; flex:0 0 auto; width:20px; height:20px;
+  border:1.5px solid #B9B0A0; border-radius:5px; color:var(--blanco); font-size:.8rem;
+}
+.ba-medida.is-sel{border-color:var(--verde-osc); background:var(--verde-claro);}
+.ba-medida.is-sel .ba-marca-caja{border-color:var(--verde-osc); background:var(--verde-osc);}
+.ba-medida.is-sel .ba-marca-caja::after{content:'✓';}
+.ba-medida-retro{display:flex; align-items:center; gap:10px; padding:12px 14px; border:1.5px solid var(--borde); border-radius:10px; font-size:.9rem;}
+.ba-medida-retro span{flex:1;}
+.ba-medida-retro b{flex:0 0 auto; font-size:.78rem;}
+.ba-medida-retro.is-bien{border-color:var(--verde); background:var(--verde-claro);}
+.ba-medida-retro.is-omitida{border-color:#E8A33D; background:#FBF2E2;}
+.ba-medida-retro.is-mala{border-color:var(--rojo); background:#FDECEC;}
+.ba-vinetas{margin:0 0 12px; padding-left:20px; color:var(--texto); line-height:1.7; font-size:.9rem;}
+
+/* ---------- Subir la baranda ---------- */
+.ba-palanca{
+  display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; margin-top:14px; padding:12px 10px 10px;
+  border:1.5px dashed var(--verde); border-radius:12px; background:var(--fondo); color:var(--verde-osc); font:inherit; font-weight:600; cursor:pointer;
+}
+.ba-palanca:hover{background:var(--verde-claro);}
+.ba-palanca svg{width:100%; max-width:320px; height:70px;}
+.ba-asegurada{
+  display:flex; align-items:center; gap:8px; margin-top:14px; padding:10px 14px;
+  border:1.5px solid var(--verde); border-radius:10px; background:var(--verde-claro); color:var(--verde-osc); font-weight:600;
+}
+.ba-nivel-listo{margin:10px 0 0 !important; font-weight:700; color:var(--verde-osc) !important;}
+.ba-siguiente{margin-top:14px;}
+
+/* ---------- Resultado ---------- */
+.ba-medalla{font-size:3.4rem; line-height:1.1;}
+.ba-grande{font-family:var(--fuente-titulos); font-size:3.2rem; font-weight:700; line-height:1.1; color:var(--verde-osc);}
+.ba-estado{margin-top:12px; font-size:.82rem;}
+.ba-estado.is-ok{color:var(--verde-osc);}
+.ba-nivel-fila{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; padding:12px 14px; border:1.5px solid var(--borde); border-radius:11px;}
+.ba-nivel-fila small{display:block; color:var(--texto-suave); font-size:.78rem;}
+.ba-acciones{display:flex; flex-wrap:wrap; gap:10px;}
+.ba-acciones .btn{flex:1 1 200px; justify-content:center;}
+
+@media (max-width:520px){
+  .ba-pantalla{padding:14px;}
+  .ba-baranda{padding:0 14px;}
+  .ba-vineta{flex-direction:column; align-items:flex-start;}
+  .ba-paciente{width:80px;}
+  .ba-grande{font-size:2.6rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ba-progreso div,#ba-baranda-grupo{transition:none;}
+}

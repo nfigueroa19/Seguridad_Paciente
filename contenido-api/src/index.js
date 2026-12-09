@@ -1220,8 +1220,10 @@ async function guardarProgreso(request, env, usuario) {
         const val = valorRespuesta(v);
         if (val === null || val.length > 400) return error(400, 'Respuesta inválida.');
         guardadas[item] = Array.isArray(v) ? v.slice(0, 20).map(String) : String(v).slice(0, 200);
-        const esperado = g.clave[item];   // varias correctas: 'a|b|c' (ya normalizadas); rango de días: { min, max }
-        if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) {
+        const esperado = g.clave[item];   // varias correctas: 'a|b|c' (ya normalizadas); rango de días: { min, max }; varias combinaciones: { cualquiera: ['a|b', 'c|d'] }
+        if (esperado && Array.isArray(esperado.cualquiera)) {
+          if (esperado.cualquiera.includes(val)) puntaje++;   // varias combinaciones válidas (ya normalizadas y ordenadas)
+        } else if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) {
           const n = Number(val);
           if (Number.isInteger(n) && n >= esperado.min && n <= esperado.max) puntaje++;
         } else if (val === valorRespuesta(typeof esperado === 'string' && esperado.includes('|') ? esperado.split('|') : esperado)) puntaje++;

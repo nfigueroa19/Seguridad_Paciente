@@ -26,4 +26,27 @@ const SEGURAS_NO_ME_CAIGO = ['1-barandas', '1-calzado', '1-timbre', '2-caminador
 const NO_ME_CAIGO = { mision: { max: SEGURAS_NO_ME_CAIGO.length, modo: 'servidor', regla: 'errores',
   clave: Object.fromEntries(SEGURAS_NO_ME_CAIGO.map((k) => [k, 1])) } };
 
-export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO, 'simula:no-me-caigo': NO_ME_CAIGO };
+// Barandas Arriba (5 casos, 2 ítems por caso). "<caso>-escala": total de la Escala de Downton que marcó la persona; se acepta a ≤1
+// del correcto (como el original, donde más de 1 punto de diferencia cuesta una vida). "<caso>-medidas": ids de las medidas
+// elegidas; cuenta si son exactamente las correctas, y como el navegador muestra un subconjunto al azar, se aceptan todas las
+// combinaciones posibles del nivel de riesgo del caso (clave { cualquiera: [...] }, ids ordenados y unidos con "|").
+// Si se cambian los casos de casos.json (totales o nivel de riesgo) o el banco de medidas, hay que cambiar esta clave.
+const TOTALES_DOWNTON = [3, 3, 7, 3, 4];
+const NIVEL_DOWNTON = ['alto', 'alto', 'alto', 'alto', 'alto'];
+const UNIVERSALES = ['timbre', 'entorno', 'educa'];
+const ALTAS = ['calzado', 'cama', 'supervisa', 'ayudatec', 'acompana'];
+const elegir = (lista, n) => (n === 0 ? [[]] : lista.flatMap((x, i) => elegir(lista.slice(i + 1), n - 1).map((r) => [x, ...r])));
+const COMBOS = {
+  alto: elegir(ALTAS, 3).flatMap((a) => UNIVERSALES.map((u) => ['sticker', ...a, u])),
+  medio: elegir(UNIVERSALES, 2).map((u) => [...u, 'reevalua']),
+  bajo: [UNIVERSALES],
+};
+const CLAVE_DOWNTON = {};
+TOTALES_DOWNTON.forEach((total, i) => {
+  CLAVE_DOWNTON[`${i + 1}-escala`] = { min: total - 1, max: total + 1 };
+  CLAVE_DOWNTON[`${i + 1}-medidas`] = { cualquiera: COMBOS[NIVEL_DOWNTON[i]].map((c) => [...c].sort().join('|')) };
+});
+const DOWNTON = { downton: { max: TOTALES_DOWNTON.length * 2, modo: 'servidor', clave: CLAVE_DOWNTON } };
+
+export const CLAVES_SBAR = { 'simula:sbar-challenge': GRUPOS, 'simula:broncoaspiracion': BRONCO, 'simula:no-me-caigo': NO_ME_CAIGO,
+  'simula:barandas-arriba': DOWNTON };
