@@ -1,0 +1,810 @@
+{
+ "medico": [
+  {
+   "title": "Caso 1 · Interconsulta por cambios electrocardiográficos",
+   "scenario": "Paciente de 58 años con dolor torácico opresivo de 2 horas de evolución; el electrocardiograma muestra elevación del ST en cara inferior.",
+   "vitals": {
+    "hr": "98",
+    "bp": "100/62",
+    "sat": "95%",
+    "temp": "36.8°C",
+    "resp": "20 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Paciente de 58 años con dolor torácico opresivo de 2 horas de evolución y elevación del ST en cara inferior en el EKG.",
+     "explain": "El hallazgo agudo que motiva la interconsulta, en una frase."
+    },
+    {
+     "cat": "b",
+     "text": "Antecedente de hipertensión arterial y tabaquismo activo, sin enfermedad coronaria conocida.",
+     "explain": "Factores de riesgo relevantes para el cuadro."
+    },
+    {
+     "cat": "a",
+     "text": "El cuadro es compatible con un infarto agudo de miocardio con elevación del ST (IAMCEST), Killip I.",
+     "explain": "Tu impresión diagnóstica, no solo el dato aislado."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito activar el protocolo de dolor torácico y coordinar angioplastia primaria de urgencia con cardiología.",
+     "explain": "La acción y el recurso concreto que solicitas."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Entrega de turno por deterioro neurológico",
+   "scenario": "Durante la ronda nocturna, un paciente hospitalizado por ACV isquémico presenta disminución súbita del estado de conciencia.",
+   "vitals": {
+    "hr": "110",
+    "bp": "178/100",
+    "sat": "93%",
+    "temp": "37.0°C",
+    "resp": "22 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente con ACV isquémico presenta disminución súbita del estado de conciencia hace 20 minutos, Glasgow de 15 a 10.",
+     "explain": "El cambio agudo que reportas al colega que recibe el turno."
+    },
+    {
+     "cat": "b",
+     "text": "Ingresó hace 2 días por ACV isquémico de arteria cerebral media izquierda, en manejo médico sin trombólisis.",
+     "explain": "El diagnóstico y manejo previo relevante."
+    },
+    {
+     "cat": "a",
+     "text": "El deterioro súbito y la hipertensión sugieren una posible transformación hemorrágica o edema cerebral progresivo.",
+     "explain": "Tu razonamiento clínico sobre la causa probable."
+    },
+    {
+     "cat": "r",
+     "text": "Solicito TAC de cráneo urgente y valoración por neurología antes de continuar la ronda.",
+     "explain": "Los estudios y la interconsulta que pides de inmediato."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Solicitud de cama UCI por choque séptico refractario",
+   "scenario": "Un paciente con choque séptico de origen urinario no responde a la reanimación con líquidos.",
+   "vitals": {
+    "hr": "128",
+    "bp": "78/44",
+    "sat": "90%",
+    "temp": "39.4°C",
+    "resp": "26 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente con choque séptico de origen urinario no ha respondido a 30 mL/kg de cristaloides en la última hora.",
+     "explain": "El hallazgo urgente que justifica la llamada."
+    },
+    {
+     "cat": "b",
+     "text": "Ingresó por infección urinaria complicada, con antecedente de diabetes mellitus tipo 2.",
+     "explain": "El contexto clínico y antecedente relevante."
+    },
+    {
+     "cat": "a",
+     "text": "Persiste hipotenso y taquicárdico a pesar de la reanimación inicial: cumple criterios de choque séptico refractario a líquidos.",
+     "explain": "Tu valoración formal del cuadro, no solo los signos vitales."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito una cama de UCI para iniciar soporte vasopresor y monitoreo invasivo de inmediato.",
+     "explain": "El recurso concreto que estás solicitando."
+    }
+   ]
+  }
+ ],
+ "clinico": [
+  {
+   "title": "Caso 1 · Neumonía con deterioro respiratorio",
+   "scenario": "Paciente hospitalizado por neumonía adquirida en la comunidad presenta deterioro respiratorio en la última hora.",
+   "vitals": {
+    "hr": "126",
+    "bp": "84/48",
+    "sat": "88%",
+    "temp": "39.1°C",
+    "resp": "28 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente con neumonía presenta deterioro respiratorio súbito en la última hora.",
+     "explain": "Describe lo que ocurre AHORA, con el paciente frente a ti."
+    },
+    {
+     "cat": "b",
+     "text": "Ingresó hace 3 días con neumonía adquirida en la comunidad, en tratamiento antibiótico.",
+     "explain": "Es contexto clínico previo: diagnóstico y tratamiento en curso."
+    },
+    {
+     "cat": "a",
+     "text": "FC 126, TA 84/48, saturación 88%, temperatura 39.1°C: impresiona sepsis de origen respiratorio.",
+     "explain": "Es tu interpretación clínica de los datos objetivos."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito que el médico lo valore de inmediato y se considere traslado a UCI.",
+     "explain": "Es la acción concreta que estás pidiendo."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Politraumatizado en urgencias",
+   "scenario": "Paciente politraumatizado ingresa a urgencias tras accidente de tránsito.",
+   "vitals": {
+    "hr": "145",
+    "bp": "70/40",
+    "sat": "93%",
+    "temp": "36.2°C",
+    "resp": "26 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Paciente politraumatizado ingresa a urgencias tras accidente de tránsito.",
+     "explain": "Es el motivo de consulta y lo que pasa ahora mismo."
+    },
+    {
+     "cat": "b",
+     "text": "Antecedente de trauma cerrado de tórax y abdomen, sin antecedentes patológicos conocidos.",
+     "explain": "Contexto relevante del mecanismo de trauma."
+    },
+    {
+     "cat": "a",
+     "text": "FC 145, TA 70/40, Glasgow 13: signos de shock hipovolémico y posible compromiso neurológico.",
+     "explain": "Tu valoración de la gravedad del cuadro."
+    },
+    {
+     "cat": "r",
+     "text": "Solicito activar código de trauma y disponibilidad de banco de sangre de inmediato.",
+     "explain": "La acción urgente que se necesita."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Llamada telefónica: paciente séptico",
+   "scenario": "Llamas por teléfono al médico de turno por un paciente con signos de sepsis que empeoró en la última hora.",
+   "vitals": {
+    "hr": "118",
+    "bp": "88/50",
+    "sat": "90%",
+    "temp": "38.9°C",
+    "resp": "24 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Llamo para reportar un paciente con signos de sepsis que empeoró en la última hora.",
+     "explain": "El motivo de tu llamada, en una frase."
+    },
+    {
+     "cat": "b",
+     "text": "Paciente con antecedente de infección urinaria, en manejo con antibiótico oral hace 2 días.",
+     "explain": "Antecedente clínico relevante para entender el cuadro."
+    },
+    {
+     "cat": "a",
+     "text": "FC 118, TA 88/50, saturación 90%: cumple criterios de sepsis, requiere manejo urgente.",
+     "explain": "Tu valoración según los signos vitales."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito que autorice el traslado a observación y el inicio de líquidos endovenosos ya.",
+     "explain": "Lo que necesitas que se autorice o haga."
+    }
+   ]
+  }
+ ],
+ "camillero": [
+  {
+   "title": "Caso 1 · Traslado a TAC",
+   "scenario": "Durante el traslado a TAC, el paciente presenta dificultad respiratoria.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Durante el traslado a TAC, el paciente comenzó a respirar con dificultad.",
+     "explain": "Lo que observas que está pasando ahora."
+    },
+    {
+     "cat": "b",
+     "text": "Me indicaron que el paciente iba con oxígeno por cánula nasal a 2 litros.",
+     "explain": "Información que te dieron antes de iniciar el traslado."
+    },
+    {
+     "cat": "a",
+     "text": "Se ve con más esfuerzo para respirar que cuando lo recogí de la unidad.",
+     "explain": "Tu percepción de que algo cambió y empeoró."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a detener el traslado y avisar de inmediato al personal de la unidad.",
+     "explain": "La acción que decides tomar."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Traslado con dolor torácico",
+   "scenario": "Durante un traslado de hospitalización a laboratorio, el paciente refiere dolor torácico.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente me dice que le duele el pecho mientras lo estoy trasladando.",
+     "explain": "El hallazgo nuevo, en el momento en que ocurre."
+    },
+    {
+     "cat": "b",
+     "text": "Iba en traslado programado de hospitalización a un examen de laboratorio.",
+     "explain": "El contexto del traslado que te habían indicado."
+    },
+    {
+     "cat": "a",
+     "text": "Se ve pálido y se queja de un dolor que no tenía antes de salir de su habitación.",
+     "explain": "Tu observación de que algo no está bien."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a detenerme y avisar a la enfermera de la unidad antes de continuar.",
+     "explain": "La acción inmediata que tomas."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Pérdida de conciencia en traslado",
+   "scenario": "Durante un traslado a rayos X, el paciente pierde el estado de conciencia.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente perdió el estado de conciencia durante el traslado.",
+     "explain": "Lo más urgente que está pasando ahora."
+    },
+    {
+     "cat": "b",
+     "text": "Me habían dicho que el paciente estaba estable para el traslado a rayos X.",
+     "explain": "El contexto con el que iniciaste el traslado."
+    },
+    {
+     "cat": "a",
+     "text": "No responde cuando le hablo ni al tocarlo.",
+     "explain": "Tu hallazgo objetivo de la gravedad del cuadro."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a pedir ayuda inmediata y no voy a continuar el traslado.",
+     "explain": "La decisión y acción que tomas de inmediato."
+    }
+   ]
+  }
+ ],
+ "laboratorio": [
+  {
+   "title": "Caso 1 · Potasio crítico",
+   "scenario": "Procesas una muestra y el resultado de potasio sale en 6.8 mEq/L, un valor crítico según protocolo.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El resultado de potasio del paciente salió en 6.8, un valor crítico.",
+     "explain": "El hallazgo que motiva tu llamada, en una frase."
+    },
+    {
+     "cat": "b",
+     "text": "La muestra se tomó como parte de un control de rutina esta mañana.",
+     "explain": "El contexto de por qué se tomó la muestra."
+    },
+    {
+     "cat": "a",
+     "text": "Este valor puede provocar una arritmia grave y requiere notificación inmediata.",
+     "explain": "Tu valoración del riesgo que implica el resultado."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito hablar directamente con la enfermera o el médico tratante ahora.",
+     "explain": "La acción concreta que vas a hacer."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Hemoglobina crítica",
+   "scenario": "Un resultado de hemoglobina sale en 5.9 g/dL, valor crítico de anemia severa.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "La hemoglobina del paciente salió en 5.9, un valor crítico de anemia severa.",
+     "explain": "El hallazgo urgente que reportas."
+    },
+    {
+     "cat": "b",
+     "text": "La orden indicaba control por sospecha de sangrado digestivo.",
+     "explain": "El motivo clínico por el que se pidió el examen."
+    },
+    {
+     "cat": "a",
+     "text": "Este nivel puede requerir transfusión urgente.",
+     "explain": "Tu interpretación de la gravedad del resultado."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a notificar el resultado de inmediato al servicio tratante, no solo subirlo al sistema.",
+     "explain": "La acción que garantiza que el dato llegue a tiempo."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Hipoglicemia severa",
+   "scenario": "Un resultado de glucosa sale en 34 mg/dL en un paciente en ayunas para un procedimiento.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "La glucosa del paciente salió en 34 mg/dL, un valor crítico de hipoglicemia.",
+     "explain": "El hallazgo que reportas de inmediato."
+    },
+    {
+     "cat": "b",
+     "text": "La muestra se tomó en ayunas antes de un procedimiento programado.",
+     "explain": "El contexto que explica por qué se tomó la muestra."
+    },
+    {
+     "cat": "a",
+     "text": "Este valor pone al paciente en riesgo inmediato si no se corrige.",
+     "explain": "Tu valoración de la urgencia del hallazgo."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito reportarlo de inmediato al personal de enfermería para que actúe ya.",
+     "explain": "La acción urgente que tomas."
+    }
+   ]
+  }
+ ],
+ "consulta": [
+  {
+   "title": "Caso 1 · Sospecha de ACV",
+   "scenario": "Un paciente llega a consulta externa con desviación de la boca y debilidad en un brazo, de inicio hace 40 minutos.",
+   "vitals": {
+    "hr": "96",
+    "bp": "168/100",
+    "sat": "96%",
+    "temp": "36.5°C",
+    "resp": "18 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente llega con desviación de la boca y debilidad en un brazo, de inicio hace 40 minutos.",
+     "explain": "El hallazgo actual que motiva tu preocupación."
+    },
+    {
+     "cat": "b",
+     "text": "Tiene antecedente de hipertensión arterial no controlada.",
+     "explain": "El antecedente relevante para el cuadro."
+    },
+    {
+     "cat": "a",
+     "text": "Estos signos son compatibles con un evento cerebrovascular agudo.",
+     "explain": "Tu valoración clínica del cuadro."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito activar el código ACV y remitir de inmediato a urgencias.",
+     "explain": "La acción urgente que se requiere."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Preeclampsia severa",
+   "scenario": "En control prenatal, la paciente presenta presión arterial de 170/115 y cefalea intensa.",
+   "vitals": {
+    "hr": "88",
+    "bp": "170/115",
+    "sat": "97%",
+    "temp": "36.4°C",
+    "resp": "18 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "La paciente presenta presión arterial de 170/115 y cefalea intensa en esta consulta.",
+     "explain": "El hallazgo agudo de esta consulta."
+    },
+    {
+     "cat": "b",
+     "text": "Tiene 34 semanas de embarazo, con controles previos normales.",
+     "explain": "El contexto obstétrico relevante."
+    },
+    {
+     "cat": "a",
+     "text": "Estos signos son compatibles con preeclampsia severa y requieren atención urgente.",
+     "explain": "Tu valoración clínica del riesgo."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito que la remitan de inmediato a urgencias obstétricas.",
+     "explain": "La acción concreta que pides."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Cetoacidosis diabética",
+   "scenario": "Un paciente diabético llega a consulta con vómito, respiración acelerada y confusión leve.",
+   "vitals": {
+    "hr": "112",
+    "bp": "100/62",
+    "sat": "95%",
+    "temp": "37.0°C",
+    "resp": "30 rpm"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente llega con vómito, respiración acelerada y confusión leve.",
+     "explain": "El hallazgo agudo que observas hoy."
+    },
+    {
+     "cat": "b",
+     "text": "Es diabético tipo 1 y refiere que suspendió la insulina hace 2 días.",
+     "explain": "El antecedente que explica el cuadro."
+    },
+    {
+     "cat": "a",
+     "text": "Estos signos son compatibles con cetoacidosis diabética, una urgencia metabólica.",
+     "explain": "Tu valoración de la gravedad."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito remitirlo de inmediato a urgencias, no puede esperar.",
+     "explain": "La acción urgente que decides."
+    }
+   ]
+  }
+ ],
+ "fono": [
+  {
+   "title": "Caso 1 · Sospecha de disfagia post-ACV",
+   "scenario": "Evalúas la deglución de un paciente con ACV reciente y encuentras signos de riesgo durante la prueba con líquidos.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Al evaluar la deglución, el paciente presenta tos y cambios en la voz al tomar líquidos.",
+     "explain": "El hallazgo durante tu evaluación, en el momento en que ocurre."
+    },
+    {
+     "cat": "b",
+     "text": "Es un paciente con ACV hace 3 días, actualmente con dieta blanda por orden médica.",
+     "explain": "El contexto clínico y la indicación previa."
+    },
+    {
+     "cat": "a",
+     "text": "Estos signos son compatibles con disfagia orofaríngea con riesgo alto de aspiración.",
+     "explain": "Tu valoración fonoaudiológica del riesgo."
+    },
+    {
+     "cat": "r",
+     "text": "Recomiendo suspender la vía oral y solicitar valoración para alimentación alterna mientras se define el manejo.",
+     "explain": "La recomendación concreta que haces al equipo."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Voz alterada tras extubación",
+   "scenario": "Valoras a un paciente extubado hace 24 horas que presenta voz apagada y tos débil.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente extubado hace 24 horas presenta voz apagada y tos débil durante la evaluación.",
+     "explain": "El hallazgo actual de tu valoración."
+    },
+    {
+     "cat": "b",
+     "text": "Estuvo intubado 5 días por insuficiencia respiratoria y ya toleró la extubación.",
+     "explain": "El antecedente que explica el contexto del hallazgo."
+    },
+    {
+     "cat": "a",
+     "text": "Estos hallazgos sugieren una posible lesión laríngea o debilidad de cuerdas vocales postextubación.",
+     "explain": "Tu impresión clínica sobre la causa probable."
+    },
+    {
+     "cat": "r",
+     "text": "Recomiendo iniciar tolerancia oral con precaución y solicitar interconsulta a otorrinolaringología.",
+     "explain": "La recomendación y el siguiente paso que propones."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Dificultad para alimentarse en un lactante",
+   "scenario": "Evalúas a un lactante prematuro con dificultad para coordinar succión, deglución y respiración durante la toma.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El lactante presenta dificultad para coordinar succión, deglución y respiración durante la toma.",
+     "explain": "El hallazgo observado durante la evaluación."
+    },
+    {
+     "cat": "b",
+     "text": "Es un prematuro de 34 semanas, con 5 días de vida, en proceso de transición a vía oral.",
+     "explain": "El contexto que explica por qué se espera esta dificultad."
+    },
+    {
+     "cat": "a",
+     "text": "Estos hallazgos son esperables para su edad gestacional, pero requieren seguimiento estrecho.",
+     "explain": "Tu valoración de si es un hallazgo esperado o de alarma."
+    },
+    {
+     "cat": "r",
+     "text": "Recomiendo continuar el plan de estimulación oral gradual y reevaluar en 48 horas.",
+     "explain": "El plan concreto que propones al equipo."
+    }
+   ]
+  }
+ ],
+ "terapiafisica": [
+  {
+   "title": "Caso 1 · Dolor al iniciar la movilización",
+   "scenario": "Inicias la movilización de un paciente postoperatorio y refiere dolor intenso al incorporarse.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Al iniciar la movilización, el paciente refiere dolor intenso al incorporarse en la cama.",
+     "explain": "Lo que ocurre en el momento de la sesión."
+    },
+    {
+     "cat": "b",
+     "text": "Es día 1 postoperatorio de cirugía de cadera, con manejo analgésico programado.",
+     "explain": "El contexto quirúrgico y el manejo previsto."
+    },
+    {
+     "cat": "a",
+     "text": "El dolor podría estar relacionado con una analgesia insuficiente para iniciar la terapia en este momento.",
+     "explain": "Tu valoración de la causa probable del dolor."
+    },
+    {
+     "cat": "r",
+     "text": "Recomiendo coordinar con enfermería la administración de analgesia antes de la sesión de terapia.",
+     "explain": "La acción concreta que propones antes de continuar."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Desaturación durante el ejercicio",
+   "scenario": "Durante una sesión de marcha asistida, el paciente presenta desaturación progresiva.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "88%",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Durante la marcha asistida, la saturación del paciente bajó de 96% a 88% en pocos minutos.",
+     "explain": "El cambio agudo durante la actividad."
+    },
+    {
+     "cat": "b",
+     "text": "Es un paciente con EPOC en manejo con oxígeno suplementario basal.",
+     "explain": "El antecedente respiratorio relevante."
+    },
+    {
+     "cat": "a",
+     "text": "La desaturación con el esfuerzo sugiere que el paciente no tolera aún este nivel de actividad.",
+     "explain": "Tu valoración de la tolerancia al ejercicio."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a suspender el ejercicio, colocar oxígeno adicional y notificar a enfermería antes de continuar.",
+     "explain": "La acción inmediata que decides tomar."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Riesgo de caída durante la terapia",
+   "scenario": "Al poner de pie a un paciente para terapia, notas debilidad marcada e inestabilidad.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Al ponerse de pie para la terapia, el paciente presenta debilidad marcada e inestabilidad importante.",
+     "explain": "El hallazgo en el momento de intentar la actividad."
+    },
+    {
+     "cat": "b",
+     "text": "Es un paciente encamado hace 10 días por una hospitalización prolongada.",
+     "explain": "El contexto que explica el deterioro funcional."
+    },
+    {
+     "cat": "a",
+     "text": "Este hallazgo indica un alto riesgo de caída si continúo la actividad sin apoyo adicional.",
+     "explain": "Tu valoración del riesgo antes de continuar."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a suspender la bipedestación por hoy y solicitar apoyo de otra persona para las próximas sesiones.",
+     "explain": "La decisión y el ajuste de plan que propones."
+    }
+   ]
+  }
+ ],
+ "terapiarespiratoria": [
+  {
+   "title": "Caso 1 · Aumento del trabajo respiratorio en nebulización",
+   "scenario": "Durante una nebulización, el paciente presenta aumento súbito del trabajo respiratorio.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Durante la nebulización, el paciente presenta aumento súbito del trabajo respiratorio y tiraje.",
+     "explain": "El cambio agudo que observas durante la terapia."
+    },
+    {
+     "cat": "b",
+     "text": "Es un paciente con antecedente de asma, en manejo por una crisis moderada.",
+     "explain": "El contexto clínico de base."
+    },
+    {
+     "cat": "a",
+     "text": "Este cambio sugiere que la crisis se está agravando a pesar del tratamiento actual.",
+     "explain": "Tu valoración de que el manejo actual no es suficiente."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito avisar de inmediato al médico tratante para ajustar el manejo.",
+     "explain": "La acción urgente que tomas."
+    }
+   ]
+  },
+  {
+   "title": "Caso 2 · Secreciones abundantes y desaturación",
+   "scenario": "Al realizar terapia respiratoria, el paciente presenta secreciones abundantes y caída de la saturación.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "89%",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "Durante la terapia, el paciente presenta secreciones abundantes y la saturación bajó a 89%.",
+     "explain": "El hallazgo agudo durante el procedimiento."
+    },
+    {
+     "cat": "b",
+     "text": "Es un paciente con neumonía en manejo antibiótico, día 3 de tratamiento.",
+     "explain": "El contexto clínico relevante."
+    },
+    {
+     "cat": "a",
+     "text": "Esto sugiere que requiere manejo más agresivo de secreciones, posiblemente aspiración.",
+     "explain": "Tu valoración de lo que se necesita a continuación."
+    },
+    {
+     "cat": "r",
+     "text": "Voy a realizar aspiración de secreciones y notificar el hallazgo a enfermería y al médico.",
+     "explain": "La acción que tomas y a quién avisas."
+    }
+   ]
+  },
+  {
+   "title": "Caso 3 · Asincronía con el ventilador",
+   "scenario": "Durante la revisión, notas que un paciente en ventilación mecánica presenta asincronía con el ventilador.",
+   "vitals": {
+    "hr": "—",
+    "bp": "—",
+    "sat": "—",
+    "temp": "—",
+    "resp": "—"
+   },
+   "statements": [
+    {
+     "cat": "s",
+     "text": "El paciente en ventilación mecánica presenta asincronía marcada con el ventilador desde hace unos minutos.",
+     "explain": "El hallazgo actual que motiva tu aviso."
+    },
+    {
+     "cat": "b",
+     "text": "Está en ventilación mecánica por insuficiencia respiratoria aguda, con sedación en curso.",
+     "explain": "El contexto clínico y de manejo actual."
+    },
+    {
+     "cat": "a",
+     "text": "La asincronía puede indicar necesidad de ajuste de parámetros del ventilador o de la sedación.",
+     "explain": "Tu valoración técnica de la causa probable."
+    },
+    {
+     "cat": "r",
+     "text": "Necesito que el médico o el intensivista revise los parámetros del ventilador de inmediato.",
+     "explain": "La acción urgente que solicitas."
+    }
+   ]
+  }
+ ]
+}

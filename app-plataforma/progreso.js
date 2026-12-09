@@ -54,6 +54,14 @@
   var UMBRAL = 80;
   var EXTRAS_CUENTAN = false;
   var ORIGEN = { presentacion: { etq: 'Aprende', ico: '🎓' }, detecta: { etq: 'Detecta', ico: '🧭' }, simula: { etq: 'Simula', ico: '🎮' } };
+  // Juegos de Simula (clave → título) y, en el SBAR Challenge, un grupo de actividad por rol.
+  var JUEGOS_SIMULA = { 'neumonia-cero': 'Neumonía Cero', 'sbar-challenge': 'SBAR Challenge' };
+  var ROLES_SBAR = { medico: 'Médico/a', clinico: 'Enfermería y auxiliares', camillero: 'Camillero/a', laboratorio: 'Laboratorio',
+    consulta: 'Consulta externa', fono: 'Fonoaudiología', terapiafisica: 'Terapia física', terapiarespiratoria: 'Terapia respiratoria' };
+  function nombreActividad(a) {
+    if (a.actividad.indexOf('casos-') === 0) return 'Casos · ' + (ROLES_SBAR[a.actividad.slice(6)] || a.actividad.slice(6));
+    return a.actividad === 'escenario' ? 'Escenario completo' : 'Retos';
+  }
   var catalogos = null;   // promesa: presentaciones, escenarios de Detecta
   var datosPres = {};     // modulo-N -> promesa de presentacion.json
 
@@ -202,10 +210,10 @@
             var m = 0, x = 0, it = 0;
             g.acts.forEach(function (a) { m += a.mejor; x += a.max; it = Math.max(it, a.intentos); });
             var pct = x ? Math.round(m * 100 / x) : 0, o = ORIGEN[g.origen] || { etq: g.origen, ico: '•' };
-            var titulo = g.origen === 'simula' ? 'Neumonía Cero' : (cat.detecta[g.clave] || g.clave);
+            var titulo = g.origen === 'simula' ? (JUEGOS_SIMULA[g.clave] || g.clave) : (cat.detecta[g.clave] || g.clave);
             rej2.append(tarjeta({ etq: o.ico + ' ' + o.etq, titulo: titulo }, m + ' / ' + x + ' · ' + pct + ' %', pct,
               'Mejor resultado · ' + it + (it === 1 ? ' intento' : ' intentos') + ' · último ' + fechaCorta(ultimaFecha(g.acts)),
-              g.acts.map(function (a) { return [a.actividad === 'escenario' ? 'Escenario completo' : 'Retos', a.mejor + ' / ' + a.max, a.ultimo + ' / ' + a.max, String(a.intentos)]; })));
+              g.acts.map(function (a) { return [nombreActividad(a), a.mejor + ' / ' + a.max, a.ultimo + ' / ' + a.max, String(a.intentos)]; })));
           });
           cont.append(rej2);
         }

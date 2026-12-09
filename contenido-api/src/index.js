@@ -13,6 +13,7 @@
    ===================================================================== */
 
 import { CLAVES } from './claves.js';
+import { CLAVES_SBAR } from './claves-sbar.js';
 import { CABECERAS_SEGURIDAD } from './seguridad.js';
 
 const SESION_HORAS = 8;
@@ -93,8 +94,9 @@ async function usuarioActual(request, env) {
   const token = leerCookie(request, 'sid');
   if (!token || token.length < 32) return null;
   const fila = await env.DB.prepare(
-    `SELECT u.id, u.usuario, u.rol
+    `SELECT u.id, u.usuario, u.rol, p.nombre
        FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id
+       LEFT JOIN personas p ON p.cedula = u.usuario
       WHERE s.token_hash = ? AND s.expira > datetime('now') AND u.activo = 1`, // SQLITE: datetime('now')
   ).bind(await sha256Hex(token)).first();
   return fila || null;
@@ -1194,7 +1196,7 @@ async function guardarProgreso(request, env, usuario) {
     || !Array.isArray(d.resultados) || d.resultados.length < 1 || d.resultados.length > MAX_RESULTADOS) {
     return error(400, 'Resultado inválido.');
   }
-  const claves = CLAVES[d.origen + ':' + d.clave];
+  const claves = CLAVES[d.origen + ':' + d.clave] || CLAVES_SBAR[d.origen + ':' + d.clave];
   if (!claves) return error(400, 'Actividad desconocida.');
   const filas = [], vistas = new Set();
   for (const r of d.resultados) {

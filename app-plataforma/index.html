@@ -18,17 +18,19 @@
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./progreso.css?v=2">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
+<link rel="stylesheet" href="./juegos/sbar/sbar.css?v=1">
 <link rel="stylesheet" href="./detecta/detecta.css?v=2">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=conoce3" defer></script>
 <script src="./sesion.js?v=sinclave" defer></script>
-<script src="./progreso.js?v=inicio1" defer></script>
+<script src="./progreso.js?v=sbar1" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=asig2" defer></script>
 <script src="./visor.js" defer></script>
 <script src="./juegos/neumonia-cero/neumonia-cero.js" defer></script>
+<script src="./juegos/sbar/sbar.js?v=2" defer></script>
 <script src="./detecta/detecta.js?v=2" defer></script>
 </head>
 <body>
@@ -221,10 +223,25 @@
                 <button data-texto="juego.neumonia.boton" class="btn btn-acento" type="button" data-action="abrir-neumonia-cero">▶ Jugar</button>
               </div>
             </article>
+            <article class="game-card">
+              <img class="game-card-cover" src="./juegos/sbar/portada.svg" alt="Escudo SBAR sobre un monitor de signos vitales" width="1100" height="733" loading="lazy">
+              <div class="game-card-body">
+                <span class="game-card-tag">Comunicación efectiva</span>
+                <h3>SBAR Challenge</h3>
+                <p>Comunica para salvar vidas: clasifica la información de casos clínicos de tu rol en Situación, Antecedentes, Valoración y Recomendación.</p>
+                <ul class="game-card-meta">
+                  <li>🧩 3 casos por rol</li>
+                  <li>🩺 Según tu rol</li>
+                  <li>🔊 Con sonido</li>
+                </ul>
+                <button class="btn btn-acento" type="button" data-action="abrir-sbar">▶ Jugar</button>
+              </div>
+            </article>
           </div>
         </div>
 
         <div class="nz" id="neumonia-cero" aria-label="Juego Neumonía Cero" role="region" hidden></div>
+        <div class="sb" id="sbar-challenge" aria-label="Juego SBAR Challenge" role="region" hidden></div>
       </section>
 
       <!-- ---------- Detecta ---------- -->

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 733" role="img" aria-label="Escudo SBAR sobre un monitor de signos vitales">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123A66"/><stop offset="1" stop-color="#1D5FA6"/></linearGradient>
+  </defs>
+  <rect width="1100" height="733" fill="url(#f)"/>
+  <path d="M0,520 L200,520 L240,430 L290,610 L340,520 L470,520 L510,455 L555,585 L600,520 L1100,520" fill="none" stroke="#3EDC9A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <g transform="translate(405 90) scale(3.6)">
+    <path d="M38 2 L72 14 V42 C72 64 57 78 38 84 C19 78 4 64 4 42 V14 Z" fill="#fff" opacity=".95"/>
+    <path d="M38 8 L66 18 V42 C66 60 54 72 38 78 C22 72 10 60 10 42 V18 Z" fill="#2E7D5B"/>
+    <ellipse cx="38" cy="30" rx="20" ry="13" fill="#fff"/>
+    <path d="M26 41 L32 36 L38 41 Z" fill="#fff"/>
+    <text x="38" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="13" fill="#123A66">SBAR</text>
+    <path d="M22 58 q16 14 32 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="64" fill="#fff" text-anchor="middle">
+    <rect x="270" y="610" width="130" height="90" rx="16" fill="#D8493A"/><text x="335" y="676">S</text>
+    <rect x="430" y="610" width="130" height="90" rx="16" fill="#E3A93C"/><text x="495" y="676">B</text>
+    <rect x="590" y="610" width="130" height="90" rx="16" fill="#1D5FA6" stroke="#fff" stroke-width="3"/><text x="655" y="676">A</text>
+    <rect x="750" y="610" width="130" height="90" rx="16" fill="#2E9C6B"/><text x="815" y="676">R</text>
+  </g>
+</svg>
