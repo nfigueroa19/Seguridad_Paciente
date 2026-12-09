@@ -203,6 +203,7 @@ body.ss-curso-editando{padding-bottom:150px;}
 .ss-buscar-icono{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:1rem; opacity:.6; pointer-events:none;}
 .ss-buscar .ss-buscar-campo{width:100%; margin:0; box-sizing:border-box; padding:11px 16px 11px 42px; font:inherit; color:inherit; background:var(--blanco); border:1.5px solid var(--borde); border-radius:999px; box-shadow:0 1px 3px rgba(0,0,0,.06); transition:border-color .15s, box-shadow .15s;}
 .ss-buscar .ss-buscar-campo:focus{outline:none; border-color:#2E8B57; box-shadow:0 0 0 4px rgba(46,139,87,.18);}
+.ss-personal-acciones{margin-left:auto; display:flex; flex-wrap:wrap; gap:8px;}
 .ss-limpiar-filtros{background:none; border:0; padding:6px 4px; font:inherit; font-size:.88rem; color:#145A32; text-decoration:underline; cursor:pointer;}
 .ss-cargando{opacity:.5; transition:opacity .15s;}
 .ss-filtro-btn{display:inline-flex; align-items:center; gap:6px; background:none; border:0; padding:2px 6px; margin:-2px -6px; font:inherit; font-weight:700; color:inherit; cursor:pointer; border-radius:6px; text-align:left;}

@@ -6,6 +6,8 @@
    - Búsqueda en cédula, nombre, grupo, proceso y entidad (cada palabra debe aparecer).
    - Filtros tipo Excel en «Registro», «Grupo» y «Entidad» (se aplican en el servidor).
    - El detalle de una persona se pide al hacer clic en su fila.
+   - «Agregar persona»: alta en la tabla de personal de quien no aparece en la lista (podrá registrarse con su cédula).
+   - «Descargar Excel»: baja todas las filas que cumplen la búsqueda y los filtros del momento (sin paginar).
    Todo se inserta con textContent, nunca con innerHTML.
    ===================================================================== */
 (function () {
@@ -23,11 +25,15 @@
   // Valores elegidos en cada filtro; vacío = sin filtro.
   var filtros = { registro: [], grupo: [], entidad: [] };
   var opciones = { registro: [{ v: 'si', t: 'Registrado' }, { v: 'no', t: 'No registrado aún' }], grupo: null, entidad: null };
+  var listas = null; // áreas, cargos, perfiles, procesos y entidades existentes (para el formulario de alta)
+  var VENDOR = 'vendor/';
   var botonesFiltro = {};
 
   /* ---------- Estructura ---------- */
   var buscador = h('input', { type: 'search', class: 'ss-buscar-campo', placeholder: 'Buscar por nombre, cédula, grupo, proceso o entidad', 'aria-label': 'Buscar persona', maxlength: 120, autocomplete: 'off' });
   var limpiarTodo = h('button', { type: 'button', class: 'ss-limpiar-filtros', hidden: true }, 'Quitar filtros');
+  var agregar = h('button', { type: 'button', class: 'btn btn-sm' }, '➕ Agregar persona');
+  var descargar = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, '⬇ Descargar Excel');
   var cuerpo = h('tbody');
   var anterior = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, '← Anterior');
   var siguiente = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, 'Siguiente →');
@@ -51,7 +57,8 @@
     h('h2', {}, '👥 Personal'),
     h('div', { class: 'ss-personal-barra' },
       h('label', { class: 'ss-buscar' }, h('span', { class: 'ss-buscar-icono', 'aria-hidden': 'true' }, '🔍'), buscador),
-      limpiarTodo),
+      limpiarTodo,
+      h('span', { class: 'ss-personal-acciones' }, agregar, descargar)),
     h('div', { class: 'ss-tabla-caja' }, tabla),
     h('div', { class: 'ss-paginacion' }, anterior, indicador, siguiente));
 
@@ -83,12 +90,18 @@
     limpiarTodo.hidden = !hayFiltros();
   }
 
-  function cargar() {
-    var este = ++pedido;
+  // Búsqueda y filtros del momento (los usa la tabla y la descarga a Excel).
+  function parametros() {
     var p = new URLSearchParams();
-    p.set('pagina', pagina);
     if (busqueda) p.set('q', busqueda);
     Object.keys(filtros).forEach(function (k) { filtros[k].forEach(function (v) { p.append(k, v); }); });
+    return p;
+  }
+
+  function cargar() {
+    var este = ++pedido;
+    var p = parametros();
+    p.set('pagina', pagina);
     pintarEstadoFiltros();
     cuerpo.classList.add('ss-cargando');
     api('GET', 'admin/personas?' + p.toString()).then(function (r) {
@@ -243,7 +256,21 @@
         ? [dato('Registro', 'Registrado' + (p.activo ? '' : ' (cuenta desactivada)')), dato('Rol', ETIQUETA_ROL[p.rol] || p.rol),
           dato('Grupo', p.grupo), dato('Registrado desde', (p.creado || '').slice(0, 10))]
         : [dato('Registro', 'No registrado aún')];
+      var puedeBorrar = !p.registrado || p.rol === 'usuario';
+      var editar = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, '✏️ Editar datos');
+      editar.addEventListener('click', function () {
+        formularioPersona(p, function (r) {
+          avisar('Datos actualizados.');
+          m.cerrar(); cargar();
+          detalle(r.cedula, r.nombre);
+        });
+      });
+      var eliminar = puedeBorrar ? h('button', { type: 'button', class: 'btn btn-sm btn-peligro' }, '🗑 Eliminar') : null;
+      if (eliminar) eliminar.addEventListener('click', function () {
+        confirmarEliminar(p, function () { m.cerrar(); cargar(); });
+      });
       var bloques = [
+        h('div', { class: 'ss-fila' }, editar, eliminar),
         h('dl', { class: 'ss-datos' }, dato('Cédula', p.cedula), dato('Área', p.area), dato('Cargo', p.cargo),
           dato('Perfil', p.perfil), dato('Proceso', p.proceso), dato('Entidad', p.entidad)),
         h('h3', {}, 'Cuenta en el aplicativo'),
@@ -269,6 +296,141 @@
     pintarDetalle(m, cedula).catch(function (e) { m.cerrar(); avisar(e.message, false); });
   }
 
+  /* ---------- Agregar persona ---------- */
+  // Área: lista cerrada. Cargo, perfil, proceso y entidad: se escribe o se elige de lo que ya existe en la base
+  // (así se evitan variantes mal escritas, pero se puede poner uno nuevo si hace falta).
+  function campoLista(titulo, nombre, opciones, requerido) {
+    var id = 'ss-lista-' + nombre;
+    var entrada = h('input', { type: 'text', maxlength: 120, list: id, autocomplete: 'off', placeholder: 'Elige o escribe' });
+    return { entrada: entrada, fila: h('label', {}, titulo + (requerido ? ' *' : ''),
+      entrada, h('datalist', { id: id }, (opciones || []).map(function (o) { return h('option', { value: o }); }))) };
+  }
+
+  // Formulario único para agregar (inicial = null) y editar (inicial = datos de la persona).
+  // alGuardar(respuesta, m) se llama tras guardar con éxito.
+  function formularioPersona(inicial, alGuardar) {
+    if (!listas) { avisar('Las listas del formulario aún se están cargando. Intenta de nuevo en un momento.', false); return; }
+    var editando = !!inicial;
+    var m = modal(editando ? 'Editar datos' : 'Agregar persona', 'ss-ancho');
+    var cedula = h('input', { type: 'text', inputmode: 'numeric', maxlength: 15, required: true, autocomplete: 'off', placeholder: 'Solo números' });
+    var nombre = h('input', { type: 'text', maxlength: 120, required: true, autocomplete: 'off', placeholder: 'Nombres y apellidos' });
+    var area = h('select', { required: true }, [h('option', { value: '' }, 'Elige el área')].concat(listas.areas.map(function (a) { return h('option', { value: a }, a); })));
+    var cargo = campoLista('Cargo', 'cargo', listas.cargos);
+    var perfil = campoLista('Perfil / formación', 'perfil', listas.perfiles);
+    var proceso = campoLista('Proceso / servicio', 'proceso', listas.procesos);
+    var entidad = campoLista('Entidad / contratista', 'entidad', listas.entidades);
+    if (editando) {
+      cedula.value = inicial.cedula; nombre.value = inicial.nombre; area.value = inicial.area || '';
+      cargo.entrada.value = inicial.cargo || ''; perfil.entrada.value = inicial.perfil || '';
+      proceso.entrada.value = inicial.proceso || ''; entidad.entrada.value = inicial.entidad || '';
+    }
+    var guardar = h('button', { class: 'btn', type: 'submit' }, editando ? 'Guardar cambios' : 'Agregar');
+    var aviso = editando
+      ? (inicial.registrado ? 'Si cambias la cédula, la persona ingresará con la cédula nueva (su cuenta y su progreso se conservan).' : 'Cambia los datos que necesites. Los campos con * son obligatorios.')
+      : 'Úsalo solo si la persona no aparece al buscarla. Queda en la lista del personal y podrá crear su cuenta con su cédula. Los campos con * son obligatorios.';
+    var form = h('form', { class: 'ss-tira' },
+      h('p', { class: 'ss-nota' }, aviso),
+      h('div', { class: 'ss-cols' }, h('label', {}, 'Cédula *', cedula), h('label', {}, 'Área *', area)),
+      h('label', {}, 'Nombre completo *', nombre),
+      cargo.fila, perfil.fila, proceso.fila, entidad.fila,
+      h('div', { class: 'ss-fila' }, guardar, h('button', { class: 'btn btn-outline', type: 'button', onclick: m.cerrar }, 'Cancelar')));
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      S.accion(guardar, function () {
+        return api(editando ? 'PATCH' : 'POST', 'admin/personas' + (editando ? '/' + encodeURIComponent(inicial.cedula) : ''), {
+          cedula: cedula.value, nombre: nombre.value, area: area.value,
+          cargo: cargo.entrada.value, perfil: perfil.entrada.value, proceso: proceso.entrada.value, entidad: entidad.entrada.value
+        }).then(function (r) {
+          m.cerrar();
+          // Las listas pueden haber ganado un valor nuevo (p. ej. una entidad): se vuelven a pedir.
+          cargarOpciones();
+          alGuardar(r);
+        });
+      });
+    });
+    m.cuerpo.append(form);
+    (editando ? nombre : cedula).focus();
+  }
+
+  function formularioAgregar() {
+    formularioPersona(null, function (r) {
+      avisar('Persona agregada: ' + r.nombre + '.');
+      buscador.value = r.cedula; busqueda = r.cedula; pagina = 1; cargar();
+    });
+  }
+
+  /* ---------- Eliminar persona ---------- */
+  // Confirmación en dos pasos: se muestra qué se borra y hay que escribir la cédula para habilitar el botón.
+  function confirmarEliminar(p, alEliminar) {
+    var m = modal('Eliminar persona', 'ss-ancho');
+    var entrada = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'Escribe la cédula para confirmar', placeholder: p.cedula });
+    var borrar = h('button', { class: 'btn btn-peligro', type: 'button', disabled: true }, 'Eliminar definitivamente');
+    var lista = [h('li', {}, 'Sus datos en la lista del personal (' + p.nombre + ', cédula ' + p.cedula + ').')];
+    if (p.registrado) {
+      lista.push(h('li', {}, 'Su cuenta en el aplicativo y sus sesiones abiertas.'));
+      lista.push(h('li', {}, 'Su progreso: ' + p.intentos + ' resultado' + (p.intentos === 1 ? '' : 's') + ' en actividades.'));
+      lista.push(h('li', {}, 'Sus cursos asignados (' + p.cursos.length + ') y su historial de asignaciones.'));
+    }
+    entrada.addEventListener('input', function () { borrar.disabled = entrada.value.replace(/\D/g, '') !== p.cedula; });
+    borrar.addEventListener('click', function () {
+      S.accion(borrar, function () {
+        return api('DELETE', 'admin/personas/' + encodeURIComponent(p.cedula), { confirmar: p.cedula }).then(function () {
+          m.cerrar(); alEliminar(); avisar('Persona eliminada.');
+        });
+      });
+    });
+    m.cuerpo.append(
+      h('p', {}, 'Vas a eliminar a esta persona y todo lo relacionado. Esto no se puede deshacer:'),
+      h('ul', { class: 'ss-historial' }, lista),
+      h('label', { class: 'ss-tira' }, 'Para confirmar, escribe su cédula (' + p.cedula + ')', entrada),
+      h('div', { class: 'ss-fila' }, borrar, h('button', { class: 'btn btn-outline', type: 'button', onclick: m.cerrar }, 'Cancelar')));
+    entrada.focus();
+  }
+
+  /* ---------- Descargar Excel ---------- */
+  var COLUMNAS_EXCEL = [
+    ['Cédula', 'cedula'], ['Nombre', 'nombre'], ['Área', 'area'], ['Cargo', 'cargo'], ['Perfil', 'perfil'],
+    ['Proceso', 'proceso'], ['Entidad', 'entidad'], ['Registro en el aplicativo', 'registro'], ['Grupo', 'grupo'],
+    ['Rol', 'rol'], ['Cuenta activa', 'activa'], ['Registrado desde', 'creado'], ['Cursos asignados', 'cursos_asignados']
+  ];
+
+  function cargarLibreriaExcel() {
+    if (window.XLSX) return Promise.resolve();
+    return new Promise(function (ok, mal) {
+      var sc = document.createElement('script');
+      sc.src = VENDOR + 'sheetjs/xlsx.mini.min.js'; sc.async = true;
+      sc.onload = ok;
+      sc.onerror = function () { mal(new Error('No se pudo cargar el generador de Excel.')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function descargarExcel() {
+    S.accion(descargar, function () {
+      return Promise.all([api('GET', 'admin/personas/exportar?' + parametros().toString()), cargarLibreriaExcel()]).then(function (res) {
+        var filas = res[0].filas;
+        if (!filas.length) { avisar('No hay filas para descargar con la búsqueda y los filtros actuales.', false); return; }
+        var datos = [COLUMNAS_EXCEL.map(function (c) { return c[0]; })].concat(filas.map(function (f) {
+          var v = {
+            cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
+            registro: f.registrado ? 'Registrado' : 'No registrado aún', grupo: f.grupo || '', rol: f.rol ? (ETIQUETA_ROL[f.rol] || f.rol) : '',
+            activa: f.activo == null ? '' : (f.activo ? 'Sí' : 'No'), creado: (f.creado || '').slice(0, 10),
+            cursos_asignados: f.cursos_asignados == null ? '' : f.cursos_asignados
+          };
+          // Todo como texto: así Excel no quita ceros ni convierte las cédulas a notación científica.
+          return COLUMNAS_EXCEL.map(function (c) { return v[c[1]] == null ? '' : String(v[c[1]]); });
+        }));
+        var hoja = window.XLSX.utils.aoa_to_sheet(datos);
+        hoja['!cols'] = [12, 36, 14, 28, 26, 26, 24, 22, 28, 16, 14, 16, 16].map(function (w) { return { wch: w }; });
+        hoja['!autofilter'] = { ref: hoja['!ref'] };
+        var libro = window.XLSX.utils.book_new();
+        window.XLSX.utils.book_append_sheet(libro, hoja, 'Personal');
+        window.XLSX.writeFile(libro, 'personal-' + new Date().toISOString().slice(0, 10) + '.xlsx');
+        avisar('Excel descargado: ' + filas.length + ' personas' + (hayFiltros() || busqueda ? ' (con los filtros actuales).' : '.'));
+      });
+    });
+  }
+
   /* ---------- Eventos y arranque ---------- */
   buscador.addEventListener('input', function () {
     clearTimeout(temporizador);
@@ -278,6 +440,8 @@
     filtros = { registro: [], grupo: [], entidad: [] };
     pagina = 1; cargar();
   });
+  agregar.addEventListener('click', formularioAgregar);
+  descargar.addEventListener('click', descargarExcel);
   anterior.addEventListener('click', function () { pagina--; cargar(); });
   siguiente.addEventListener('click', function () { pagina++; cargar(); });
 
@@ -286,9 +450,14 @@
     if (iniciado || vista.hidden) return;
     iniciado = true;
     cargar();
+    cargarOpciones();
+  }
+
+  function cargarOpciones() {
     api('GET', 'admin/personas/filtros').then(function (f) {
       opciones.grupo = [{ v: SIN_GRUPO, t: '(Sin grupo)' }].concat(f.grupos.map(function (g) { return { v: g, t: g }; }));
       opciones.entidad = f.entidades.map(function (e) { return { v: e, t: e }; });
+      listas = { areas: f.areas, cargos: f.cargos, perfiles: f.perfiles, procesos: f.procesos, entidades: f.entidades };
     }).catch(function (e) { avisar(e.message, false); });
   }
   new MutationObserver(alMostrar).observe(vista, { attributes: true, attributeFilter: ['hidden'] });

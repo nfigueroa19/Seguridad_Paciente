@@ -693,42 +693,162 @@ async function rutasTextos(request, env, usuario, partes) {
 const PERSONAS_POR_PAGINA = 50;
 const SIN_GRUPO = '__sin_grupo__'; // valor del filtro de grupo para quien aún no se registra
 
+// Áreas permitidas (lista cerrada, la misma de la base unificada).
+const AREAS_PERSONAL = ['Asistencial', 'Administrativo', 'Logístico', 'Gerencial'];
+const RE_CEDULA = /^\d{5,15}$/;
+const MAX_EXPORTAR = 5000;
+
+// Búsqueda y filtros del listado (los mismos para la tabla y para la descarga en Excel).
+// Tope de variables por consulta en D1: 100 (5 palabras x 5 columnas + 13 grupos + 40 entidades + límite y desplazamiento).
+function filtroPersonas(url) {
+  const conds = [];
+  const args = [];
+  // Búsqueda: cada palabra debe aparecer en alguna de estas columnas (cédula, nombre, grupo, proceso o entidad).
+  const palabras = (url.searchParams.get('q') ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
+  for (const palabra of palabras) {
+    const patron = '%' + palabra.slice(0, 40).replace(/[\\%_]/g, '\\$&') + '%';
+    conds.push("(p.nombre LIKE ? ESCAPE '\\' OR p.cedula LIKE ? ESCAPE '\\' OR g.nombre LIKE ? ESCAPE '\\' OR p.proceso LIKE ? ESCAPE '\\' OR p.entidad LIKE ? ESCAPE '\\')");
+    args.push(patron, patron, patron, patron, patron);
+  }
+  // Filtros por columna (como en Excel): valores exactos elegidos; vacío = sin filtro.
+  const registro = url.searchParams.getAll('registro');
+  if (registro.includes('si') !== registro.includes('no')) conds.push(registro.includes('si') ? 'u.id IS NOT NULL' : 'u.id IS NULL');
+  const grupos = url.searchParams.getAll('grupo').slice(0, 20);
+  if (grupos.length) {
+    const nombres = grupos.filter((g) => g !== SIN_GRUPO);
+    const partesGrupo = [];
+    if (grupos.includes(SIN_GRUPO)) partesGrupo.push('g.nombre IS NULL');
+    if (nombres.length) { partesGrupo.push(`g.nombre IN (${nombres.map(() => '?').join(',')})`); args.push(...nombres); }
+    conds.push('(' + partesGrupo.join(' OR ') + ')');
+  }
+  const entidades = url.searchParams.getAll('entidad').slice(0, 40);
+  if (entidades.length) { conds.push(`p.entidad IN (${entidades.map(() => '?').join(',')})`); args.push(...entidades); }
+  return { filtro: conds.length ? 'WHERE ' + conds.join(' AND ') : '', args };
+}
+
+// Valida y normaliza los datos de una persona (alta y edición).
+function validarPersona(d) {
+  if (!d || typeof d.cedula !== 'string') return { error: 'Escribe la cédula.' };
+  const cedula = d.cedula.replace(/[.\s]/g, '');
+  if (!RE_CEDULA.test(cedula)) return { error: 'La cédula debe tener solo números (entre 5 y 15 dígitos).' };
+  if (!cadena(d.nombre, 120, 3)) return { error: 'Escribe el nombre completo.' };
+  if (!AREAS_PERSONAL.includes(d.area)) return { error: 'Elige el área.' };
+  for (const campo of ['cargo', 'perfil', 'proceso', 'entidad']) {
+    if (d[campo] != null && !cadena(d[campo], 120)) return { error: `El campo ${campo} es demasiado largo.` };
+  }
+  const limpio = (v) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '');
+  return { cedula, nombre: limpio(d.nombre).toLocaleUpperCase('es-CO'), area: d.area, cargo: limpio(d.cargo), perfil: limpio(d.perfil), proceso: limpio(d.proceso), entidad: limpio(d.entidad) };
+}
+
 async function rutasPersonas(request, env, usuario, url, partes) {
   const metodo = request.method;
-  // Opciones de los filtros por columna (se piden una sola vez al abrir el panel).
+  // Opciones de los filtros por columna y de las listas del formulario «Agregar persona» (se piden una sola vez al abrir el panel).
   if (metodo === 'GET' && partes.length === 1 && partes[0] === 'filtros') {
-    const [gr, en] = await env.DB.batch([
+    const distintos = (col) => env.DB.prepare(`SELECT DISTINCT ${col} AS v FROM personas WHERE ${col} <> '' ORDER BY ${col} COLLATE NOCASE`);
+    const [gr, en, ca, pe, pr] = await env.DB.batch([
       env.DB.prepare('SELECT nombre FROM grupos ORDER BY orden'),
-      env.DB.prepare("SELECT DISTINCT entidad FROM personas WHERE entidad <> '' ORDER BY entidad"),
+      distintos('entidad'), distintos('cargo'), distintos('perfil'), distintos('proceso'),
     ]);
-    return json({ grupos: gr.results.map((r) => r.nombre), entidades: en.results.map((r) => r.entidad) });
+    const v = (r) => r.results.map((x) => x.v);
+    return json({ grupos: gr.results.map((r) => r.nombre), entidades: v(en), areas: AREAS_PERSONAL, cargos: v(ca), perfiles: v(pe), procesos: v(pr) });
+  }
+  // Descarga en Excel: las mismas filas que muestra la tabla con los filtros del momento, sin paginar.
+  if (metodo === 'GET' && partes.length === 1 && partes[0] === 'exportar') {
+    const { filtro, args } = filtroPersonas(url);
+    const { results } = await env.DB.prepare(
+      `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
+              u.id AS usuario_id, u.rol, u.activo, u.creado, g.nombre AS grupo,
+              (SELECT COUNT(*) FROM curso_asignaciones a WHERE a.usuario_id = u.id) AS cursos_asignados
+         FROM personas p
+         LEFT JOIN usuarios u ON u.usuario = p.cedula
+         LEFT JOIN grupos g ON g.id = u.grupo_id
+         ${filtro}
+        ORDER BY p.nombre, p.cedula
+        LIMIT ?`
+    ).bind(...args, MAX_EXPORTAR).all();
+    await auditar(env, usuario.id, 'exportar', 'personas', null, `${results.length} filas`);
+    return json({ filas: results.map((f) => ({
+      cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
+      registrado: f.usuario_id != null, grupo: f.grupo, rol: f.rol, activo: f.usuario_id != null ? f.activo === 1 : null,
+      creado: f.creado, cursos_asignados: f.usuario_id != null ? f.cursos_asignados : null,
+    })) });
+  }
+  // Agregar a alguien que no aparece en la lista del personal: queda en `personas` y podrá registrarse con su cédula.
+  if (metodo === 'POST' && partes.length === 0) {
+    const v = validarPersona(await leerJson(request));
+    if (v.error) return error(400, v.error);
+    if (await env.DB.prepare('SELECT 1 AS x FROM personas WHERE cedula = ?').bind(v.cedula).first()) return error(409, 'Esa cédula ya está en la lista del personal.');
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO personas (cedula, nombre, area, cargo, perfil, proceso, entidad) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .bind(v.cedula, v.nombre, v.area, v.cargo, v.perfil, v.proceso, v.entidad),
+      stmtAuditoria(env, usuario.id, 'crear', 'persona', v.cedula, null),
+    ]);
+    return json({ ok: true, cedula: v.cedula, nombre: v.nombre }, 201);
+  }
+  // Editar cualquier dato de la persona (también la cédula: si ya tiene cuenta, la cuenta la sigue).
+  if (metodo === 'PATCH' && partes.length === 1) {
+    const v = validarPersona(await leerJson(request));
+    if (v.error) return error(400, v.error);
+    const actual = partes[0];
+    const [persona, cuenta] = await env.DB.batch([
+      env.DB.prepare('SELECT cedula FROM personas WHERE cedula = ?').bind(actual),
+      env.DB.prepare('SELECT id, rol FROM usuarios WHERE usuario = ?').bind(actual),
+    ]);
+    if (!persona.results[0]) return error(404, 'Persona no encontrada.');
+    const sentencias = [];
+    if (v.cedula !== actual) {
+      if (cuenta.results[0] && cuenta.results[0].rol !== 'usuario') return error(409, 'Esa persona tiene una cuenta con rol elevado: su cédula no se cambia desde el panel.');
+      const [enPersonas, enUsuarios] = await env.DB.batch([
+        env.DB.prepare('SELECT 1 AS x FROM personas WHERE cedula = ?').bind(v.cedula),
+        env.DB.prepare('SELECT 1 AS x FROM usuarios WHERE usuario = ?').bind(v.cedula),
+      ]);
+      if (enPersonas.results[0] || enUsuarios.results[0]) return error(409, 'Esa cédula ya está en uso.');
+      if (cuenta.results[0]) sentencias.push(env.DB.prepare('UPDATE usuarios SET usuario = ? WHERE id = ?').bind(v.cedula, cuenta.results[0].id));
+    }
+    sentencias.push(
+      env.DB.prepare(`UPDATE personas SET cedula = ?, nombre = ?, area = ?, cargo = ?, perfil = ?, proceso = ?, entidad = ?, actualizado = datetime('now') WHERE cedula = ?`) // SQLITE: datetime
+        .bind(v.cedula, v.nombre, v.area, v.cargo, v.perfil, v.proceso, v.entidad, actual),
+      stmtAuditoria(env, usuario.id, 'editar', 'persona', actual, v.cedula !== actual ? `cédula nueva: ${v.cedula}` : null),
+    );
+    await env.DB.batch(sentencias);
+    return json({ ok: true, cedula: v.cedula, nombre: v.nombre });
+  }
+  // Eliminar a la persona con todo lo relacionado (editor y admin; el cliente pide escribir la cédula para confirmar).
+  if (metodo === 'DELETE' && partes.length === 1) {
+    const cedula = partes[0];
+    const d = await leerJson(request);
+    if (!d || d.confirmar !== cedula) return error(400, 'Falta la confirmación: escribe la cédula de la persona.');
+    const [persona, cuenta] = await env.DB.batch([
+      env.DB.prepare('SELECT cedula FROM personas WHERE cedula = ?').bind(cedula),
+      env.DB.prepare('SELECT id, rol FROM usuarios WHERE usuario = ?').bind(cedula),
+    ]);
+    if (!persona.results[0]) return error(404, 'Persona no encontrada.');
+    const c = cuenta.results[0];
+    if (c && c.id === usuario.id) return error(409, 'No puedes eliminar tu propia cuenta.');
+    if (c && c.rol !== 'usuario') return error(409, 'Esa persona tiene una cuenta con rol elevado: no se elimina desde el panel.');
+    const sentencias = [];
+    if (c) {
+      sentencias.push(
+        env.DB.prepare('DELETE FROM progreso_intentos WHERE usuario_id = ?').bind(c.id),
+        env.DB.prepare('DELETE FROM curso_asignaciones WHERE usuario_id = ?').bind(c.id),
+        env.DB.prepare('DELETE FROM curso_asignaciones_historial WHERE usuario_id = ?').bind(c.id),
+        env.DB.prepare('UPDATE curso_asignaciones SET asignado_por = NULL WHERE asignado_por = ?').bind(c.id),
+        env.DB.prepare('UPDATE curso_asignaciones_historial SET por = NULL WHERE por = ?').bind(c.id),
+        env.DB.prepare('DELETE FROM sesiones WHERE usuario_id = ?').bind(c.id),
+        env.DB.prepare('DELETE FROM auditoria WHERE usuario_id = ?').bind(c.id),
+        env.DB.prepare('DELETE FROM usuarios WHERE id = ?').bind(c.id),
+      );
+    }
+    sentencias.push(
+      env.DB.prepare('DELETE FROM personas WHERE cedula = ?').bind(cedula),
+      stmtAuditoria(env, usuario.id, 'borrar', 'persona', cedula, c ? 'con cuenta y progreso' : 'sin cuenta'),
+    );
+    await env.DB.batch(sentencias);
+    return json({ ok: true });
   }
   if (metodo === 'GET' && partes.length === 0) {
     const pagina = Math.max(1, Math.min(Number(url.searchParams.get('pagina')) || 1, 1000));
-    // Búsqueda: cada palabra debe aparecer en alguna de estas columnas (cédula, nombre, grupo, proceso o entidad).
-    // Tope de variables por consulta en D1: 100 (5 palabras x 5 columnas + 13 grupos + 40 entidades + límite y desplazamiento).
-    const conds = [];
-    const args = [];
-    const palabras = (url.searchParams.get('q') ?? '').trim().split(/\s+/).filter(Boolean).slice(0, 5);
-    for (const palabra of palabras) {
-      const patron = '%' + palabra.slice(0, 40).replace(/[\\%_]/g, '\\$&') + '%';
-      conds.push("(p.nombre LIKE ? ESCAPE '\\' OR p.cedula LIKE ? ESCAPE '\\' OR g.nombre LIKE ? ESCAPE '\\' OR p.proceso LIKE ? ESCAPE '\\' OR p.entidad LIKE ? ESCAPE '\\')");
-      args.push(patron, patron, patron, patron, patron);
-    }
-    // Filtros por columna (como en Excel): valores exactos elegidos; vacío = sin filtro.
-    const registro = url.searchParams.getAll('registro');
-    if (registro.includes('si') !== registro.includes('no')) conds.push(registro.includes('si') ? 'u.id IS NOT NULL' : 'u.id IS NULL');
-    const grupos = url.searchParams.getAll('grupo').slice(0, 20);
-    if (grupos.length) {
-      const nombres = grupos.filter((g) => g !== SIN_GRUPO);
-      const partesGrupo = [];
-      if (grupos.includes(SIN_GRUPO)) partesGrupo.push('g.nombre IS NULL');
-      if (nombres.length) { partesGrupo.push(`g.nombre IN (${nombres.map(() => '?').join(',')})`); args.push(...nombres); }
-      conds.push('(' + partesGrupo.join(' OR ') + ')');
-    }
-    const entidades = url.searchParams.getAll('entidad').slice(0, 40);
-    if (entidades.length) { conds.push(`p.entidad IN (${entidades.map(() => '?').join(',')})`); args.push(...entidades); }
-    const filtro = conds.length ? 'WHERE ' + conds.join(' AND ') : '';
+    const { filtro, args } = filtroPersonas(url);
     const [total, lista] = await env.DB.batch([
       env.DB.prepare(
         `SELECT COUNT(*) AS n FROM personas p
@@ -766,8 +886,9 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     let cursos = [];
     let historial = [];
     let porGrupo = [];
+    let intentos = 0;
     if (persona.usuario_id != null) {
-      const [asig, hist, pg] = await env.DB.batch([
+      const [asig, hist, pg, inte] = await env.DB.batch([
         env.DB.prepare(
           `SELECT c.id, c.titulo, a.fecha
              FROM curso_asignaciones a JOIN cursos c ON c.id = a.curso_id
@@ -780,7 +901,9 @@ async function rutasPersonas(request, env, usuario, url, partes) {
         ).bind(persona.usuario_id),
         // Cursos que le llegan por pertenecer a un grupo al que se asignaron.
         env.DB.prepare('SELECT cg.curso_id FROM curso_grupos cg JOIN usuarios u ON u.grupo_id = cg.grupo_id WHERE u.id = ?').bind(persona.usuario_id),
+        env.DB.prepare('SELECT COUNT(*) AS n FROM progreso_intentos WHERE usuario_id = ?').bind(persona.usuario_id),
       ]);
+      intentos = inte.results[0].n;
       cursos = asig.results;
       historial = hist.results;
       porGrupo = pg.results.map((r) => r.curso_id);
@@ -789,7 +912,7 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     const catalogo = (await env.DB.prepare('SELECT id, titulo, publicado, obligatorio FROM cursos ORDER BY orden, id').all()).results
       .map((c) => ({ id: c.id, titulo: c.titulo, publicado: c.publicado === 1, obligatorio: c.obligatorio === 1 }));
     const { usuario_id, ...datos } = persona;
-    return json({ ...datos, registrado: usuario_id != null, cursos, porGrupo, historial, catalogo });
+    return json({ ...datos, registrado: usuario_id != null, cursos, porGrupo, historial, catalogo, intentos });
   }
   // Asignar o quitar cursos: se envía la lista completa y el servidor calcula qué se agregó y qué se quitó.
   if (metodo === 'PUT' && partes.length === 2 && partes[1] === 'cursos') {
