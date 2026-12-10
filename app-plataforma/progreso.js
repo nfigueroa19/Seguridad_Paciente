@@ -175,7 +175,7 @@
       var cat = r.cat, cursos = r.cursos, extras = r.extras;
       {
         cont.replaceChildren();
-        if (!cursos.length && !extras.length) { cont.append(el('p', 'pg-vacio', vacio || 'Aún no hay resultados guardados.')); return; }
+        if (!cursos.length && !extras.length && !Object.keys(cat.detecta).length && !Object.keys(JUEGOS_SIMULA).length) { cont.append(el('p', 'pg-vacio', vacio || 'Aún no hay resultados guardados.')); return; }
 
         var ge = general(cursos, extras), evaluables = ge.evaluables, total = ge.total, sumados = ge.sumados;
         var caja = el('div', 'pg-general');
@@ -203,15 +203,27 @@
           cont.append(rej);
         }
 
-        if (extras.length) {
+        // Se listan TODOS los juegos de Simula y escenarios de Detecta (como los cursos), jugados o no;
+        // los que aún no tienen resultados salen «Sin iniciar». Se añaden al final los que tengan resultados y ya no estén en el catálogo.
+        var lista = [];
+        function aLista(origen, clave) {
+          var g = extras.filter(function (x) { return x.origen === origen && x.clave === clave; })[0];
+          lista.push(g || { origen: origen, clave: clave, acts: [] });
+        }
+        Object.keys(JUEGOS_SIMULA).forEach(function (k) { aLista('simula', k); });
+        Object.keys(cat.detecta).forEach(function (k) { aLista('detecta', k); });
+        extras.forEach(function (g) { if (lista.indexOf(g) < 0) lista.push(g); });
+
+        if (lista.length) {
           cont.append(el('h3', 'pg-sec', 'Práctica extra'));
           cont.append(el('p', 'pg-nota', EXTRAS_CUENTAN ? 'Estas actividades cuentan para el avance.' : 'Detecta y Simula son práctica adicional: se guardan, pero no cuentan para el avance general.'));
           var rej2 = el('div', 'pg-rejilla');
-          extras.forEach(function (g) {
+          lista.forEach(function (g) {
             var m = 0, x = 0, it = 0;
             g.acts.forEach(function (a) { m += a.mejor; x += a.max; it = Math.max(it, a.intentos); });
             var pct = x ? Math.round(m * 100 / x) : 0, o = ORIGEN[g.origen] || { etq: g.origen, ico: '•' };
             var titulo = g.origen === 'simula' ? (JUEGOS_SIMULA[g.clave] || g.clave) : (cat.detecta[g.clave] || g.clave);
+            if (!g.acts.length) { rej2.append(tarjeta({ etq: o.ico + ' ' + o.etq, titulo: titulo, estado: ['s', 'Sin iniciar'] }, '', 0, 'Aún no se ha jugado.', [])); return; }
             rej2.append(tarjeta({ etq: o.ico + ' ' + o.etq, titulo: titulo }, m + ' / ' + x + ' · ' + pct + ' %', pct,
               'Mejor resultado · ' + it + (it === 1 ? ' intento' : ' intentos') + ' · último ' + fechaCorta(ultimaFecha(g.acts)),
               g.acts.map(function (a) { return [nombreActividad(a), a.mejor + ' / ' + a.max, a.ultimo + ' / ' + a.max, String(a.intentos)]; })));
