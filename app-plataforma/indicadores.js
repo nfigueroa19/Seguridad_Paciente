@@ -154,7 +154,7 @@
   }
 
   /* ---------- Pintado ---------- */
-  function filtros(d) {
+  function filtros(d, nombre) {
     var barra = el('div', 'ind-filtros');
     FILTROS.forEach(function (par) {
       var k = par[0], lab = el('label', 'ind-filtro');
@@ -170,12 +170,43 @@
     limpiar.hidden = !FILTROS.some(function (p) { return estado[p[0]]; });
     limpiar.addEventListener('click', function () { estado = { area: '', proceso: '', entidad: '', curso: '' }; cargar(); });
     barra.append(limpiar);
+    var xl = el('button', 'ind-excel', '⬇ Descargar Excel'); xl.type = 'button';
+    xl.title = 'Descarga lo mismo que ves aquí (con los filtros aplicados): tarjetas, gráficos y tablas de datos.';
+    xl.addEventListener('click', function () { descargarExcel(d, nombre, xl); });
+    barra.append(xl);
     return barra;
+  }
+
+  /* ---------- Descarga a Excel: se cargan JSZip y el generador solo al pulsar el botón ---------- */
+  function cargarScript(src, listo) {
+    if (listo()) return Promise.resolve();
+    return new Promise(function (ok, mal) {
+      var sc = document.createElement('script'); sc.src = src; sc.async = true;
+      sc.onload = ok; sc.onerror = function () { mal(new Error('No se pudo cargar ' + src)); };
+      document.head.appendChild(sc);
+    });
+  }
+  function textoFiltros(d) {
+    var t = FILTROS.filter(function (p) { return estado[p[0]]; }).map(function (p) {
+      var v = estado[p[0]];
+      if (p[0] === 'curso') (d.filtros.curso || []).forEach(function (o) { if (o.id === v) v = o.titulo; });
+      return p[1] + ': ' + v;
+    });
+    return t.length ? t.join(' · ') : 'ninguno (todas las personas)';
+  }
+  function descargarExcel(d, nombre, boton) {
+    var rotulo = boton.textContent;
+    boton.disabled = true; boton.textContent = 'Preparando Excel…';
+    cargarScript('./vendor/docx-preview/jszip.min.js', function () { return window.JSZip; })
+      .then(function () { return cargarScript('./indicadores-excel.js?v=1', function () { return window.IndicadoresExcel; }); })
+      .then(function () { return window.IndicadoresExcel.descargar(d, nombre, textoFiltros(d)); })
+      .catch(function () { window.alert('No se pudo generar el Excel. Intenta de nuevo en un momento.'); })
+      .then(function () { boton.disabled = false; boton.textContent = rotulo; });
   }
 
   function pintar(d, nombre) {
     cuerpo.replaceChildren();
-    cuerpo.append(filtros(d));
+    cuerpo.append(filtros(d, nombre));
     var u = d.umbral;
     if (!d.personas) {
       cuerpo.append(el('p', 'ind-vacio', 'No hay personas registradas con estos filtros.'));

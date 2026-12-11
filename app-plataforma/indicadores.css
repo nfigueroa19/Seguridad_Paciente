@@ -4,6 +4,10 @@
 .ind-filtro select{width:100%;padding:8px 10px;font:inherit;font-weight:400;color:var(--texto);background:var(--blanco);border:1px solid var(--borde);border-radius:8px}
 .ind-filtro select:focus-visible,.ind-limpiar:focus-visible{outline:3px solid var(--naranja);outline-offset:1px}
 .ind-limpiar{padding:8px 14px;font:inherit;font-weight:600;color:var(--verde-osc);background:var(--verde-claro);border:1px solid var(--borde);border-radius:8px;cursor:pointer}
+.ind-excel{margin-left:auto;padding:8px 16px;font:inherit;font-weight:700;color:#fff;background:var(--verde-osc);border:1px solid var(--verde-osc);border-radius:8px;cursor:pointer}
+.ind-excel:hover:not(:disabled){background:var(--verde-suave);border-color:var(--verde-suave)}
+.ind-excel:disabled{opacity:.7;cursor:progress}
+.ind-excel:focus-visible{outline:3px solid var(--naranja);outline-offset:1px}
 .ind-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
 .ind-tarjeta{display:grid;gap:4px;padding:16px 18px;background:var(--blanco);border:1px solid var(--borde);border-left-width:5px;border-radius:var(--radio-md);box-shadow:var(--sombra)}
 .ind-etq{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--texto-suave)}
