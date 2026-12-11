@@ -126,7 +126,7 @@
   function chartDona(titulo, refCat, refVal, cats, vals, colores) {
     var dpt = colores.map(function (c, i) { return '<c:dPt><c:idx val="' + i + '"/><c:bubble3D val="0"/>' + relleno(c) + '</c:dPt>'; }).join('');
     var ser = '<c:ser><c:idx val="0"/><c:order val="0"/><c:tx><c:v>' + esc(titulo) + '</c:v></c:tx>' + dpt +
-      '<c:dLbls><c:spPr><a:noFill/></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1000" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="es-CO"/></a:p></c:txPr>' +
+      '<c:dLbls><c:numFmt formatCode="0;;;" sourceLinked="0"/><c:spPr><a:noFill/></c:spPr><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1000" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:defRPr></a:pPr><a:endParaRPr lang="es-CO"/></a:p></c:txPr>' +
       '<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/><c:showLeaderLines val="0"/></c:dLbls>' +
       '<c:cat><c:strRef><c:f>' + esc(refCat) + '</c:f>' + cacheTxt(cats) + '</c:strRef></c:cat>' +
       '<c:val><c:numRef><c:f>' + esc(refVal) + '</c:f>' + cacheNum(vals) + '</c:numRef></c:val></c:ser>';

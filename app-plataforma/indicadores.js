@@ -198,7 +198,7 @@
     var rotulo = boton.textContent;
     boton.disabled = true; boton.textContent = 'Preparando Excel…';
     cargarScript('./vendor/docx-preview/jszip.min.js', function () { return window.JSZip; })
-      .then(function () { return cargarScript('./indicadores-excel.js?v=1', function () { return window.IndicadoresExcel; }); })
+      .then(function () { return cargarScript('./indicadores-excel.js?v=2', function () { return window.IndicadoresExcel; }); })
       .then(function () { return window.IndicadoresExcel.descargar(d, nombre, textoFiltros(d)); })
       .catch(function () { window.alert('No se pudo generar el Excel. Intenta de nuevo en un momento.'); })
       .then(function () { boton.disabled = false; boton.textContent = rotulo; });
