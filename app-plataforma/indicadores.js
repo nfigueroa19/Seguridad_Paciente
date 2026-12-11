@@ -152,7 +152,7 @@
       tarjeta('ind-t-gris', 'Cursos pendientes', num(d.pendientes),
         d.asignaciones ? 'de ' + num(d.asignaciones) + ' cursos asignados (sin iniciar o bajo ' + u + ' %)' : 'Aún no hay cursos asignados'),
       tarjeta('ind-t-naranja', 'Por reforzar', num(d.reforzarPersonas),
-        d.reforzarPersonas === 1 ? 'persona con un curso presentado bajo ' + u + ' %' : 'personas con un curso presentado bajo ' + u + ' %')
+        d.reforzarPersonas === 1 ? 'persona que en un curso no llegó a ' + u + ' % en su primer intento' : 'personas que en algún curso no llegaron a ' + u + ' % en su primer intento')
     );
     cuerpo.append(tarjetas);
 
@@ -173,6 +173,15 @@
         pie: num(m.aprobados) + ' de ' + num(m.asignados) + ' aprobaron · promedio ' + pct(m.promedio) + (m.presentados ? ' (' + num(m.presentados) + ' presentaron)' : '') };
     });
     cuerpo.append(barras('Aprobación por módulo', 'Porcentaje de personas con el curso asignado que lo aprobó (' + u + ' % o más).', filasMod, 'Ningún módulo tiene personas asignadas con estos filtros.'));
+
+    var filasRef = d.modulos.filter(function (m) { return m.primeros > 0; })
+      .sort(function (a, b) { return (b.pctBajoPrimero - a.pctBajoPrimero) || (b.bajoPrimero - a.bajoPrimero); })
+      .map(function (m) {
+        return { etq: m.titulo, valor: m.pctBajoPrimero || 0, texto: pct(m.pctBajoPrimero), clase: claveNivel(100 - (m.pctBajoPrimero || 0), u),
+          pie: num(m.bajoPrimero) + ' de ' + num(m.primeros) + ' no llegaron a ' + u + ' % en su primer intento' };
+      });
+    cuerpo.append(barras('Cursos que más necesitan refuerzo', 'De quienes ya completaron todas las actividades del curso, porcentaje cuyo primer resultado quedó bajo ' + u + ' %, aunque después hayan aprobado. Un porcentaje alto indica un tema que conviene reforzar.',
+      filasRef, 'Aún no hay personas que hayan completado todas las actividades de un curso.'));
 
     var filasFallo = d.fallos.map(function (f) {
       return { etq: nombre(f), valor: f.acierto, texto: f.acierto + ' %', clase: claveNivel(f.acierto, u), pie: num(f.personas) + ' personas · acierto en su primer intento' };

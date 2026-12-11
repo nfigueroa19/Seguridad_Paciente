@@ -787,11 +787,11 @@ async function rutasPersonas(request, env, usuario, url, partes) {
   if (metodo === 'GET' && partes.length === 1 && partes[0] === 'filtros') {
     const distintos = (col) => env.DB.prepare(`SELECT DISTINCT ${col} AS v FROM personas WHERE ${col} <> '' ORDER BY ${col} COLLATE NOCASE`);
     const [gr, en, ca, pe, pr] = await env.DB.batch([
-      env.DB.prepare('SELECT nombre FROM grupos ORDER BY orden'),
+      env.DB.prepare('SELECT id, nombre FROM grupos ORDER BY orden'),
       distintos('entidad'), distintos('cargo'), distintos('perfil'), distintos('proceso'),
     ]);
     const v = (r) => r.results.map((x) => x.v);
-    return json({ grupos: gr.results.map((r) => r.nombre), entidades: v(en), areas: AREAS_PERSONAL, cargos: v(ca), perfiles: v(pe), procesos: v(pr) });
+    return json({ grupos: gr.results.map((r) => r.nombre), gruposConId: gr.results.map((r) => ({ id: r.id, nombre: r.nombre })), entidades: v(en), areas: AREAS_PERSONAL, cargos: v(ca), perfiles: v(pe), procesos: v(pr) });
   }
   // Descarga en Excel: las mismas filas que muestra la tabla con los filtros del momento, sin paginar.
   if (metodo === 'GET' && partes.length === 1 && partes[0] === 'exportar') {
@@ -828,7 +828,8 @@ async function rutasPersonas(request, env, usuario, url, partes) {
   }
   // Editar cualquier dato de la persona (también la cédula: si ya tiene cuenta, la cuenta la sigue).
   if (metodo === 'PATCH' && partes.length === 1) {
-    const v = validarPersona(await leerJson(request));
+    const cuerpo = await leerJson(request);
+    const v = validarPersona(cuerpo);
     if (v.error) return error(400, v.error);
     const actual = partes[0];
     const [persona, cuenta] = await env.DB.batch([
@@ -837,6 +838,15 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     ]);
     if (!persona.results[0]) return error(404, 'Persona no encontrada.');
     const sentencias = [];
+    // Grupo (dato de la cuenta, no de la lista del personal): solo si la persona ya se registró.
+    const d = cuerpo;
+    let grupoNuevo = null;
+    if (d.grupo_id !== undefined && d.grupo_id !== null) {
+      if (!cuenta.results[0]) return error(409, 'Esa persona aún no se registra: todavía no tiene grupo.');
+      grupoNuevo = Number(d.grupo_id);
+      const existe = Number.isInteger(grupoNuevo) ? await env.DB.prepare('SELECT 1 AS x FROM grupos WHERE id = ?').bind(grupoNuevo).first() : null;
+      if (!existe) return error(400, 'El grupo elegido no existe.');
+    }
     if (v.cedula !== actual) {
       if (cuenta.results[0] && cuenta.results[0].rol !== 'usuario') return error(409, 'Esa persona tiene una cuenta con rol elevado: su cédula no se cambia desde el panel.');
       const [enPersonas, enUsuarios] = await env.DB.batch([
@@ -846,10 +856,20 @@ async function rutasPersonas(request, env, usuario, url, partes) {
       if (enPersonas.results[0] || enUsuarios.results[0]) return error(409, 'Esa cédula ya está en uso.');
       if (cuenta.results[0]) sentencias.push(env.DB.prepare('UPDATE usuarios SET usuario = ? WHERE id = ?').bind(v.cedula, cuenta.results[0].id));
     }
+    let grupoCambio = false;
+    if (grupoNuevo !== null) {
+      const cuentaId = cuenta.results[0].id;
+      const previo = await env.DB.prepare('SELECT grupo_id FROM usuarios WHERE id = ?').bind(cuentaId).first();
+      if (previo && previo.grupo_id !== grupoNuevo) {
+        grupoCambio = true;
+        sentencias.push(env.DB.prepare('UPDATE usuarios SET grupo_id = ? WHERE id = ?').bind(grupoNuevo, cuentaId));
+      }
+    }
+    const detalleAud = [v.cedula !== actual ? `cédula nueva: ${v.cedula}` : null, grupoCambio ? `grupo_id: ${grupoNuevo}` : null].filter(Boolean).join('; ') || null;
     sentencias.push(
       env.DB.prepare(`UPDATE personas SET cedula = ?, nombre = ?, area = ?, cargo = ?, perfil = ?, proceso = ?, entidad = ?, actualizado = datetime('now') WHERE cedula = ?`) // SQLITE: datetime
         .bind(v.cedula, v.nombre, v.area, v.cargo, v.perfil, v.proceso, v.entidad, actual),
-      stmtAuditoria(env, usuario.id, 'editar', 'persona', actual, v.cedula !== actual ? `cédula nueva: ${v.cedula}` : null),
+      stmtAuditoria(env, usuario.id, 'editar', 'persona', actual, detalleAud),
     );
     await env.DB.batch(sentencias);
     return json({ ok: true, cedula: v.cedula, nombre: v.nombre });
@@ -917,7 +937,7 @@ async function rutasPersonas(request, env, usuario, url, partes) {
   if (metodo === 'GET' && partes.length === 1) {
     const persona = await env.DB.prepare(
       `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
-              u.id AS usuario_id, u.rol, u.activo, u.creado, g.nombre AS grupo
+              u.id AS usuario_id, u.rol, u.activo, u.creado, u.grupo_id, g.nombre AS grupo
          FROM personas p
          LEFT JOIN usuarios u ON u.usuario = p.cedula
          LEFT JOIN grupos g ON g.id = u.grupo_id
@@ -1498,7 +1518,7 @@ async function rutaIndicadores(env, request, url) {
   const bindsU = [];
   for (const [k, v] of Object.entries(filtros)) if (v) { dondeU += ` AND pe.${k} = ?`; bindsU.push(v); }
 
-  const [usuarios, opciones, cursos, asig, grupos, intentos, fallos] = await Promise.all([
+  const [usuarios, opciones, cursos, asig, grupos, intentos, primeros, fallos] = await Promise.all([
     env.DB.prepare(`SELECT u.id, u.grupo_id FROM usuarios u LEFT JOIN personas pe ON pe.cedula = u.usuario WHERE ${dondeU}`).bind(...bindsU).all(),
     env.DB.prepare(`SELECT pe.area, pe.proceso, pe.entidad FROM usuarios u JOIN personas pe ON pe.cedula = u.usuario
                      WHERE u.rol = 'usuario' AND u.activo = 1 GROUP BY pe.area, pe.proceso, pe.entidad`).all(),
@@ -1508,6 +1528,11 @@ async function rutaIndicadores(env, request, url) {
     env.DB.prepare(`SELECT pi.usuario_id, pi.clave, pi.actividad, MAX(pi.puntaje) AS mejor, COUNT(*) AS n
                       FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
                      WHERE pi.origen = 'presentacion' AND ${dondeU} GROUP BY pi.usuario_id, pi.clave, pi.actividad`).bind(...bindsU).all(),
+    // Primer intento de cada persona en cada actividad (base del refuerzo histórico: no cambia aunque después mejore).
+    env.DB.prepare(`SELECT pi.usuario_id, pi.clave, pi.actividad, pi.puntaje
+                      FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
+                     WHERE pi.origen = 'presentacion' AND ${dondeU}
+                       AND pi.id IN (SELECT MIN(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)`).bind(...bindsU).all(),
     env.DB.prepare(`SELECT pi.origen, pi.clave, pi.actividad, COUNT(*) AS n, SUM(pi.puntaje) AS p, SUM(pi.puntaje_max) AS m
                       FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
                      WHERE ${dondeU} ${cursoFiltro ? "AND pi.origen = 'presentacion' AND pi.clave = ?" : ''}
@@ -1533,9 +1558,19 @@ async function rutaIndicadores(env, request, url) {
     veces.set(k, Math.max(veces.get(k) || 0, f.n));
   }
 
+  // Primer resultado por persona y presentación: suma del primer intento de cada actividad; solo cuenta si ya hizo TODAS.
+  const primero = new Map(), hechas = new Map();
+  for (const f of primeros.results) {
+    const act = CLAVES['presentacion:' + f.clave]?.[f.actividad];
+    if (!act) continue;
+    const k = f.usuario_id + '|' + f.clave;
+    primero.set(k, (primero.get(k) || 0) + Math.min(f.puntaje, act.max));
+    hechas.set(k, (hechas.get(k) || 0) + 1);
+  }
+
   const modulos = {};
   for (const [id, c] of Object.entries(eval_)) if (publicados.has(id) && (!cursoFiltro || cursoFiltro === id)) {
-    modulos[id] = { curso: id, titulo: c.titulo, asignados: 0, aprobados: 0, presentados: 0, sumaPct: 0 };
+    modulos[id] = { curso: id, titulo: c.titulo, asignados: 0, aprobados: 0, presentados: 0, sumaPct: 0, primeros: 0, bajoPrimero: 0 };
   }
   const t = { aprobadas: 0, enCurso: 0, sinIniciar: 0, alto: 0, medio: 0, bajo: 0, sumaPct: 0, presentadas: 0, conCursos: 0, cumplen: 0, reforzar: 0 };
   for (const u of usuarios.results) {
@@ -1547,7 +1582,12 @@ async function rutaIndicadores(env, request, url) {
       const c = eval_[id], k = u.id + '|' + c.pres;
       const pct = Math.round((mejor.get(k) || 0) * 100 / c.max), presentado = (veces.get(k) || 0) > 0;
       tiene++; m.asignados++;
-      if (pct >= UMBRAL_APROBADO) { t.aprobadas++; m.aprobados++; } else { todos = false; if (presentado) { t.enCurso++; reforzar = true; } else t.sinIniciar++; }
+      if (pct >= UMBRAL_APROBADO) { t.aprobadas++; m.aprobados++; } else { todos = false; if (presentado) t.enCurso++; else t.sinIniciar++; }
+      // Refuerzo histórico: su PRIMER resultado completo en este curso fue bajo el umbral (aunque luego haya aprobado).
+      if (hechas.get(k) === Object.keys(c.acts).length) {
+        m.primeros++;
+        if (Math.round(primero.get(k) * 100 / c.max) < UMBRAL_APROBADO) { m.bajoPrimero++; reforzar = true; }
+      }
       if (presentado) {
         m.presentados++; m.sumaPct += pct; t.presentadas++; t.sumaPct += pct;
         if (pct >= UMBRAL_APROBADO) t.alto++; else if (pct >= 50) t.medio++; else t.bajo++;
@@ -1570,7 +1610,8 @@ async function rutaIndicadores(env, request, url) {
     estado: { aprobadas: t.aprobadas, enCurso: t.enCurso, sinIniciar: t.sinIniciar },
     distribucion: { alto: t.alto, medio: t.medio, bajo: t.bajo },
     modulos: Object.values(modulos).map((m) => ({ curso: m.curso, titulo: m.titulo, asignados: m.asignados, aprobados: m.aprobados,
-      presentados: m.presentados, pctAprobados: pc(m.aprobados, m.asignados), promedio: media(m.sumaPct, m.presentados) })),
+      presentados: m.presentados, pctAprobados: pc(m.aprobados, m.asignados), promedio: media(m.sumaPct, m.presentados),
+      primeros: m.primeros, bajoPrimero: m.bajoPrimero, pctBajoPrimero: pc(m.bajoPrimero, m.primeros) })),
     fallos: fallos.results.map((f) => ({ origen: f.origen, clave: f.clave, actividad: f.actividad, personas: f.n, acierto: Math.round(f.p * 100 / f.m) })),
   });
 }

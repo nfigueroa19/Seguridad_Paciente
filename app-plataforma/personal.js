@@ -319,6 +319,10 @@
     var perfil = campoLista('Perfil / formación', 'perfil', listas.perfiles);
     var proceso = campoLista('Proceso / servicio', 'proceso', listas.procesos);
     var entidad = campoLista('Entidad / contratista', 'entidad', listas.entidades);
+    // Grupo: dato de la cuenta; solo se puede cambiar si la persona ya se registró.
+    var grupo = h('select', {}, (listas.gruposConId || []).map(function (g) { return h('option', { value: g.id }, g.nombre); }));
+    var conGrupo = editando && inicial.registrado;
+    if (conGrupo && inicial.grupo_id != null) grupo.value = String(inicial.grupo_id);
     if (editando) {
       cedula.value = inicial.cedula; nombre.value = inicial.nombre; area.value = inicial.area || '';
       cargo.entrada.value = inicial.cargo || ''; perfil.entrada.value = inicial.perfil || '';
@@ -332,15 +336,18 @@
       h('p', { class: 'ss-nota' }, aviso),
       h('div', { class: 'ss-cols' }, h('label', {}, 'Cédula *', cedula), h('label', {}, 'Área *', area)),
       h('label', {}, 'Nombre completo *', nombre),
+      conGrupo ? h('label', {}, 'Grupo en el aplicativo', grupo, h('small', { class: 'ss-nota' }, 'Define qué cursos le llegan por su grupo. Al cambiarlo, dejan de llegarle los cursos del grupo anterior (los asignados a ella directamente se conservan).')) : null,
       cargo.fila, perfil.fila, proceso.fila, entidad.fila,
       h('div', { class: 'ss-fila' }, guardar, h('button', { class: 'btn btn-outline', type: 'button', onclick: m.cerrar }, 'Cancelar')));
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       S.accion(guardar, function () {
-        return api(editando ? 'PATCH' : 'POST', 'admin/personas' + (editando ? '/' + encodeURIComponent(inicial.cedula) : ''), {
+        var cuerpo = {
           cedula: cedula.value, nombre: nombre.value, area: area.value,
           cargo: cargo.entrada.value, perfil: perfil.entrada.value, proceso: proceso.entrada.value, entidad: entidad.entrada.value
-        }).then(function (r) {
+        };
+        if (conGrupo && grupo.value) cuerpo.grupo_id = Number(grupo.value);
+        return api(editando ? 'PATCH' : 'POST', 'admin/personas' + (editando ? '/' + encodeURIComponent(inicial.cedula) : ''), cuerpo).then(function (r) {
           m.cerrar();
           // Las listas pueden haber ganado un valor nuevo (p. ej. una entidad): se vuelven a pedir.
           cargarOpciones();
@@ -457,7 +464,7 @@
     api('GET', 'admin/personas/filtros').then(function (f) {
       opciones.grupo = [{ v: SIN_GRUPO, t: '(Sin grupo)' }].concat(f.grupos.map(function (g) { return { v: g, t: g }; }));
       opciones.entidad = f.entidades.map(function (e) { return { v: e, t: e }; });
-      listas = { areas: f.areas, cargos: f.cargos, perfiles: f.perfiles, procesos: f.procesos, entidades: f.entidades };
+      listas = { gruposConId: f.gruposConId, areas: f.areas, cargos: f.cargos, perfiles: f.perfiles, procesos: f.procesos, entidades: f.entidades };
     }).catch(function (e) { avisar(e.message, false); });
   }
   new MutationObserver(alMostrar).observe(vista, { attributes: true, attributeFilter: ['hidden'] });
