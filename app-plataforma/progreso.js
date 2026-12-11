@@ -98,7 +98,15 @@
     if (texto !== undefined) e.textContent = texto;
     return e;
   }
-  function fechaCorta(f) { return (f || '').slice(0, 16).replace('T', ' '); }
+  // Las fechas llegan del servidor en UTC («2026-12-11 20:05:00»); Colombia es UTC-5 todo el año (sin horario de verano).
+  function aBogota(f, conHora) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(f || '');
+    if (!m) return (f || '').slice(0, conHora ? 16 : 10).replace('T', ' ');
+    var d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5])), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var s = d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+    return conHora ? s + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) : s;
+  }
+  function fechaCorta(f) { return aBogota(f, true); }
   function claseBarra(pct) { return pct >= UMBRAL ? ' pg-alto' : (pct >= 50 ? ' pg-medio' : ' pg-bajo'); }
   function barra(pct, etiqueta) {
     var b = el('div', 'pg-barra'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', etiqueta || (pct + ' por ciento'));
@@ -250,7 +258,7 @@
   // Inicio: tarjetas (aprobados, pendientes, por reforzar, última actividad) y banner según el estado de la persona.
   var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   function fechaLarga(f) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(aBogota(f, false));
     return m ? Number(m[3]) + ' ' + MESES[Number(m[2]) - 1] + ' ' + m[1] : '—';
   }
   function actualizarInicio(r) {

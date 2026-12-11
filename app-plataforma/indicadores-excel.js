@@ -176,7 +176,7 @@
 
   function construir(d, nombre, filtrosTexto) {
     var u = d.umbral, hoy = new Date();
-    var iso = hoy.toISOString().slice(0, 10);
+    var iso = new Date(hoy.getTime() - 5 * 3600000).toISOString().slice(0, 10);   // fecha en Colombia (UTC-5)
     var rs = new Hoja('Resumen', [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]);
     var datos = new Hoja('Datos', [58, 16, 16, 16, 16, 16]);
     var temas = new Hoja('Temas por reforzar', [50, 12, 16, 16, 90]);

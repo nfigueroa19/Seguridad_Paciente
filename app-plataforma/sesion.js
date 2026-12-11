@@ -108,7 +108,7 @@
     document.head.append(css);
     document.head.append(formato);
     document.head.append(js);
-    var personal = h('script', { src: './personal.js?v=9' }); personal.async = false;
+    var personal = h('script', { src: './personal.js?v=10' }); personal.async = false;
     document.head.append(personal);
   }
 

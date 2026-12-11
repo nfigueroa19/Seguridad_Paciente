@@ -245,7 +245,7 @@
       p.historial.length
         ? h('ul', { class: 'ss-historial' }, p.historial.map(function (e) {
           return h('li', {}, h('span', { class: e.accion === 'agregar' ? 'ss-hist-mas' : 'ss-hist-menos' }, e.accion === 'agregar' ? 'Agregado' : 'Quitado'),
-            ' ' + e.curso, h('small', {}, ' · ' + (e.fecha || '').slice(0, 16).replace('T', ' ') + (e.por ? ' · por ' + e.por : '')));
+            ' ' + e.curso, h('small', {}, ' · ' + aBogota(e.fecha, true) + (e.por ? ' · por ' + e.por : '')));
         }))
         : h('p', { class: 'ss-nota' }, 'Aún no se ha agregado ni quitado ningún curso.')];
   }
@@ -254,7 +254,7 @@
     return api('GET', 'admin/personas/' + encodeURIComponent(cedula)).then(function (p) {
       var cuenta = p.registrado
         ? [dato('Registro', 'Registrado' + (p.activo ? '' : ' (cuenta desactivada)')), dato('Rol', ETIQUETA_ROL[p.rol] || p.rol),
-          dato('Grupo', p.grupo), dato('Registrado desde', (p.creado || '').slice(0, 10))]
+          dato('Grupo', p.grupo), dato('Registrado desde', aBogota(p.creado, false))]
         : [dato('Registro', 'No registrado aún')];
       var puedeBorrar = !p.registrado || p.rol === 'usuario';
       var editar = h('button', { type: 'button', class: 'btn btn-sm btn-outline' }, '✏️ Editar datos');
@@ -401,6 +401,15 @@
     ['Rol', 'rol'], ['Cuenta activa', 'activa'], ['Registrado desde', 'creado'], ['Cursos asignados', 'cursos_asignados']
   ];
 
+  // Las fechas llegan del servidor en UTC («2026-12-11 20:05:00»); Colombia es UTC-5 todo el año (sin horario de verano).
+  function aBogota(f, conHora) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(f || '');
+    if (!m) return (f || '').slice(0, conHora ? 16 : 10).replace('T', ' ');
+    var d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5])), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var s = d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+    return conHora ? s + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) : s;
+  }
+
   function cargarLibreriaExcel() {
     if (window.XLSX) return Promise.resolve();
     return new Promise(function (ok, mal) {
@@ -421,7 +430,7 @@
           var v = {
             cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
             registro: f.registrado ? 'Registrado' : 'No registrado aún', grupo: f.grupo || '', rol: f.rol ? (ETIQUETA_ROL[f.rol] || f.rol) : '',
-            activa: f.activo == null ? '' : (f.activo ? 'Sí' : 'No'), creado: (f.creado || '').slice(0, 10),
+            activa: f.activo == null ? '' : (f.activo ? 'Sí' : 'No'), creado: aBogota(f.creado, false),
             cursos_asignados: f.cursos_asignados == null ? '' : f.cursos_asignados
           };
           // Todo como texto: así Excel no quita ceros ni convierte las cédulas a notación científica.
