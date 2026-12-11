@@ -1572,7 +1572,7 @@ async function rutaIndicadores(env, request, url) {
   for (const [id, c] of Object.entries(eval_)) if (publicados.has(id) && (!cursoFiltro || cursoFiltro === id)) {
     modulos[id] = { curso: id, titulo: c.titulo, asignados: 0, aprobados: 0, presentados: 0, sumaPct: 0, primeros: 0, bajoPrimero: 0 };
   }
-  const t = { aprobadas: 0, enCurso: 0, sinIniciar: 0, alto: 0, medio: 0, bajo: 0, sumaPct: 0, presentadas: 0, conCursos: 0, cumplen: 0, reforzar: 0 };
+  const t = { aprobadas: 0, enCurso: 0, sinIniciar: 0, alto: 0, medio: 0, bajo: 0, sumaPct: 0, presentadas: 0, conCursos: 0, cumplen: 0, reforzar: 0, primeros: 0, bajoPrimero: 0 };
   for (const u of usuarios.results) {
     const ids = new Set([...obligatorios, ...(porUsuario.get(u.id) || []), ...(porGrupo.get(u.grupo_id) || [])]);
     let tiene = 0, todos = true, reforzar = false;
@@ -1585,8 +1585,8 @@ async function rutaIndicadores(env, request, url) {
       if (pct >= UMBRAL_APROBADO) { t.aprobadas++; m.aprobados++; } else { todos = false; if (presentado) t.enCurso++; else t.sinIniciar++; }
       // Refuerzo histórico: su PRIMER resultado completo en este curso fue bajo el umbral (aunque luego haya aprobado).
       if (hechas.get(k) === Object.keys(c.acts).length) {
-        m.primeros++;
-        if (Math.round(primero.get(k) * 100 / c.max) < UMBRAL_APROBADO) { m.bajoPrimero++; reforzar = true; }
+        m.primeros++; t.primeros++;
+        if (Math.round(primero.get(k) * 100 / c.max) < UMBRAL_APROBADO) { m.bajoPrimero++; t.bajoPrimero++; reforzar = true; }
       }
       if (presentado) {
         m.presentados++; m.sumaPct += pct; t.presentadas++; t.sumaPct += pct;
@@ -1606,7 +1606,8 @@ async function rutaIndicadores(env, request, url) {
     personas: usuarios.results.length, personasConCursos: t.conCursos,
     cumplen: t.cumplen, cumplimiento: pc(t.cumplen, t.conCursos),
     promedio: media(t.sumaPct, t.presentadas), presentadas: t.presentadas,
-    pendientes: t.enCurso + t.sinIniciar, reforzarPersonas: t.reforzar, asignaciones: t.aprobadas + t.enCurso + t.sinIniciar,
+    pendientes: t.enCurso + t.sinIniciar, reforzarPersonas: t.reforzar, reforzarCursos: Object.values(modulos).filter((m) => m.bajoPrimero > 0).length,
+    primerIntento: pc(t.primeros - t.bajoPrimero, t.primeros), primerosCompletos: t.primeros, aprobaronPrimero: t.primeros - t.bajoPrimero, asignaciones: t.aprobadas + t.enCurso + t.sinIniciar,
     estado: { aprobadas: t.aprobadas, enCurso: t.enCurso, sinIniciar: t.sinIniciar },
     distribucion: { alto: t.alto, medio: t.medio, bajo: t.bajo },
     modulos: Object.values(modulos).map((m) => ({ curso: m.curso, titulo: m.titulo, asignados: m.asignados, aprobados: m.aprobados,

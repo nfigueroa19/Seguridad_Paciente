@@ -151,8 +151,10 @@
         d.presentadas ? 'Entre ' + num(d.presentadas) + (d.presentadas === 1 ? ' curso presentado' : ' cursos presentados') : 'Aún no hay cursos presentados'),
       tarjeta('ind-t-gris', 'Cursos pendientes', num(d.pendientes),
         d.asignaciones ? 'de ' + num(d.asignaciones) + ' cursos asignados (sin iniciar o bajo ' + u + ' %)' : 'Aún no hay cursos asignados'),
-      tarjeta('ind-t-naranja', 'Por reforzar', num(d.reforzarPersonas),
-        d.reforzarPersonas === 1 ? 'persona que en un curso no llegó a ' + u + ' % en su primer intento' : 'personas que en algún curso no llegaron a ' + u + ' % en su primer intento')
+      tarjeta('ind-t-naranja', 'Aprobación al primer intento', pct(d.primerIntento),
+        d.primerosCompletos
+          ? num(d.aprobaronPrimero) + ' de ' + num(d.primerosCompletos) + ' cursos completados se aprobaron (' + u + ' % o más) sin repetir'
+          : 'Aún no hay cursos completados')
     );
     cuerpo.append(tarjetas);
 
