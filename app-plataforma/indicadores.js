@@ -92,12 +92,50 @@
     caja.append(lista);
     return caja;
   }
+  // Sección «Temas por reforzar»: cada tema con su porcentaje, las preguntas que más se fallan y los grupos donde más se falla.
+  function temas(d, nombre) {
+    var u = d.umbral;
+    var caja = el('section', 'ind-panel');
+    caja.append(el('h3', 'ind-t', 'Temas por reforzar'),
+      el('p', 'ind-nota', 'Actividades donde más personas no llegaron a ' + u + ' % en su primer intento (mínimo ' + d.muestraFallos + ' personas). Ordenadas de mayor a menor porcentaje, con la razón y los grupos donde más se falla.'));
+    if (!d.temas.length) { caja.append(el('p', 'ind-vacio', 'Aún no hay actividades con al menos ' + d.muestraFallos + ' personas que las hayan jugado.')); return caja; }
+    var lista = el('ul', 'ind-temas');
+    d.temas.forEach(function (t) {
+      var li = el('li', 'ind-tema');
+      var cab = el('div', 'ind-tema-cab');
+      cab.append(el('span', 'ind-fila-etq', nombre(t)), el('b', 'ind-fila-val', t.pctFallo + ' %'));
+      var pista = el('div', 'ind-pista-h'); pista.setAttribute('role', 'img'); pista.setAttribute('aria-label', nombre(t) + ': ' + t.pctFallo + ' % no llegó a ' + u + ' %');
+      var r = el('div', 'ind-relleno ' + claveNivel(100 - t.pctFallo, u)); r.style.width = t.pctFallo + '%';
+      pista.append(r);
+      li.append(cab, pista, el('small', 'ind-fila-pie', t.pctFallo + ' % de ' + num(t.personas) + ' personas no llegó a ' + u + ' % en su primer intento · acierto medio ' + t.acierto + ' %'));
+      var det = el('div', 'ind-tema-det');
+      if (t.preguntas.length) {
+        det.append(el('b', '', 'Por qué'));
+        var ul = el('ul', 'ind-tema-lista');
+        t.preguntas.forEach(function (q) {
+          var nom = /^\d+$/.test(q.item) ? 'Pregunta ' + q.item : 'Elemento ' + q.item;
+          ul.append(el('li', '', nom + ': la falló el ' + q.pctFallo + ' % (' + num(q.personas) + ' personas). Correcta: ' + q.correcta + '. La respuesta equivocada más marcada: ' + q.masMarcada + ' (' + q.pctMasMarcada + ' %).'));
+        });
+        det.append(ul);
+      } else {
+        det.append(el('b', '', 'Por qué'), el('p', 'ind-nota', 'Esta actividad se califica por reglas del juego y no guarda respuesta por pregunta, o aún no hay ' + d.muestraFallos + ' respuestas por pregunta.'));
+      }
+      if (t.grupos.length) {
+        det.append(el('b', '', 'Dónde'));
+        det.append(el('p', 'ind-nota', t.grupos.map(function (g) { return g.grupo + ' ' + g.pctFallo + ' % (' + num(g.personas) + ' personas)'; }).join(' · ')));
+      }
+      li.append(det);
+      lista.append(li);
+    });
+    caja.append(lista);
+    return caja;
+  }
   function claveNivel(p, umbral) { return p >= umbral ? 'ind-ok' : (p >= 50 ? 'ind-medio' : 'ind-bajo'); }
 
   /* ---------- Nombres de las actividades con más fallos ---------- */
   function nombresFallos(d) {
     var pres = {};
-    d.fallos.forEach(function (f) { if (f.origen === 'presentacion') pres[f.clave] = 1; });
+    d.fallos.concat(d.temas || []).forEach(function (f) { if (f.origen === 'presentacion') pres[f.clave] = 1; });
     return Promise.all([
       pedirJson('./presentaciones/catalogo.json'),
       pedirJson('./detecta/catalogo.json'),
@@ -185,13 +223,17 @@
     cuerpo.append(barras('Cursos que más necesitan refuerzo', 'De quienes ya completaron todas las actividades del curso, porcentaje cuyo primer resultado quedó bajo ' + u + ' %, aunque después hayan aprobado. Un porcentaje alto indica un tema que conviene reforzar.',
       filasRef, 'Aún no hay personas que hayan completado todas las actividades de un curso.'));
 
-    var filasFallo = d.fallos.map(function (f) {
-      return { etq: nombre(f), valor: f.acierto, texto: f.acierto + ' %', clase: claveNivel(f.acierto, u), pie: num(f.personas) + ' personas · acierto en su primer intento' };
-    });
-    cuerpo.append(barras('Actividades con más fallos', 'Las 10 con menor acierto en el primer intento de cada persona (mínimo ' + d.muestraFallos + ' personas). Sirve para reforzar esos temas.',
-      filasFallo, 'Aún no hay actividades con al menos ' + d.muestraFallos + ' personas que las hayan jugado.'));
+    cuerpo.append(temas(d, nombre));
 
-    cuerpo.append(el('p', 'ind-aviso', 'Se miden las cuentas de personal (no editores ni administradores). Detecta y Simula no cuentan para aprobar; solo aparecen en las actividades con más fallos.'));
+    if (d.fallos.length) {
+      var filasFallo = d.fallos.map(function (f) {
+        return { etq: nombre(f), valor: f.acierto, texto: f.acierto + ' %', clase: claveNivel(f.acierto, u), pie: num(f.personas) + ' personas · acierto en su primer intento' };
+      });
+      cuerpo.append(barras('Detecta y Simula: actividades con más fallos', 'Las 10 con menor acierto en el primer intento de cada persona (mínimo ' + d.muestraFallos + ' personas).',
+        filasFallo, ''));
+    }
+
+    cuerpo.append(el('p', 'ind-aviso', 'Se miden las cuentas de personal (no editores ni administradores). Detecta y Simula no cuentan para aprobar; solo aparecen en su propia lista de actividades con más fallos.'));
   }
 
   function cargar() {

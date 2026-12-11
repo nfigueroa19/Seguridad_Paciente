@@ -1307,6 +1307,25 @@ function valorRespuesta(v) {
   return null;
 }
 
+// ¿La respuesta (ya normalizada con valorRespuesta) coincide con lo esperado? Misma regla que usa la calificación y los indicadores.
+//  varias correctas: 'a|b|c' (ya normalizadas); rango de días: { min, max }; varias combinaciones: { cualquiera: ['a|b', 'c|d'] }
+function acierta(esperado, val) {
+  if (esperado && Array.isArray(esperado.cualquiera)) return esperado.cualquiera.includes(val);
+  if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) {
+    const n = Number(val);
+    return Number.isInteger(n) && n >= esperado.min && n <= esperado.max;
+  }
+  return val === valorRespuesta(typeof esperado === 'string' && esperado.includes('|') ? esperado.split('|') : esperado);
+}
+
+// Texto legible de la respuesta correcta (solo para el panel de Indicadores, que ven editor y admin).
+function textoClave(esperado) {
+  if (esperado && Array.isArray(esperado.cualquiera)) return 'varias combinaciones válidas';
+  if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) return `${esperado.min} a ${esperado.max}`;
+  if (Array.isArray(esperado)) return esperado.join(', ');
+  return String(esperado).split('|').join(', ');
+}
+
 // Reglas de los juegos que no se califican ítem por ítem (g.regla en claves.js). Devuelve { puntaje, guardadas } o null si
 // lo recibido no tiene forma válida. Siempre se trabaja con los nombres de elementos que el servidor conoce.
 //  - 'errores' (mapa, caza, detective): respuestas = { <elemento tocado>: 1 }. Hay que haber tocado todos los de la clave;
@@ -1404,13 +1423,7 @@ async function guardarProgreso(request, env, usuario) {
         const val = valorRespuesta(v);
         if (val === null || val.length > 400) return error(400, 'Respuesta inválida.');
         guardadas[item] = Array.isArray(v) ? v.slice(0, 20).map(String) : String(v).slice(0, 200);
-        const esperado = g.clave[item];   // varias correctas: 'a|b|c' (ya normalizadas); rango de días: { min, max }; varias combinaciones: { cualquiera: ['a|b', 'c|d'] }
-        if (esperado && Array.isArray(esperado.cualquiera)) {
-          if (esperado.cualquiera.includes(val)) puntaje++;   // varias combinaciones válidas (ya normalizadas y ordenadas)
-        } else if (esperado && typeof esperado === 'object' && !Array.isArray(esperado)) {
-          const n = Number(val);
-          if (Number.isInteger(n) && n >= esperado.min && n <= esperado.max) puntaje++;
-        } else if (val === valorRespuesta(typeof esperado === 'string' && esperado.includes('|') ? esperado.split('|') : esperado)) puntaje++;
+        if (acierta(g.clave[item], val)) puntaje++;
       }
       detalle = JSON.stringify(guardadas);
       if (detalle.length > 2000) detalle = detalle.slice(0, 2000);
@@ -1518,7 +1531,7 @@ async function rutaIndicadores(env, request, url) {
   const bindsU = [];
   for (const [k, v] of Object.entries(filtros)) if (v) { dondeU += ` AND pe.${k} = ?`; bindsU.push(v); }
 
-  const [usuarios, opciones, cursos, asig, grupos, intentos, primeros, fallos] = await Promise.all([
+  const [usuarios, opciones, cursos, asig, grupos, intentos, primeros, fallos, temasGrupo, respuestas, nombresGrupo] = await Promise.all([
     env.DB.prepare(`SELECT u.id, u.grupo_id FROM usuarios u LEFT JOIN personas pe ON pe.cedula = u.usuario WHERE ${dondeU}`).bind(...bindsU).all(),
     env.DB.prepare(`SELECT pe.area, pe.proceso, pe.entidad FROM usuarios u JOIN personas pe ON pe.cedula = u.usuario
                      WHERE u.rol = 'usuario' AND u.activo = 1 GROUP BY pe.area, pe.proceso, pe.entidad`).all(),
@@ -1533,13 +1546,31 @@ async function rutaIndicadores(env, request, url) {
                       FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
                      WHERE pi.origen = 'presentacion' AND ${dondeU}
                        AND pi.id IN (SELECT MIN(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)`).bind(...bindsU).all(),
-    env.DB.prepare(`SELECT pi.origen, pi.clave, pi.actividad, COUNT(*) AS n, SUM(pi.puntaje) AS p, SUM(pi.puntaje_max) AS m
+    // Detecta y Simula (las presentaciones se analizan en «temas»); con un módulo elegido no aplica.
+    cursoFiltro ? Promise.resolve({ results: [] }) : env.DB.prepare(`SELECT pi.origen, pi.clave, pi.actividad, COUNT(*) AS n, SUM(pi.puntaje) AS p, SUM(pi.puntaje_max) AS m
                       FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
-                     WHERE ${dondeU} ${cursoFiltro ? "AND pi.origen = 'presentacion' AND pi.clave = ?" : ''}
+                     WHERE ${dondeU} AND pi.origen <> 'presentacion'
                        AND pi.id IN (SELECT MIN(id) FROM progreso_intentos GROUP BY usuario_id, origen, clave, actividad)
                      GROUP BY pi.origen, pi.clave, pi.actividad HAVING COUNT(*) >= ${MUESTRA_FALLOS} AND SUM(pi.puntaje_max) > 0
                      ORDER BY 1.0 * SUM(pi.puntaje) / SUM(pi.puntaje_max) ASC, COUNT(*) DESC LIMIT 10`)
-      .bind(...bindsU, ...(cursoFiltro ? [eval_[cursoFiltro].pres] : [])).all(),
+      .bind(...bindsU).all(),
+    // Temas por reforzar: primer intento de cada persona en cada actividad de una presentación, por grupo.
+    env.DB.prepare(`SELECT pi.clave, pi.actividad, u.grupo_id, COUNT(*) AS n,
+                           SUM(CASE WHEN pi.puntaje * 100.0 < 79.5 * pi.puntaje_max THEN 1 ELSE 0 END) AS f,
+                           SUM(pi.puntaje) AS p, SUM(pi.puntaje_max) AS m
+                      FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
+                     WHERE pi.origen = 'presentacion' AND pi.puntaje_max > 0 AND ${dondeU}
+                       AND pi.id IN (SELECT MIN(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)
+                     GROUP BY pi.clave, pi.actividad, u.grupo_id`).bind(...bindsU).all(),
+    // Respuestas del primer intento, ya agrupadas por pregunta y respuesta (nunca se traen los detalles uno a uno).
+    // El CASE evita que un detalle cortado (más de 2000 caracteres) rompa json_each.
+    env.DB.prepare(`SELECT pi.clave, pi.actividad, je.key AS item, je.type AS tipo, je.value AS resp, COUNT(*) AS n
+                      FROM progreso_intentos pi JOIN usuarios u ON u.id = pi.usuario_id LEFT JOIN personas pe ON pe.cedula = u.usuario
+                      JOIN json_each(CASE WHEN json_valid(pi.detalle) THEN pi.detalle ELSE '{}' END) je
+                     WHERE pi.origen = 'presentacion' AND ${dondeU}
+                       AND pi.id IN (SELECT MIN(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)
+                     GROUP BY pi.clave, pi.actividad, je.key, je.type, je.value`).bind(...bindsU).all(),
+    env.DB.prepare('SELECT id, nombre FROM grupos').all(),
   ]);
 
   // Cursos vigentes por persona (solo los evaluables y publicados).
@@ -1595,6 +1626,52 @@ async function rutaIndicadores(env, request, url) {
     }
     if (tiene) { t.conCursos++; if (todos) t.cumplen++; if (reforzar) t.reforzar++; }
   }
+  // Temas por reforzar: cada actividad de cada módulo, con su % de personas que no llegó a 80 % en el primer intento,
+  // las preguntas más falladas y los grupos donde más se falla. Solo con muestra mínima (MUESTRA_FALLOS personas).
+  const presDeModulo = new Set(Object.keys(modulos).map((id) => eval_[id].pres));
+  const nombreGrupo = new Map(nombresGrupo.results.map((g) => [g.id, g.nombre]));
+  const titulos = Object.fromEntries(Object.values(eval_).map((c) => [c.pres, c.titulo]));
+  const temasMapa = new Map();
+  for (const r of temasGrupo.results) {
+    if (!presDeModulo.has(r.clave) || !CLAVES['presentacion:' + r.clave]?.[r.actividad]) continue;
+    const k = r.clave + '|' + r.actividad;
+    const t = temasMapa.get(k) || temasMapa.set(k, { clave: r.clave, actividad: r.actividad, n: 0, f: 0, p: 0, m: 0, grupos: [], preguntas: new Map() }).get(k);
+    t.n += r.n; t.f += r.f; t.p += r.p; t.m += r.m;
+    if (r.grupo_id != null && nombreGrupo.has(r.grupo_id)) t.grupos.push({ grupo: nombreGrupo.get(r.grupo_id), n: r.n, f: r.f });
+  }
+  for (const r of respuestas.results) {
+    const t = temasMapa.get(r.clave + '|' + r.actividad);
+    const g = CLAVES['presentacion:' + r.clave]?.[r.actividad];
+    if (!t || !g || g.regla || g.modo !== 'servidor' || !g.clave || !(r.item in g.clave)) continue;
+    let crudo = r.resp;
+    if (r.tipo === 'array') { try { crudo = JSON.parse(r.resp); } catch { continue; } }
+    const val = valorRespuesta(crudo);
+    if (val === null) continue;
+    const q = t.preguntas.get(r.item) || t.preguntas.set(r.item, { item: r.item, n: 0, mal: 0, malas: new Map() }).get(r.item);
+    q.n += r.n;
+    if (!acierta(g.clave[r.item], val)) {
+      q.mal += r.n;
+      const txt = Array.isArray(crudo) ? crudo.join(', ') : String(crudo);
+      q.malas.set(txt, (q.malas.get(txt) || 0) + r.n);
+    }
+  }
+  const temas = [...temasMapa.values()].filter((t) => t.n >= MUESTRA_FALLOS && t.f > 0)
+    .sort((a, b) => b.f / b.n - a.f / a.n || b.n - a.n).slice(0, 12)
+    .map((t) => {
+      const g = CLAVES['presentacion:' + t.clave][t.actividad];
+      return {
+        origen: 'presentacion', clave: t.clave, actividad: t.actividad, titulo: titulos[t.clave] || t.clave,
+        personas: t.n, pctFallo: Math.round(t.f * 100 / t.n), acierto: Math.round(t.p * 100 / t.m),
+        preguntas: [...t.preguntas.values()].filter((q) => q.n >= MUESTRA_FALLOS && q.mal > 0)
+          .sort((a, b) => b.mal / b.n - a.mal / a.n || b.n - a.n).slice(0, 3)
+          .map((q) => {
+            const [mas, veces] = [...q.malas.entries()].sort((a, b) => b[1] - a[1])[0];
+            return { item: q.item, personas: q.n, pctFallo: Math.round(q.mal * 100 / q.n), correcta: textoClave(g.clave[q.item]), masMarcada: mas, pctMasMarcada: Math.round(veces * 100 / q.n) };
+          }),
+        grupos: t.grupos.filter((x) => x.n >= MUESTRA_FALLOS && x.f > 0).sort((a, b) => b.f / b.n - a.f / a.n || b.n - a.n).slice(0, 3)
+          .map((x) => ({ grupo: x.grupo, personas: x.n, pctFallo: Math.round(x.f * 100 / x.n) })),
+      };
+    });
   const pc = (a, b) => (b ? Math.round(a * 100 / b) : null);
   const media = (suma, n) => (n ? Math.round(suma / n) : null);
   const lista = (i) => [...new Set(opciones.results.map((o) => o[i]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
@@ -1613,6 +1690,7 @@ async function rutaIndicadores(env, request, url) {
     modulos: Object.values(modulos).map((m) => ({ curso: m.curso, titulo: m.titulo, asignados: m.asignados, aprobados: m.aprobados,
       presentados: m.presentados, pctAprobados: pc(m.aprobados, m.asignados), promedio: media(m.sumaPct, m.presentados),
       primeros: m.primeros, bajoPrimero: m.bajoPrimero, pctBajoPrimero: pc(m.bajoPrimero, m.primeros) })),
+    temas,
     fallos: fallos.results.map((f) => ({ origen: f.origen, clave: f.clave, actividad: f.actividad, personas: f.n, acierto: Math.round(f.p * 100 / f.m) })),
   });
 }
