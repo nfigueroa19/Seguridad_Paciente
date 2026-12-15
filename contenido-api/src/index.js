@@ -794,26 +794,78 @@ async function rutasPersonas(request, env, usuario, url, partes) {
     const v = (r) => r.results.map((x) => x.v);
     return json({ grupos: gr.results.map((r) => r.nombre), gruposConId: gr.results.map((r) => ({ id: r.id, nombre: r.nombre })), entidades: v(en), areas: AREAS_PERSONAL, cargos: v(ca), perfiles: v(pe), procesos: v(pr) });
   }
-  // Descarga en Excel: las mismas filas que muestra la tabla con los filtros del momento, sin paginar.
+  // Descarga en Excel: TODO el personal (sin búsqueda ni filtros), cada persona con los cursos que tiene y sus resultados.
   if (metodo === 'GET' && partes.length === 1 && partes[0] === 'exportar') {
-    const { filtro, args } = filtroPersonas(url);
-    const { results } = await env.DB.prepare(
-      `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
-              u.id AS usuario_id, u.rol, u.activo, u.creado, g.nombre AS grupo,
-              (SELECT COUNT(*) FROM curso_asignaciones a WHERE a.usuario_id = u.id) AS cursos_asignados
-         FROM personas p
-         LEFT JOIN usuarios u ON u.usuario = p.cedula
-         LEFT JOIN grupos g ON g.id = u.grupo_id
-         ${filtro}
-        ORDER BY p.nombre, p.cedula
-        LIMIT ?`
-    ).bind(...args, MAX_EXPORTAR).all();
-    await auditar(env, usuario.id, 'exportar', 'personas', null, `${results.length} filas`);
-    return json({ filas: results.map((f) => ({
-      cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
-      registrado: f.usuario_id != null, grupo: f.grupo, rol: f.rol, activo: f.usuario_id != null ? f.activo === 1 : null,
-      creado: f.creado, cursos_asignados: f.usuario_id != null ? f.cursos_asignados : null,
-    })) });
+    const [pers, cursosR, asigR, gruposR, intentosR, primerosR, ultimosR] = await env.DB.batch([
+      env.DB.prepare(
+        `SELECT p.cedula, p.nombre, p.area, p.cargo, p.perfil, p.proceso, p.entidad,
+                u.id AS usuario_id, u.rol, u.activo, u.creado, u.grupo_id, g.nombre AS grupo
+           FROM personas p
+           LEFT JOIN usuarios u ON u.usuario = p.cedula
+           LEFT JOIN grupos g ON g.id = u.grupo_id
+          ORDER BY p.nombre, p.cedula
+          LIMIT ?`
+      ).bind(MAX_EXPORTAR),
+      env.DB.prepare('SELECT id, titulo, obligatorio FROM cursos WHERE publicado = 1 ORDER BY orden, id'),
+      env.DB.prepare('SELECT usuario_id, curso_id FROM curso_asignaciones'),
+      env.DB.prepare('SELECT curso_id, grupo_id FROM curso_grupos'),
+      // Por persona y actividad: veces presentada, mejor puntaje y fecha del último intento.
+      env.DB.prepare(`SELECT usuario_id, clave, actividad, COUNT(*) AS n, MAX(puntaje) AS mejor, MAX(creado) AS fecha
+                        FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad`),
+      env.DB.prepare(`SELECT usuario_id, clave, actividad, puntaje FROM progreso_intentos
+                       WHERE id IN (SELECT MIN(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)`),
+      env.DB.prepare(`SELECT usuario_id, clave, actividad, puntaje FROM progreso_intentos
+                       WHERE id IN (SELECT MAX(id) FROM progreso_intentos WHERE origen = 'presentacion' GROUP BY usuario_id, clave, actividad)`),
+    ]);
+    const evaluables = await cursosEvaluables(env, request);
+    // Los cursos que tiene cada persona: obligatorios, asignados a ella o a su grupo (mismas reglas que Indicadores).
+    const asignados = new Map(), deGrupo = new Map();
+    for (const a of asigR.results) (asignados.get(a.usuario_id) || asignados.set(a.usuario_id, new Set()).get(a.usuario_id)).add(a.curso_id);
+    for (const g of gruposR.results) (deGrupo.get(g.grupo_id) || deGrupo.set(g.grupo_id, new Set()).get(g.grupo_id)).add(g.curso_id);
+    // Resultados por persona y presentación: se suma lo mejor / primero / último de cada actividad (topado en su máximo).
+    const res = new Map();
+    const celda = (uid, clave) => { const k = uid + '|' + clave; return res.get(k) || res.set(k, { mejor: 0, primero: 0, ultimo: 0, hechas: 0, nPri: 0, nUlt: 0, intentos: 0, fecha: '' }).get(k); };
+    const tope = (clave, actividad) => CLAVES['presentacion:' + clave]?.[actividad]?.max;
+    for (const f of intentosR.results) {
+      const max = tope(f.clave, f.actividad); if (max === undefined) continue;
+      const c = celda(f.usuario_id, f.clave);
+      c.mejor += Math.min(f.mejor, max); c.hechas++; c.intentos = Math.max(c.intentos, f.n); if (f.fecha > c.fecha) c.fecha = f.fecha;
+    }
+    for (const f of primerosR.results) { const max = tope(f.clave, f.actividad); if (max !== undefined) { const c = celda(f.usuario_id, f.clave); c.primero += Math.min(f.puntaje, max); c.nPri++; } }
+    for (const f of ultimosR.results) { const max = tope(f.clave, f.actividad); if (max !== undefined) { const c = celda(f.usuario_id, f.clave); c.ultimo += Math.min(f.puntaje, max); c.nUlt++; } }
+    const pct = (suma, max) => Math.round(suma * 100 / max);
+
+    const filas = pers.results.map((f) => {
+      const base = {
+        cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
+        registrado: f.usuario_id != null, grupo: f.grupo, rol: f.rol, activo: f.usuario_id != null ? f.activo === 1 : null, creado: f.creado,
+        cursos: [],
+      };
+      if (f.usuario_id == null) return base;
+      const propios = asignados.get(f.usuario_id) || new Set(), grupo = deGrupo.get(f.grupo_id) || new Set();
+      for (const c of cursosR.results) {
+        const origen = c.obligatorio === 1 ? 'Obligatorio' : propios.has(c.id) ? 'Asignado' : grupo.has(c.id) ? 'Por grupo' : null;
+        if (!origen) continue;
+        const ev = evaluables[c.id];
+        const fila = { id: c.id, titulo: c.titulo, origen, evaluable: !!ev };
+        if (ev) {
+          const r = res.get(f.usuario_id + '|' + ev.pres);
+          const total = Object.keys(ev.acts).length;
+          fila.intentos = r ? r.intentos : 0;
+          fila.mejor = r ? pct(r.mejor, ev.max) : 0;
+          // Primer y último resultado solo cuando ya hizo TODAS las actividades del curso (así no se comparan peras con manzanas).
+          fila.primero = r && r.nPri === total ? pct(r.primero, ev.max) : null;
+          fila.ultimo = r && r.nUlt === total ? pct(r.ultimo, ev.max) : null;
+          fila.fecha = r && r.fecha ? r.fecha : null;
+          fila.estado = fila.mejor >= UMBRAL_APROBADO ? 'Aprobado' : fila.intentos > 0 ? 'En curso' : 'Sin iniciar';
+        }
+        base.cursos.push(fila);
+      }
+      return base;
+    });
+    await auditar(env, usuario.id, 'exportar', 'personas', null, `${filas.length} personas`);
+    // Catálogo de cursos publicados, en su orden: son las columnas del Excel (una persona = una fila).
+    return json({ filas, umbral: UMBRAL_APROBADO, cursos: cursosR.results.map((c) => ({ id: c.id, titulo: c.titulo, evaluable: !!evaluables[c.id] })) });
   }
   // Agregar a alguien que no aparece en la lista del personal: queda en `personas` y podrá registrarse con su cédula.
   if (metodo === 'POST' && partes.length === 0) {

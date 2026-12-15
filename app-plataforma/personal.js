@@ -7,7 +7,7 @@
    - Filtros tipo Excel en «Registro», «Grupo» y «Entidad» (se aplican en el servidor).
    - El detalle de una persona se pide al hacer clic en su fila.
    - «Agregar persona»: alta en la tabla de personal de quien no aparece en la lista (podrá registrarse con su cédula).
-   - «Descargar Excel»: baja todas las filas que cumplen la búsqueda y los filtros del momento (sin paginar).
+   - «Descargar Excel»: baja a TODO el personal (sin búsqueda ni filtros), una fila por persona y curso, con mejor/primer/último intento (personal-excel.js).
    Todo se inserta con textContent, nunca con innerHTML.
    ===================================================================== */
 (function () {
@@ -395,12 +395,6 @@
   }
 
   /* ---------- Descargar Excel ---------- */
-  var COLUMNAS_EXCEL = [
-    ['Cédula', 'cedula'], ['Nombre', 'nombre'], ['Área', 'area'], ['Cargo', 'cargo'], ['Perfil', 'perfil'],
-    ['Proceso', 'proceso'], ['Entidad', 'entidad'], ['Registro en el aplicativo', 'registro'], ['Grupo', 'grupo'],
-    ['Rol', 'rol'], ['Cuenta activa', 'activa'], ['Registrado desde', 'creado'], ['Cursos asignados', 'cursos_asignados']
-  ];
-
   // Las fechas llegan del servidor en UTC («2026-12-11 20:05:00»); Colombia es UTC-5 todo el año (sin horario de verano).
   function aBogota(f, conHora) {
     var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(f || '');
@@ -410,39 +404,31 @@
     return conHora ? s + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) : s;
   }
 
-  function cargarLibreriaExcel() {
-    if (window.XLSX) return Promise.resolve();
+  // Carga un script una sola vez (JSZip y el generador del Excel solo se piden al pulsar «Descargar Excel»).
+  function cargarScript(src, listo) {
+    if (listo()) return Promise.resolve();
     return new Promise(function (ok, mal) {
       var sc = document.createElement('script');
-      sc.src = VENDOR + 'sheetjs/xlsx.mini.min.js'; sc.async = true;
+      sc.src = src; sc.async = true;
       sc.onload = ok;
       sc.onerror = function () { mal(new Error('No se pudo cargar el generador de Excel.')); };
       document.head.appendChild(sc);
     });
   }
 
+  // Baja a TODO el personal (sin la búsqueda ni los filtros de la pantalla), con los cursos y resultados de cada persona.
   function descargarExcel() {
     S.accion(descargar, function () {
-      return Promise.all([api('GET', 'admin/personas/exportar?' + parametros().toString()), cargarLibreriaExcel()]).then(function (res) {
-        var filas = res[0].filas;
-        if (!filas.length) { avisar('No hay filas para descargar con la búsqueda y los filtros actuales.', false); return; }
-        var datos = [COLUMNAS_EXCEL.map(function (c) { return c[0]; })].concat(filas.map(function (f) {
-          var v = {
-            cedula: f.cedula, nombre: f.nombre, area: f.area, cargo: f.cargo, perfil: f.perfil, proceso: f.proceso, entidad: f.entidad,
-            registro: f.registrado ? 'Registrado' : 'No registrado aún', grupo: f.grupo || '', rol: f.rol ? (ETIQUETA_ROL[f.rol] || f.rol) : '',
-            activa: f.activo == null ? '' : (f.activo ? 'Sí' : 'No'), creado: aBogota(f.creado, false),
-            cursos_asignados: f.cursos_asignados == null ? '' : f.cursos_asignados
-          };
-          // Todo como texto: así Excel no quita ceros ni convierte las cédulas a notación científica.
-          return COLUMNAS_EXCEL.map(function (c) { return v[c[1]] == null ? '' : String(v[c[1]]); });
-        }));
-        var hoja = window.XLSX.utils.aoa_to_sheet(datos);
-        hoja['!cols'] = [12, 36, 14, 28, 26, 26, 24, 22, 28, 16, 14, 16, 16].map(function (w) { return { wch: w }; });
-        hoja['!autofilter'] = { ref: hoja['!ref'] };
-        var libro = window.XLSX.utils.book_new();
-        window.XLSX.utils.book_append_sheet(libro, hoja, 'Personal');
-        window.XLSX.writeFile(libro, 'personal-' + new Date().toISOString().slice(0, 10) + '.xlsx');
-        avisar('Excel descargado: ' + filas.length + ' personas' + (hayFiltros() || busqueda ? ' (con los filtros actuales).' : '.'));
+      return Promise.all([
+        api('GET', 'admin/personas/exportar'),
+        cargarScript(VENDOR + 'docx-preview/jszip.min.js', function () { return window.JSZip; })
+          .then(function () { return cargarScript('./personal-excel.js?v=4', function () { return window.PersonalExcel; }); })
+      ]).then(function (res) {
+        var d = res[0], filas = d.filas;
+        if (!filas.length) { avisar('No hay personal para descargar.', false); return; }
+        return window.PersonalExcel.descargar(d, 'personal-' + new Date().toISOString().slice(0, 10) + '.xlsx').then(function () {
+          avisar('Excel descargado: ' + filas.length + ' personas (todo el personal).');
+        });
       });
     });
   }
