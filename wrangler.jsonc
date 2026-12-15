@@ -8,7 +8,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/", "/index.html", "/login", "/login.html", "/admin", "/admin/*", "/media/documentos/*"]
+    "run_worker_first": ["/api/*", "/", "/index.html", "/login", "/login.html", "/admin", "/admin/*", "/media/documentos/*", "/verificar/*"]
   },
   "d1_databases": [
     {

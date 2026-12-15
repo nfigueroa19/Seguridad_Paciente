@@ -134,6 +134,25 @@
     return det;
   }
 
+  // Botón «Descargar certificado» de un curso aprobado: el servidor lo emite y certificado.js arma el PDF (se carga al pulsar).
+  function botonCertificado(cursoId) {
+    var caja = el('div', 'pg-cert-pie'), b = el('button', 'pg-cert-btn', '🎓 Descargar certificado'), msg = el('small', 'pg-cert-msg');
+    b.type = 'button'; msg.setAttribute('role', 'status');
+    b.addEventListener('click', function () {
+      b.disabled = true; msg.textContent = 'Preparando tu certificado…'; msg.className = 'pg-cert-msg';
+      var listo = window.Certificado ? Promise.resolve() : new Promise(function (ok, fallo) {
+        var sc = document.createElement('script'); sc.src = './certificado.js?v=3'; sc.onload = ok; sc.onerror = function () { fallo(new Error('No se pudo cargar el generador del certificado.')); };
+        document.head.append(sc);
+      });
+      listo.then(function () { return window.Certificado.descargar(cursoId); })
+        .then(function () { msg.textContent = 'Certificado descargado.'; })
+        .catch(function (e) { msg.textContent = e.message || 'No se pudo generar el certificado.'; msg.className = 'pg-cert-msg pg-cert-error'; })
+        .then(function () { b.disabled = false; });
+    });
+    caja.append(b, msg);
+    return caja;
+  }
+
   function resultadosDe(resumen, origen, clave) {
     var m = {};
     resumen.forEach(function (a) { if (a.origen === origen && a.clave === clave) m[a.actividad] = a; });
@@ -177,7 +196,8 @@
   }
 
   // Pinta en "cont" el avance. datos = { cursos: [ids vigentes], resumen: [...] } (respuesta de /api/progreso).
-  function montar(cont, datos, vacio) {
+  // propio: true solo en «Mi progreso» (la persona); en el detalle que ve un admin no se ofrece el certificado.
+  function montar(cont, datos, vacio, propio) {
     var resumen = datos.resumen || [];
     return calcular(datos).then(function (r) {
       var cat = r.cat, cursos = r.cursos, extras = r.extras;
@@ -204,9 +224,14 @@
           cursos.forEach(function (c) {
             var filas = c.def.map(function (a) { var r = c.res[a.id]; return [a.nombre, (r ? r.mejor : 0) + ' / ' + a.max, r ? r.ultimo + ' / ' + a.max : '—', String(r ? r.intentos : 0)]; });
             var fecha = ultimaFecha(Object.keys(c.res).map(function (k) { return c.res[k]; }));
-            rej.append(tarjeta({ etq: '🎓 Aprende', titulo: c.p.titulo, estado: c.estado },
+            var tj = tarjeta({ etq: '🎓 Aprende', titulo: c.p.titulo, estado: c.estado },
               c.evaluable ? c.mejor + ' / ' + c.max + ' · ' + c.pct + ' %' : '', c.pct,
-              c.intentos ? 'Mejor resultado · ' + c.intentos + (c.intentos === 1 ? ' intento' : ' intentos') + ' · último ' + fechaCorta(fecha) : (c.evaluable ? 'Aún no se han jugado sus actividades.' : 'Este curso todavía no registra puntaje.'), filas));
+              c.intentos ? 'Mejor resultado · ' + c.intentos + (c.intentos === 1 ? ' intento' : ' intentos') + ' · último ' + fechaCorta(fecha) : (c.evaluable ? 'Aún no se han jugado sus actividades.' : 'Este curso todavía no registra puntaje.'), filas);
+            if (propio && c.estado[0] === 'a' && c.p.curso) {
+              var env = el('div', 'pg-cert');
+              env.append(tj, botonCertificado(c.p.curso));
+              rej.append(env);
+            } else rej.append(tj);
           });
           cont.append(rej);
         }
@@ -249,7 +274,7 @@
     // Entrar directo al perfil reutiliza el arranque; si se abre más tarde (o tras guardar) se pide de nuevo.
     (window.SusanaArranque ? window.SusanaArranque.tomar('progreso') : Promise.resolve(null))
       .then(function (d) { return d || fetch('/api/progreso').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }); })
-      .then(function (r) { return montar(cont, r, 'Cuando completes actividades de Aprende, Detecta o Simula, tus resultados aparecerán aquí.'); })
+      .then(function (r) { return montar(cont, r, 'Cuando completes actividades de Aprende, Detecta o Simula, tus resultados aparecerán aquí.', true); })
       .catch(function () { cont.replaceChildren(el('p', 'pg-vacio', 'No se pudieron cargar tus resultados.')); });
   }
   window.addEventListener('hashchange', function () { if (location.hash.split('/')[0] === '#perfil') pintarMiProgreso(); });

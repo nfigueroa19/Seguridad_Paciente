@@ -6,7 +6,8 @@
 
    Sin sesión: POST /api/login   /api/logout. Páginas: "/" exige sesión, "/login" no.
    Con secreto compartido (no con sesión): POST /api/interno/video (aviso de GitHub Actions al terminar de convertir).
-   Cualquier usuario con sesión: GET /api/yo /api/contenido /api/cursos /api/videos /api/textos,
+   Sin sesión: GET /api/certificados/<codigo> (verificar un certificado impreso) y la página /verificar/<codigo>.
+   Cualquier usuario con sesión: POST /api/certificados (emitir su certificado); GET /api/yo /api/contenido /api/cursos /api/videos /api/textos,
                                  POST /api/clave (cambio de clave propio)
    Editores y admin:  /api/admin/indicadores, /cursos, /textos, /tarjetas, /zonas, /videos, /archivos (subida a R2)
    Solo admin:        /api/admin/usuarios (incluye /lote)
@@ -1491,6 +1492,72 @@ async function rutaProgresoAdmin(env, url) {
   return json(await progresoDe(env, u));
 }
 
+/* ---------- Certificados de aprobación ----------
+   POST /api/certificados { curso }  (con sesión) → registra (o reutiliza) el certificado y devuelve los datos para armar el PDF.
+   GET  /api/certificados/<codigo>   (público)    → datos para comprobar un certificado impreso (cédula parcial).
+   El porcentaje lo recalcula el servidor con el mejor resultado de cada actividad (igual que el avance); el navegador solo dibuja el PDF.
+   Un certificado exige: curso evaluable vigente para la persona, aprobado (80 % o más) y cédula en la lista del personal. */
+const ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sin 0/O ni 1/I/L para que se pueda leer y copiar sin confundir
+const RE_CODIGO = /^[A-Z2-9]{4}-[A-Z2-9]{4}$/;
+
+function codigoCertificado() {
+  const b = crypto.getRandomValues(new Uint8Array(8));
+  const c = [...b].map((x) => ALFABETO_CODIGO[x % ALFABETO_CODIGO.length]).join('');
+  return c.slice(0, 4) + '-' + c.slice(4);
+}
+// 'YYYY-MM-DD HH:MM:SS' (UTC, como guarda D1) → 'YYYY-MM-DD' en hora de Colombia (UTC-5).
+function fechaColombia(utc) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})/.exec(utc || '');
+  if (!m) return '';
+  return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5], +m[6])).toISOString().slice(0, 10);
+}
+
+async function emitirCertificado(request, env, usuario) {
+  const d = await leerJson(request);
+  if (!d || typeof d.curso !== 'string' || d.curso.length > 120) return error(400, 'Falta el curso.');
+  const evaluables = await cursosEvaluables(env, request);
+  const ev = evaluables[d.curso];
+  if (!ev) return error(404, 'Ese curso no tiene evaluación.');
+  if (!(await cursosVigentes(env, usuario)).includes(d.curso)) return error(403, 'Ese curso no está asignado a tu cuenta.');
+  const persona = await env.DB.prepare('SELECT nombre, cedula FROM personas WHERE cedula = ?').bind(usuario.usuario).first();
+  if (!persona) return error(403, 'Tu cuenta no está en la lista del personal; no se puede emitir el certificado.');
+
+  const { results } = await env.DB.prepare(
+    `SELECT actividad, MAX(puntaje) AS mejor FROM progreso_intentos WHERE usuario_id = ? AND origen = 'presentacion' AND clave = ? GROUP BY actividad`,
+  ).bind(usuario.id, ev.pres).all();
+  let suma = 0;
+  for (const f of results) if (ev.acts[f.actividad] !== undefined) suma += Math.min(f.mejor, ev.acts[f.actividad]);
+  const porcentaje = Math.round(suma * 100 / ev.max);
+  if (porcentaje < UMBRAL_APROBADO) return error(403, 'Aún no has aprobado este curso.');
+
+  let cert = await env.DB.prepare(
+    'SELECT codigo, nombre, cedula, curso_titulo, porcentaje, emitido FROM certificados WHERE usuario_id = ? AND curso_id = ? AND porcentaje = ? ORDER BY id DESC LIMIT 1',
+  ).bind(usuario.id, d.curso, porcentaje).first();
+  if (!cert) {
+    for (let i = 0; i < 5 && !cert; i++) {
+      const codigo = codigoCertificado();
+      try {
+        await env.DB.prepare(
+          'INSERT INTO certificados (codigo, usuario_id, curso_id, nombre, cedula, curso_titulo, porcentaje) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        ).bind(codigo, usuario.id, d.curso, persona.nombre, persona.cedula, ev.titulo, porcentaje).run();
+        cert = await env.DB.prepare('SELECT codigo, nombre, cedula, curso_titulo, porcentaje, emitido FROM certificados WHERE codigo = ?').bind(codigo).first();
+      } catch (e) { if (!/UNIQUE/i.test(String(e))) throw e; } // código repetido (casi imposible): se prueba otro
+    }
+    if (!cert) return error(500, 'No se pudo emitir el certificado.');
+    await auditar(env, usuario.id, 'certificado_emitido', 'certificado', cert.codigo, d.curso + ' ' + porcentaje + '%');
+  }
+  return json({ codigo: cert.codigo, nombre: cert.nombre, cedula: cert.cedula, curso: cert.curso_titulo, porcentaje: cert.porcentaje, fecha: fechaColombia(cert.emitido) });
+}
+
+async function verificarCertificado(request, env, codigo) {
+  if (await demasiadasConsultas(request, env, 'certificado_consulta')) return error(429, 'Demasiadas consultas. Intenta más tarde.');
+  const c = RE_CODIGO.test(codigo)
+    ? await env.DB.prepare('SELECT codigo, nombre, cedula, curso_titulo, porcentaje, emitido FROM certificados WHERE codigo = ?').bind(codigo).first()
+    : null;
+  if (!c) return error(404, 'No existe un certificado con ese código.');
+  return json({ codigo: c.codigo, nombre: c.nombre, cedula: '•••' + c.cedula.slice(-4), curso: c.curso_titulo, porcentaje: c.porcentaje, fecha: fechaColombia(c.emitido) });
+}
+
 /* ---------- Indicadores (editor y admin) ----------
    GET /api/admin/indicadores?area=&proceso=&entidad=&curso=
    Todo se calcula aquí, con las mismas reglas del avance de cada persona (progresoDe / progreso.js):
@@ -1730,6 +1797,11 @@ const enrutar = {
         if (!(await usuarioActual(request, env))) return error(401, 'Inicia sesión.');
         return await servirDocumento(request, env, ruta);
       }
+      // Página pública de verificación de certificados (el código viaja en la ruta; verificar.js lo lee).
+      if (ruta.startsWith('/verificar/')) {
+        if (escritura) return error(405, 'Método no permitido.');
+        return env.ASSETS.fetch(new Request(new URL('/verificar', request.url), request));
+      }
       if (!ruta.startsWith('/api/')) return env.ASSETS.fetch(request);
 
       const partes = ruta.replace(/^\/api\/?/, '').split('/').filter(Boolean);
@@ -1743,6 +1815,8 @@ const enrutar = {
       if (recurso === 'registro' && request.method === 'POST') return await registrar(request, env);
       if (recurso === 'restablecer' && request.method === 'POST') return await restablecerClave(request, env);
 
+      if (recurso === 'certificados' && partes[0] && request.method === 'GET') return await verificarCertificado(request, env, partes[0].toUpperCase());
+
       // Todo lo demás exige sesión (cualquier rol).
       const usuario = await usuarioActual(request, env);
       if (!usuario) return error(401, 'Inicia sesión.');
@@ -1751,6 +1825,7 @@ const enrutar = {
       if (recurso === 'clave' && request.method === 'POST') return await cambiarClavePropia(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'POST') return await guardarProgreso(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
+      if (recurso === 'certificados' && request.method === 'POST') return await emitirCertificado(request, env, usuario);
       if (recurso === 'inicio' && request.method === 'GET') return json(await datosDeInicio(env, usuario));
       if (recurso === 'cursos-y-videos' && request.method === 'GET') return json(await cursosYVideos(env, usuario));
       if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPara(env, usuario));

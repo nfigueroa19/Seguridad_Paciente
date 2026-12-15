@@ -32,3 +32,13 @@
 .pg-estado-a{background:var(--verde-claro);color:var(--verde-osc)}
 .pg-estado-e{background:var(--naranja-claro);color:var(--naranja-texto)}
 .pg-estado-s,.pg-estado-n{background:#EEF1EF;color:var(--texto-suave)}
+
+/* Certificado de un curso aprobado: la tarjeta y, pegado debajo, el botón de descarga */
+.pg-cert{display:grid;gap:0;align-self:start}
+.pg-cert>.pg-tarjeta{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pg-cert-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 14px;background:var(--verde-claro);border:1px solid var(--borde);border-top:0;border-radius:0 0 var(--radio-md) var(--radio-md)}
+.pg-cert-btn{font:inherit;font-weight:600;padding:8px 14px;border:0;border-radius:var(--radio-sm);background:var(--verde);color:#fff;cursor:pointer}
+.pg-cert-btn:hover:not(:disabled){background:var(--verde-osc)}
+.pg-cert-btn:disabled{opacity:.7;cursor:progress}
+.pg-cert-msg{color:var(--texto-suave)}
+.pg-cert-error{color:var(--rojo);font-weight:600}
