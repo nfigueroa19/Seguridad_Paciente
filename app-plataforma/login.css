@@ -139,3 +139,10 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
   .login-tarjeta{padding:28px 22px 24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+
+/* Contacto por WhatsApp */
+.wa-ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
+.wa-linea{margin:0 0 8px;text-align:center;font-size:.85rem;line-height:1.5;color:#33413a}
+.wa-linea a{color:#128c4a;font-weight:700;text-decoration:none;white-space:nowrap}
+.wa-linea a:hover{text-decoration:underline}
+.wa-linea .wa-ico{margin-right:4px}

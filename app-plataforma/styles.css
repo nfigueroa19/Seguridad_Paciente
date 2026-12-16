@@ -78,7 +78,7 @@ button{font:inherit; cursor:pointer;}
 .main-wrap{grid-column:2; min-width:0; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh;}
 .main-wrap>.content{flex:1 0 auto; width:100%;}
 /* Pie con los sellos de acreditación del hospital (imagen de Comunicaciones), en todas las secciones */
-.app-footer{background:var(--blanco); border-top:1px solid var(--borde); padding:8px 24px; display:flex; justify-content:center;}
+.app-footer{background:var(--blanco); border-top:1px solid var(--borde); padding:8px 24px; display:flex; flex-direction:column; align-items:center;}
 .app-footer img{display:block; width:100%; max-width:1000px; height:auto;}
 
 /* ---------- Sidebar ---------- */
@@ -372,3 +372,20 @@ body.ss-editando .module-card[data-largo]{cursor:auto;}
 .ss-tipo svg{display:block;}
 .ss-tipo-ext{font-size:.68rem; font-weight:800; letter-spacing:.04em; padding:1px 5px; border-radius:4px; background:#fff; border:1px solid currentColor; line-height:1.3;}
 .cv-docs a,.cv-video-docs a{display:inline-flex; align-items:center;}
+
+/* Contacto por WhatsApp */
+.wa-ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
+.wa-linea{margin:0 0 8px;text-align:center;font-size:.85rem;line-height:1.5;color:#33413a}
+.wa-linea a{color:#128c4a;font-weight:700;text-decoration:none;white-space:nowrap}
+.wa-linea a:hover{text-decoration:underline}
+.wa-linea .wa-ico{margin-right:4px}
+.wa-top{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#0b3d20;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.wa-top:hover{background:#1ebe5a}
+.wa-top .wa-ico{width:1.3em;height:1.3em}
+.wa-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;margin:0 0 16px;color:#fff}
+.wa-card b{display:block;font-size:.88rem}
+.wa-card p{margin:4px 0 6px;font-size:.78rem;line-height:1.4;color:var(--sidebar-tenue)}
+.wa-num{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px;letter-spacing:.2px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#0b3d20;font-weight:700;font-size:.82rem;padding:8px 10px;border-radius:8px;text-decoration:none}
+.wa-btn:hover{background:#1ebe5a}
+@media (max-width:640px){.wa-top span{display:none}.wa-top{padding:8px 10px}.wa-top .wa-ico{width:1.5em;height:1.5em}}
