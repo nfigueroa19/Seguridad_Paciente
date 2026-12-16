@@ -1382,11 +1382,18 @@ function textoClave(esperado) {
 // Reglas de los juegos que no se califican ítem por ítem (g.regla en claves.js). Devuelve { puntaje, guardadas } o null si
 // lo recibido no tiene forma válida. Siempre se trabaja con los nombres de elementos que el servidor conoce.
 //  - 'errores' (mapa, caza, detective): respuestas = { <elemento tocado>: 1 }. Hay que haber tocado todos los de la clave;
-//    cada elemento tocado que no esté en la clave es un error y resta un punto (mínimo 0). Sin todos los aciertos, 0.
-//  - 'pares' (memoria): respuestas = { <n>: [carta, carta] } en orden. Cuenta los intentos que son pareja y los que no;
-//    con todas las parejas halladas, puntaje = max(0, parejas - intentos fallidos). Sin todas, 0.
+//    cada elemento tocado que no esté en la clave es un error. Con tolerancia (ver puntajeConTolerancia). Sin todos los aciertos, 0.
+//  - 'pares' (memoria): respuestas = { <n>: [carta, carta] } en orden. Con todas las parejas halladas, puntaje completo (los
+//    intentos fallidos se guardan en detalle pero no restan). Sin todas, 0.
 //  - 'ahorcado': respuestas = { <palabra>: "letras en el orden en que se probaron" }. Se repite la partida: la palabra se
 //    adivina si salen todas sus letras antes de acumular el máximo de errores.
+// Tolerancia en los juegos de tocar elementos: el primer error no resta; desde el segundo cada uno resta un punto, y
+// quien halló todos los aciertos nunca baja de la mitad del máximo (redondeada hacia arriba). Los navegadores repiten esta
+// misma fórmula solo para mostrarla (presentaciones.js y no-me-caigo.js): si se cambia aquí, cambiarla allá.
+function puntajeConTolerancia(max, errores) {
+  return Math.max(Math.ceil(max / 2), max - Math.max(0, errores - 1));
+}
+
 function calificarRegla(g, resp) {
   const guardadas = {};
   if (g.regla === 'errores') {
@@ -1398,7 +1405,7 @@ function calificarRegla(g, resp) {
       guardadas[k] = 1;
       if (claves.has(k)) aciertos++; else errores++;
     }
-    return { puntaje: aciertos === claves.size ? Math.max(0, g.max - errores) : 0, guardadas };
+    return { puntaje: aciertos === claves.size ? puntajeConTolerancia(g.max, errores) : 0, guardadas };
   }
   if (g.regla === 'pares') {
     const pares = new Set(Object.values(g.clave).map(valorRespuesta));
@@ -1413,7 +1420,8 @@ function calificarRegla(g, resp) {
       guardadas[k] = par.map(String);
       if (pares.has(val)) hallados.add(val); else fallos++;
     }
-    return { puntaje: hallados.size === pares.size ? Math.max(0, g.max - fallos) : 0, guardadas };
+    // Memorama: explorar es parte del juego, así que no se descuenta por intentos fallidos; completar las parejas da el puntaje total.
+    return { puntaje: hallados.size === pares.size ? g.max : 0, guardadas };
   }
   if (g.regla === 'ahorcado') {
     let puntaje = 0;

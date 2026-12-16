@@ -200,13 +200,14 @@
   }
 
   /* ---------- Resultado ---------- */
-  // Misma cuenta que hace el servidor: 18 seguras menos las tarjetas de riesgo distintas que se tocaron.
+  // Misma cuenta que hace el servidor: 18 seguras menos las tarjetas de riesgo distintas que se tocaron (con tolerancia).
   function notaLocal() {
     const total = datos.niveles.reduce((s, n) => s + n.items.filter((i) => i.segura).length, 0);
     const claves = new Set();
     datos.niveles.forEach((n, k) => n.items.forEach((i) => { if (i.segura) claves.add(`${k + 1}-${i.id}`); }));
     const errores = Object.keys(respuestas).filter((k) => !claves.has(k)).length;
-    return { nota: Math.max(0, total - errores), total, errores };
+    // Con tolerancia (igual que puntajeConTolerancia en el servidor): el primer error no resta y nunca baja de la mitad.
+    return { nota: Math.max(Math.ceil(total / 2), total - Math.max(0, errores - 1)), total, errores };
   }
 
   function mostrarResultado() {

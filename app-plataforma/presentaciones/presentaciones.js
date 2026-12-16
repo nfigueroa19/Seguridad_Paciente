@@ -483,6 +483,9 @@
     var o = puntos.resp[grupo] || (puntos.resp[grupo] = {});
     if (o[String(clave)] === undefined) o[String(clave)] = valor;
   }
+  // Juegos de tocar elementos: el primer error no resta, cada uno desde el segundo resta 1 y nunca baja de la mitad.
+  // Es la misma fórmula del servidor (puntajeConTolerancia en contenido-api/src/index.js); allá es la que vale.
+  function conTolerancia(max, errores) { return Math.max(Math.ceil(max / 2), max - Math.max(0, errores - 1)); }
   // Puntaje de un grupo según el cliente (solo para mostrarlo; el que vale lo calcula el servidor).
   function valorGrupo(p) {
     return p.id === 'retos'
@@ -603,7 +606,7 @@
           anunciar(riesgo ? '¡Correcto! ' + nombre + ' es una zona de riesgo.' : nombre + ' no es una de las zonas de mayor riesgo.');
           marcador();
           if (enc >= 7) {
-            var pts = Math.max(0, 7 - err);
+            var pts = conTolerancia(7, err);
             guardar('mapa', pts);
             texto('Puntaje_Mapa', '¡Encontraste las 7 zonas!  Errores: ' + err + '  ·  Puntaje: ' + pts + ' de 7'); ver('Puntaje_Mapa', true);
             terminadoJuego = true; terminar();
@@ -740,7 +743,7 @@
       var det = 0, errD = 0, vistas = {};
       var marcadorD = function () {
         if (det >= 4) {
-          var pts = Math.max(0, 4 - errD);
+          var pts = conTolerancia(4, errD);
           guardar('detective', pts);
           fondo_('Det_Marcador', COLOR.verde);
           texto('Det_Marcador', { t: '¡4 de 4! Puntaje: ' + pts + '/4. Con discrepancias NO se inicia la transfusión.', sz: F.Det_Marcador.f.p[0].r[0].sz * 13 / 15 });
@@ -1082,7 +1085,7 @@
       });
     }
 
-    /* --- Módulo 5, juego 2: memoria de aislamientos (4 parejas; cada error resta un punto) --- */
+    /* --- Módulo 5, juego 2: memoria de aislamientos (4 parejas; al completarlas se obtiene el puntaje total) --- */
     else if (juego === 'memoria') {
       var selM = null, parejasM = 0, erroresM = 0, ocupadoM = false, intentosM = 0;
       var cara = function (n) { return 'Mem_F_' + n.slice(6); };
@@ -1101,16 +1104,16 @@
             parejasM++;
             anunciar('¡Pareja! ' + textoPlano(F[cara(a)].f) + ' con ' + textoPlano(F[cara(b)].f) + '.');
             if (parejasM >= 4) {
-              var ptsM = Math.max(0, 4 - erroresM);
+              var ptsM = 4;   // completar las 4 parejas da el puntaje total: equivocarse al explorar no resta (igual en el servidor)
               guardar('memoria', ptsM);
-              texto('Puntaje_Memoria', '¡Encontraste las 4 parejas!  Errores: ' + erroresM + '  ·  Puntaje: ' + ptsM + ' de 4'); ver('Puntaje_Memoria', true);
-              anunciar('Encontraste las 4 parejas. Errores: ' + erroresM + '. Puntaje: ' + ptsM + ' de 4.');
+              texto('Puntaje_Memoria', '¡Completaste las 4 parejas!  Intentos: ' + intentosM + '  ·  Puntaje: ' + ptsM + ' de 4'); ver('Puntaje_Memoria', true);
+              anunciar('Completaste las 4 parejas en ' + intentosM + ' intentos. Puntaje: ' + ptsM + ' de 4.');
               terminadoJuego = true; terminar();
             }
           } else {   // no es pareja: se muestran en rojo y se vuelven a tapar
             erroresM++; ocupadoM = true;
             fondo_(cara(a), COLOR.rosa); fondo_(cara(b), COLOR.rosa);
-            anunciar('No es pareja. Vuelve a intentarlo.');
+            anunciar('Esas cartas no son pareja. Sigue buscando.');
             espera(function () {
               fondo_(cara(a), COLOR.blanco); fondo_(cara(b), COLOR.blanco);
               ver(a, true); ver(b, true); ocupadoM = false;
@@ -1635,7 +1638,7 @@
           anunciar(riesgo ? '¡Correcto! ' + textoPlano(F[n].f) + ' es una situación de riesgo.' : 'Incorrecto. ' + textoPlano(F[n].f) + ' no es un riesgo de caída.');
           marcadorC();
           if (encC >= totalC) {
-            var pts = Math.max(0, totalC - errC);
+            var pts = conTolerancia(totalC, errC);
             guardar('caza', pts);
             texto('Puntaje_Caza', '¡Encontraste los ' + totalC + ' riesgos!  Errores: ' + errC + '  ·  Puntaje: ' + pts + ' de ' + totalC); ver('Puntaje_Caza', true);
             terminadoJuego = true; terminar();
