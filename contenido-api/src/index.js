@@ -1621,7 +1621,7 @@ async function verificarCertificado(request, env, codigo) {
 /* ---------- Indicadores (editor y admin) ----------
    GET /api/admin/indicadores?area=&proceso=&entidad=&curso=
    Todo se calcula aquí, con las mismas reglas del avance de cada persona (progresoDe / progreso.js):
-   - Se miden las cuentas de rol "usuario" activas; cada una con sus cursos vigentes (obligatorios, propios o de su grupo).
+   - Se miden las cuentas activas de personas reales (con cédula en la lista del personal), de cualquier rol; las cuentas del sistema (admin_*) y de prueba sin cédula no cuentan; cada una con sus cursos vigentes (obligatorios, propios o de su grupo).
    - Solo cuentan los cursos con puntaje (los que tienen clave en claves.js). Un curso se aprueba con 80 % o más
      (suma del mejor resultado de cada actividad entre el máximo de la presentación). Detecta y Simula no cuentan.
    - «Actividades con más fallos»: acierto del PRIMER intento de cada persona, mínimo MUESTRA_FALLOS personas por actividad. */
@@ -1654,14 +1654,14 @@ async function rutaIndicadores(env, request, url) {
   const cursoFiltro = eval_[q('curso')] ? q('curso') : '';
 
   // Condición común (usuarios medidos y filtros de la persona), con sus valores.
-  let dondeU = "u.rol = 'usuario' AND u.activo = 1";
+  let dondeU = "pe.cedula IS NOT NULL AND u.activo = 1"; // personas reales (con cédula en la lista del personal), sea cual sea su rol
   const bindsU = [];
   for (const [k, v] of Object.entries(filtros)) if (v) { dondeU += ` AND pe.${k} = ?`; bindsU.push(v); }
 
   const [usuarios, opciones, cursos, asig, grupos, intentos, primeros, fallos, temasGrupo, respuestas, nombresGrupo] = await Promise.all([
     env.DB.prepare(`SELECT u.id, u.grupo_id FROM usuarios u LEFT JOIN personas pe ON pe.cedula = u.usuario WHERE ${dondeU}`).bind(...bindsU).all(),
     env.DB.prepare(`SELECT pe.area, pe.proceso, pe.entidad FROM usuarios u JOIN personas pe ON pe.cedula = u.usuario
-                     WHERE u.rol = 'usuario' AND u.activo = 1 GROUP BY pe.area, pe.proceso, pe.entidad`).all(),
+                     WHERE u.activo = 1 GROUP BY pe.area, pe.proceso, pe.entidad`).all(),
     env.DB.prepare('SELECT id, obligatorio FROM cursos WHERE publicado = 1').all(),
     env.DB.prepare('SELECT usuario_id, curso_id FROM curso_asignaciones').all(),
     env.DB.prepare('SELECT curso_id, grupo_id FROM curso_grupos').all(),
