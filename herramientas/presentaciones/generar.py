@@ -64,11 +64,14 @@ AUDIO_EXISTENTE = {
 MODULOS = [
     {
         'id': 'modulo-0', 'curso': 'curso-1', 'pptx': 'fa8a0928-modulo-1.pptx', 'portada': 1,
+        'segundos': {11: 60},  # diapositiva 11: el PowerPoint da 30 s y se quedó corto (pedido de la revisión, 2026-12-17)
         'titulo': 'Fundamentos de Seguridad del Paciente y Cultura Justa',
         'descripcion': 'Recorre la política institucional, la cultura justa y los programas de vigilancia, y pon a prueba tus conocimientos.',
     },
     {
         'id': 'modulo-1', 'curso': 'curso-2', 'pptx': '54d84e3b-modulo-identificacion1.pptx', 'portada': 3,
+        # Diapositiva 5: el círculo blanco suelto (Group 86) tapaba «aten» de «atención» al dibujarla con la fuente sustituta
+        'retoques': {'fuente_amaranth': True, 'quitar': {'Durante todo el': ['Group 86']}},
         'titulo': 'Identificación correcta del paciente',
         'descripcion': 'Repasa los identificadores, la verificación activa y los casos especiales, y resuelve los retos.',
     },
@@ -548,6 +551,38 @@ def quitar(arbol, spids):
             forma.getparent().remove(forma)
 
 
+def retocar(origen, mod, trabajo):
+    """Copia del pptx con los retoques del módulo (clave 'retoques'), para que la imagen se parezca al PowerPoint real.
+    - 'fuente_amaranth': «Amaranth Bold» no es una familia válida y LibreOffice la sustituye por una más ancha;
+      se pasa a «Amaranth» en negrita (palabras partidas, líneas de más).
+    - 'quitar': {texto_de_la_diapositiva: [nombres de forma]} formas sueltas que tapan texto al dibujar."""
+    r = mod.get('retoques')
+    if not r:
+        return origen
+    nuevo = trabajo / f"{mod['id']}-retocado.pptx"
+    with zipfile.ZipFile(origen) as zin, zipfile.ZipFile(nuevo, 'w', zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            datos = zin.read(item.filename)
+            if re.match(r'ppt/slides/slide\d+\.xml$', item.filename):
+                a = etree.fromstring(datos)
+                if r.get('fuente_amaranth'):
+                    for l in a.xpath('.//a:latin[@typeface="Amaranth Bold"]', namespaces=NS):
+                        l.set('typeface', 'Amaranth')
+                        l.getparent().set('b', '1')
+                texto = ''.join(a.xpath('.//a:t/text()', namespaces=NS))
+                for clave, nombres in r.get('quitar', {}).items():
+                    if clave in texto:
+                        for el in a.xpath('.//p:cNvPr', namespaces=NS):
+                            if el.get('name') in nombres:
+                                forma = el
+                                while local(forma) not in FORMAS:
+                                    forma = forma.getparent()
+                                forma.getparent().remove(forma)
+                datos = etree.tostring(a, xml_declaration=True, encoding='UTF-8', standalone=True)
+            zout.writestr(item, datos)
+    return nuevo
+
+
 def convertir(pptx, pdf):
     tmp = Path(tempfile.mkdtemp(prefix='pres-'))
     try:
@@ -567,7 +602,7 @@ def pagina(doc, i):
 
 
 def generar(mod, trabajo):
-    origen = INSUMOS / mod['pptx']
+    origen = retocar(INSUMOS / mod['pptx'], mod, trabajo)
     destino = SALIDA / mod['id']
     if destino.exists():
         shutil.rmtree(destino)
@@ -681,7 +716,7 @@ def generar(mod, trabajo):
             dia['destinos'] = destinos
         if d['crono']:
             x, y, w, h = d['crono']['caja']
-            dia['cronometro'] = {'segundos': d['crono']['segundos'], 'x': round(x * 100, 2), 'y': round(y * 100, 2),
+            dia['cronometro'] = {'segundos': mod.get('segundos', {}).get(d['n'], d['crono']['segundos']), 'x': round(x * 100, 2), 'y': round(y * 100, 2),
                                  'w': round(w * 100, 2), 'h': round(h * 100, 2)}
         audios = []
         for spid in d['audios']:

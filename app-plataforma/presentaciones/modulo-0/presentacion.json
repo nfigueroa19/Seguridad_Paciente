@@ -318,7 +318,7 @@
     }
    ],
    "cronometro": {
-    "segundos": 30,
+    "segundos": 60,
     "x": 91.04,
     "y": 0.0,
     "w": 9.78,
