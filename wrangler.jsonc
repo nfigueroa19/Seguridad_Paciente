@@ -5,6 +5,10 @@
   "minify": true,
   "build": { "command": "node herramientas/build/construir.mjs" },
   "compatibility_date": "2026-11-01",
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
