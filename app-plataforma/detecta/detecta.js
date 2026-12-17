@@ -53,7 +53,7 @@
   function pintarCatalogo() {
     tarjetas.innerHTML = lista.map((e) => `
       <article class="game-card${sellos.has(e.id) ? ' dt-superado' : ''}">
-        ${sellos.has(e.id) ? `<img class="dt-sello-tarjeta" src="${SELLO}" alt="Reto completado" width="662" height="663">` : ''}
+        ${sellos.has(e.id) ? `<img class="dt-sello-tarjeta" src="${urlSello.get(e.id) || SELLO}" data-sello="${esc(e.id)}" alt="Reto completado" width="662" height="663">` : ''}
         <img class="game-card-cover" src="${RUTA}${esc(e.id)}/${esc(e.portada)}" alt="" width="1280" height="720" loading="lazy">
         <div class="game-card-body">
           <span class="game-card-tag">${esc(e.etiqueta)}</span>
@@ -69,12 +69,12 @@
   function cargarSellos() {
     return fetch('/api/sellos', { credentials: 'same-origin' })
       .then((r) => (r.ok ? r.json() : { sellos: [] }))
-      .then((d) => { sellos = new Set(d.sellos || []); pintarCatalogo(); })
+      .then((d) => { sellos = new Set(d.sellos || []); pintarCatalogo(); rotularSellos(); })
       .catch(() => { /* sin sellos: las tarjetas quedan como estaban */ });
   }
 
-  // Dibuja el título del escenario en la barra blanca de la plantilla y devuelve el PNG.
-  function dibujarSello() {
+  // Dibuja el título del escenario en la barra blanca de la plantilla y devuelve el lienzo.
+  function dibujarSello(titulo) {
     return new Promise((ok, fallo) => {
       const img = new Image();
       img.onload = () => {
@@ -85,14 +85,26 @@
         // Barra blanca de la plantilla: centro (329, 493), cabe un texto de ~400 px de ancho.
         const familia = getComputedStyle(document.body).getPropertyValue('--fuente-titulos').trim() || 'Arial, sans-serif';
         let tam = 40;
-        for (; tam > 18; tam--) { g.font = `800 ${tam}px ${familia}`; if (g.measureText(datos.titulo).width <= 400) break; }
+        for (; tam > 18; tam--) { g.font = `800 ${tam}px ${familia}`; if (g.measureText(titulo).width <= 400) break; }
         g.fillStyle = '#1b5e20'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText(datos.titulo, 329, 494);
-        c.toBlob((b) => (b ? ok(b) : fallo(new Error('sin imagen'))), 'image/png');
+        g.fillText(titulo, 329, 494);
+        ok(c);
       };
       img.onerror = () => fallo(new Error('No cargó la plantilla'));
       img.src = SELLO;
     });
+  }
+
+  // Sello con el título de cada escenario, para la tarjeta y el aviso (se dibuja una vez por escenario).
+  const urlSello = new Map();
+  function rotularSellos() {
+    tarjetas.querySelectorAll('img[data-sello]').forEach((im) => rotular(im, im.dataset.sello));
+  }
+  function rotular(im, id) {
+    const e = lista.find((x) => x.id === id) || (datos && datos.id === id ? datos : null) || { titulo: id };
+    const titulo = e.titulo || (datos && idAbierto === id ? datos.titulo : id);
+    if (urlSello.has(id)) { im.src = urlSello.get(id); return; }
+    dibujarSello(titulo).then((c) => { const u = c.toDataURL('image/png'); urlSello.set(id, u); im.src = u; }).catch(() => {});
   }
 
   function pedirSello(id) {
@@ -108,15 +120,15 @@
     boton.disabled = true; mensaje.textContent = 'Preparando tu sello…';
     pedirSello(id).then((r) => {
       if (!r.ok) throw new Error(String(r.status));
-      return dibujarSello();
+      return dibujarSello(datos.titulo).then((c) => new Promise((ok, fallo) => c.toBlob((b) => (b ? ok(b) : fallo(new Error('sin imagen'))), 'image/png')));
     }).then((blob) => {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = 'sello-detecta-' + id + '.png';
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      sellos.add(id); pintarCatalogo();
-      mensaje.textContent = '¡Listo! Tu sello se descargó y ya aparece en la tarjeta de este escenario.';
+      sellos.add(id); pintarCatalogo(); rotularSellos();
+      mensaje.textContent = '';
       boton.disabled = false;
     }).catch(() => {
       mensaje.textContent = 'No se pudo descargar el sello. Inténtalo de nuevo en unos segundos.';
@@ -132,14 +144,14 @@
     const sitio = raiz.querySelector('.dt-cierre:not([hidden]), .dt-final:not([hidden])') || raiz.querySelector('.dt-cuerpo');
     sitio.insertAdjacentHTML('beforeend', `
       <div class="dt-sello-aviso">
-        <img src="${SELLO}" alt="Sello Detecta: reto completado" width="662" height="663">
+        <img src="${SELLO}" data-aviso="1" alt="Sello Detecta: reto completado" width="662" height="663">
         <div>
           <strong>¡Ganaste tu sello!</strong>
-          <p>Descárgalo y quedará sobre la tarjeta de este escenario.</p>
           <button class="btn btn-acento btn-sm" type="button" data-dt="sello">🏅 Descargar sello</button>
           <span class="dt-sello-msg" role="status"></span>
         </div>
       </div>`);
+    rotular(sitio.querySelector('img[data-aviso]'), id);
   });
 
   function cargarCatalogo() {

@@ -206,6 +206,6 @@
   border:1.5px solid var(--verde); border-radius:var(--radio-sm); background:var(--verde-claro);
 }
 .dt-sello-aviso img{flex:none; width:96px; height:auto;}
-.dt-sello-aviso p{margin:2px 0 10px;}
+.dt-sello-aviso strong{display:block; margin-bottom:10px;}
 .dt-sello-msg{display:block; margin-top:8px; font-size:.85rem; color:var(--texto-suave);}
 @media (max-width:520px){ .dt-sello-aviso{flex-direction:column; text-align:center;} }
