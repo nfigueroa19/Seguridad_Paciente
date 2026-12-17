@@ -193,3 +193,19 @@
   .dt-cuerpo{padding:14px;}
   .dt-zona{font-size:1rem;}
 }
+
+
+/* ---------- Sello «Reto completado» ---------- */
+.game-card.dt-superado{position:relative;}
+.dt-sello-tarjeta{
+  position:absolute; top:10px; right:10px; z-index:1; width:36%; max-width:150px; height:auto;
+  transform:rotate(8deg); filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); pointer-events:none;
+}
+.dt-sello-aviso{
+  display:flex; align-items:center; gap:16px; margin-top:16px; padding:14px 16px;
+  border:1.5px solid var(--verde); border-radius:var(--radio-sm); background:var(--verde-claro);
+}
+.dt-sello-aviso img{flex:none; width:96px; height:auto;}
+.dt-sello-aviso p{margin:2px 0 10px;}
+.dt-sello-msg{display:block; margin-top:8px; font-size:.85rem; color:var(--texto-suave);}
+@media (max-width:520px){ .dt-sello-aviso{flex-direction:column; text-align:center;} }

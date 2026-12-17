@@ -1552,6 +1552,27 @@ async function rutaProgresoAdmin(env, url) {
   return json(await progresoDe(env, u));
 }
 
+/* ---------- Sellos de Detecta ----------
+   GET  /api/sellos            → { sellos: [id de escenario, …] } los que la persona ya descargó.
+   POST /api/sellos { escenario } → registra el sello (una vez). Exige un intento guardado de ese escenario; el nombre que
+   lleva el sello lo escribe el navegador con el título del escenario, así que aquí solo se guarda quién lo descargó. */
+async function misSellos(env, usuario) {
+  const { results } = await env.DB.prepare('SELECT escenario FROM sellos WHERE usuario_id = ? ORDER BY creado').bind(usuario.id).all();
+  return { sellos: results.map((f) => f.escenario) };
+}
+
+async function emitirSello(request, env, usuario) {
+  const d = await leerJson(request);
+  if (!d || typeof d.escenario !== 'string' || !RE_CLAVE_PROGRESO.test(d.escenario) || !CLAVES['detecta:' + d.escenario]) {
+    return error(400, 'Escenario desconocido.');
+  }
+  const hecho = await env.DB.prepare(`SELECT 1 AS ok FROM progreso_intentos WHERE usuario_id = ? AND origen = 'detecta' AND clave = ? LIMIT 1`)
+    .bind(usuario.id, d.escenario).first();
+  if (!hecho) return error(403, 'Aún no has completado este escenario.');
+  await env.DB.prepare('INSERT OR IGNORE INTO sellos (usuario_id, escenario) VALUES (?, ?)').bind(usuario.id, d.escenario).run();
+  return json({ escenario: d.escenario });
+}
+
 /* ---------- Certificados de aprobación ----------
    POST /api/certificados { curso }  (con sesión) → registra (o reutiliza) el certificado y devuelve los datos para armar el PDF.
    GET  /api/certificados/<codigo>   (público)    → datos para comprobar un certificado impreso (cédula parcial).
@@ -1886,6 +1907,8 @@ const enrutar = {
       if (recurso === 'progreso' && request.method === 'POST') return await guardarProgreso(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
       if (recurso === 'certificados' && request.method === 'POST') return await emitirCertificado(request, env, usuario);
+      if (recurso === 'sellos' && request.method === 'GET') return json(await misSellos(env, usuario));
+      if (recurso === 'sellos' && request.method === 'POST') return await emitirSello(request, env, usuario);
       if (recurso === 'inicio' && request.method === 'GET') return json(await datosDeInicio(env, usuario));
       if (recurso === 'cursos-y-videos' && request.method === 'GET') return json(await cursosYVideos(env, usuario));
       if (recurso === 'contenido' && request.method === 'GET') return json(await contenidoPara(env, usuario));
