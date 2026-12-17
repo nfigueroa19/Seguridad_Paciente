@@ -18,21 +18,23 @@
 <link rel="stylesheet" href="./visor.css">
 <link rel="stylesheet" href="./progreso.css?v=3">
 <link rel="stylesheet" href="./indicadores.css?v=3">
+<link rel="stylesheet" href="./encuestas.css?v=1">
 <link rel="stylesheet" href="./juegos/neumonia-cero/neumonia-cero.css">
 <link rel="stylesheet" href="./juegos/sbar/sbar.css?v=1">
 <link rel="stylesheet" href="./juegos/broncoaspiracion/broncoaspiracion.css?v=1">
 <link rel="stylesheet" href="./juegos/no-me-caigo/no-me-caigo.css?v=1">
 <link rel="stylesheet" href="./juegos/barandas-arriba/barandas-arriba.css?v=1">
 <link rel="stylesheet" href="./juegos/identificacion-segura/identificacion-segura.css?v=1">
-<link rel="stylesheet" href="./detecta/detecta.css?v=4">
+<link rel="stylesheet" href="./detecta/detecta.css?v=5">
 <link rel="stylesheet" href="./presentaciones/presentaciones.css?v=3">
 <script src="./arranque.js?v=1" defer></script>
 <script src="./script.js" defer></script>
 <script src="./rico.js" defer></script>
 <script src="./contenido.js?v=arr1" defer></script>
-<script src="./sesion.js?v=ind8" defer></script>
+<script src="./sesion.js?v=ind9" defer></script>
 <script src="./indicadores.js?v=8" defer></script>
-<script src="./progreso.js?v=cert3" defer></script>
+<script src="./encuestas.js?v=2" defer></script>
+<script src="./progreso.js?v=cert5" defer></script>
 <script src="./presentaciones/presentaciones.js" defer></script>
 <script src="./curso.js?v=arr1" defer></script>
 <script src="./visor.js" defer></script>
@@ -42,7 +44,7 @@
 <script src="./juegos/no-me-caigo/no-me-caigo.js?v=2" defer></script>
 <script src="./juegos/barandas-arriba/barandas-arriba.js?v=1" defer></script>
 <script src="./juegos/identificacion-segura/identificacion-segura.js?v=1" defer></script>
-<script src="./detecta/detecta.js?v=3" defer></script>
+<script src="./detecta/detecta.js?v=4" defer></script>
 </head>
 <body>
 <!-- Pantalla de carga: se pinta desde el primer momento y se retira al terminar de cargar la página
@@ -99,6 +101,7 @@
       <div class="sidebar-nav" id="barra-admin" hidden>
         <a href="#admin"><span data-texto="barra.admin.icono" class="nav-icon" aria-hidden="true">🛠️</span><span data-texto="barra.admin.nombre" data-vista="admin">Panel Admin</span></a>
         <a href="#indicadores"><span class="nav-icon" aria-hidden="true">📈</span><span data-vista="indicadores">Indicadores</span></a>
+        <a href="#encuestas"><span class="nav-icon" aria-hidden="true">📝</span><span data-vista="encuestas">Encuestas</span></a>
       </div>
     </nav>
 
@@ -393,6 +396,16 @@
           <p class="sub">Cumplimiento, calificaciones y temas por reforzar de las capacitaciones de Aprende, con los mismos criterios del avance de cada persona.</p>
         </div></div>
         <div id="indicadores-cuerpo" aria-live="polite"><p class="ind-vacio">Cargando indicadores…</p></div>
+      </section>
+
+      <!-- ---------- Encuestas de satisfacción (solo admin y editor) ---------- -->
+      <section class="view" id="view-encuestas" data-title="Encuestas" hidden>
+        <div class="heading"><div>
+          <div class="eyebrow">Administración</div>
+          <h1>📝 Encuestas</h1>
+          <p class="sub">Lo que opinan las personas de cada módulo al descargar su certificado: calificación, lo que más y menos les gustó, dificultades y comentarios. Las respuestas son anónimas.</p>
+        </div></div>
+        <div id="encuestas-cuerpo" aria-live="polite"><p class="ind-vacio">Cargando encuestas…</p></div>
       </section>
 
     </main>

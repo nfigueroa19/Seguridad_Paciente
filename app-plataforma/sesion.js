@@ -130,9 +130,9 @@
         ['barra-admin-titulo', 'barra-admin'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = false; });
         cargarEdicion();
       } else {
-        ['barra-admin-titulo', 'barra-admin', 'view-admin', 'view-indicadores'].forEach(function (id) { var el = document.getElementById(id); if (el) el.remove(); });
+        ['barra-admin-titulo', 'barra-admin', 'view-admin', 'view-indicadores', 'view-encuestas'].forEach(function (id) { var el = document.getElementById(id); if (el) el.remove(); });
         var vistaPedida = location.hash.slice(1).split('/')[0];
-        if (vistaPedida === 'admin' || vistaPedida === 'indicadores') location.hash = '#inicio';
+        if (vistaPedida === 'admin' || vistaPedida === 'indicadores' || vistaPedida === 'encuestas') location.hash = '#inicio';
       }
     })
     .catch(function () { /* sin conexión: el aplicativo sigue mostrándose */ });

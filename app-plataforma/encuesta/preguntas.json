@@ -1,0 +1,22 @@
+{
+  "titulo": "¡Ayúdanos a mejorar SUSANA SEGURA!",
+  "intro": ["Queremos conocer tu experiencia. Cuéntanos qué te gustó, qué dificultades encontraste y qué podemos mejorar.", "Tu opinión es fundamental para construir una plataforma educativa más amigable, dinámica e innovadora."],
+  "tiempo": "Tiempo estimado: 2 minutos.",
+  "objetivo": "Conocer la experiencia del usuario durante el desarrollo del módulo educativo, identificando fortalezas y oportunidades de mejora relacionadas con el diseño, la metodología, los contenidos y la facilidad de uso.",
+  "preguntas": [
+    { "id": "p1", "tipo": "unica", "texto": "¿Cómo califica su experiencia general con el módulo?",
+      "opciones": ["Excelente", "Buena", "Regular", "Mala"] },
+    { "id": "p2", "tipo": "multiple", "texto": "¿Qué fue lo que más le gustó del módulo?",
+      "opciones": ["Diseño visual", "Facilidad de navegación", "Contenido educativo", "Video educativo", "Presentación interactiva", "Juegos y actividades", "Evaluación de conocimientos", "Retroalimentación", "Otro"] },
+    { "id": "p3", "tipo": "multiple", "texto": "¿Qué fue lo que menos le gustó del módulo?",
+      "opciones": ["Diseño visual", "Cantidad de texto", "Duración del módulo", "Contenido educativo", "Video educativo", "Presentación interactiva", "Juegos y actividades", "Evaluación de conocimientos", "Nada, todo me gustó", "Otro"] },
+    { "id": "p4", "tipo": "multiple", "texto": "¿Cómo describiría el módulo?",
+      "opciones": ["Amigable", "Intuitivo", "Dinámico", "Innovador", "Interactivo", "Fácil de comprender", "Motivador", "Útil para mi práctica laboral", "Monótono", "Confuso", "Demasiado extenso"] },
+    { "id": "p5", "tipo": "multiple", "texto": "¿Presentó alguna dificultad durante el desarrollo del módulo?",
+      "opciones": ["Navegación", "Funcionamiento de botones y enlaces", "Reproducción del video", "Desarrollo de actividades interactivas", "Comprensión de las instrucciones", "Visualización de los contenidos", "Velocidad de carga", "No presenté dificultades", "Otra"] },
+    { "id": "p6", "tipo": "multiple", "texto": "¿Qué considera que le aportó el módulo?",
+      "opciones": ["Adquirir nuevos conocimientos", "Reforzar conocimientos previos", "Comprender los lineamientos institucionales", "Fortalecer la aplicación de prácticas seguras", "Motivar mi aprendizaje", "No identifico aportes significativos"] },
+    { "id": "p7", "tipo": "abierta", "texto": "¿Qué aspecto positivo del módulo destacaría?", "corto": "Aspecto positivo" },
+    { "id": "p8", "tipo": "abierta", "texto": "¿Qué cambiaría, eliminaría o agregaría para mejorar el módulo?", "corto": "Qué mejorar" }
+  ]
+}

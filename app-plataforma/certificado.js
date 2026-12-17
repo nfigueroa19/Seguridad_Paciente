@@ -96,7 +96,7 @@
   // Emite (o reutiliza) el certificado del curso y descarga el PDF. Rechaza con Error(mensaje legible).
   function descargar(cursoId) {
     return fetch('/api/certificados', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ curso: cursoId }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'No se pudo emitir el certificado.'); return d; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'No se pudo emitir el certificado.'); if (d.encuesta) { e.encuesta = true; e.titulo = d.curso; } throw e; } return d; }); })
       .then(function (d) {
         return Promise.all([cargarLibs(), fetch(PLANTILLA).then(function (r) { if (!r.ok) throw new Error('No se encontró la plantilla del certificado.'); return r.arrayBuffer(); })])
           .then(function (x) { return armarPdf(d, x[1], location.origin); })

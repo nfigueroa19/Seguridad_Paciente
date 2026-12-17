@@ -1,0 +1,13 @@
+/* Vista Encuestas (admin y editor): comentarios abiertos. El resto reutiliza indicadores.css. */
+.enc-doble{align-items:start}
+.enc-com{display:grid;gap:10px;align-content:start}
+.enc-com .ind-t,.enc-com .ind-nota{margin:0}
+.enc-buscar{width:100%;padding:8px 10px;font:inherit;border:1px solid var(--borde);border-radius:8px;background:var(--blanco)}
+.enc-buscar:focus-visible{outline:3px solid var(--naranja);outline-offset:1px}
+.enc-cuenta{margin:0!important}
+.enc-lista{display:grid;gap:10px;margin:0;padding:0;list-style:none;max-height:560px;overflow-y:auto;padding-right:4px}
+.enc-item{padding:12px 14px;background:var(--fondo);border:1px solid var(--borde);border-left:4px solid var(--verde-suave);border-radius:var(--radio-md)}
+.enc-texto-com{margin:0 0 8px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.enc-item-pie{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.8rem;color:var(--texto-suave)}
+.enc-etiqueta{padding:2px 8px;background:var(--verde-claro);border-radius:999px;font-weight:600;color:var(--verde-osc)}
+.enc-mas{align-self:start}

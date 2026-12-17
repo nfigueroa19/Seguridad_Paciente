@@ -140,11 +140,21 @@
     b.type = 'button'; msg.setAttribute('role', 'status');
     b.addEventListener('click', function () {
       b.disabled = true; msg.textContent = 'Preparando tu certificado…'; msg.className = 'pg-cert-msg';
-      var listo = window.Certificado ? Promise.resolve() : new Promise(function (ok, fallo) {
-        var sc = document.createElement('script'); sc.src = './certificado.js?v=3'; sc.onload = ok; sc.onerror = function () { fallo(new Error('No se pudo cargar el generador del certificado.')); };
-        document.head.append(sc);
-      });
+      function cargarJs(src, hay, fallo) {
+        return hay() ? Promise.resolve() : new Promise(function (ok, mal) {
+          var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = function () { mal(new Error(fallo)); };
+          document.head.append(sc);
+        });
+      }
+      var listo = cargarJs('./certificado.js?v=4', function () { return window.Certificado; }, 'No se pudo cargar el generador del certificado.');
       listo.then(function () { return window.Certificado.descargar(cursoId); })
+        .catch(function (e) {
+          if (!e || !e.encuesta) throw e;
+          // Primera descarga de este curso: antes se pide la encuesta de satisfacción y luego se descarga.
+          return cargarJs('./encuesta/encuesta.js?v=2', function () { return window.Encuesta; }, 'No se pudo cargar la encuesta.')
+            .then(function () { msg.textContent = 'Cuéntanos tu experiencia con el módulo…'; return window.Encuesta.abrir(cursoId, e.titulo); })
+            .then(function () { msg.textContent = 'Preparando tu certificado…'; return window.Certificado.descargar(cursoId); });
+        })
         .then(function () { msg.textContent = 'Certificado descargado.'; })
         .catch(function (e) { msg.textContent = e.message || 'No se pudo generar el certificado.'; msg.className = 'pg-cert-msg pg-cert-error'; })
         .then(function () { b.disabled = false; });

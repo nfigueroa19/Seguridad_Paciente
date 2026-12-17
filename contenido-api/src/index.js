@@ -1593,6 +1593,16 @@ function fechaColombia(utc) {
   return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 5, +m[5], +m[6])).toISOString().slice(0, 10);
 }
 
+// Porcentaje del curso de una persona: mejor resultado de cada actividad entre el máximo (igual que el avance).
+async function porcentajeDeCurso(env, usuario, ev) {
+  const { results } = await env.DB.prepare(
+    `SELECT actividad, MAX(puntaje) AS mejor FROM progreso_intentos WHERE usuario_id = ? AND origen = 'presentacion' AND clave = ? GROUP BY actividad`,
+  ).bind(usuario.id, ev.pres).all();
+  let suma = 0;
+  for (const f of results) if (ev.acts[f.actividad] !== undefined) suma += Math.min(f.mejor, ev.acts[f.actividad]);
+  return Math.round(suma * 100 / ev.max);
+}
+
 async function emitirCertificado(request, env, usuario) {
   const d = await leerJson(request);
   if (!d || typeof d.curso !== 'string' || d.curso.length > 120) return error(400, 'Falta el curso.');
@@ -1603,13 +1613,12 @@ async function emitirCertificado(request, env, usuario) {
   const persona = await env.DB.prepare('SELECT nombre, cedula FROM personas WHERE cedula = ?').bind(usuario.usuario).first();
   if (!persona) return error(403, 'Tu cuenta no está en la lista del personal; no se puede emitir el certificado.');
 
-  const { results } = await env.DB.prepare(
-    `SELECT actividad, MAX(puntaje) AS mejor FROM progreso_intentos WHERE usuario_id = ? AND origen = 'presentacion' AND clave = ? GROUP BY actividad`,
-  ).bind(usuario.id, ev.pres).all();
-  let suma = 0;
-  for (const f of results) if (ev.acts[f.actividad] !== undefined) suma += Math.min(f.mejor, ev.acts[f.actividad]);
-  const porcentaje = Math.round(suma * 100 / ev.max);
+  const porcentaje = await porcentajeDeCurso(env, usuario, ev);
   if (porcentaje < UMBRAL_APROBADO) return error(403, 'Aún no has aprobado este curso.');
+
+  // Antes del certificado se pide la encuesta de satisfacción de ese curso (una sola vez por persona y curso).
+  const contesto = await env.DB.prepare('SELECT 1 AS ok FROM encuestas WHERE usuario_id = ? AND curso_id = ?').bind(usuario.id, d.curso).first();
+  if (!contesto) return json({ error: 'Antes de descargar tu certificado, cuéntanos tu experiencia con el módulo.', encuesta: true, curso: ev.titulo }, 409);
 
   let cert = await env.DB.prepare(
     'SELECT codigo, nombre, cedula, curso_titulo, porcentaje, emitido FROM certificados WHERE usuario_id = ? AND curso_id = ? AND porcentaje = ? ORDER BY id DESC LIMIT 1',
@@ -1628,6 +1637,108 @@ async function emitirCertificado(request, env, usuario) {
     await auditar(env, usuario.id, 'certificado_emitido', 'certificado', cert.codigo, d.curso + ' ' + porcentaje + '%');
   }
   return json({ codigo: cert.codigo, nombre: cert.nombre, cedula: cert.cedula, curso: cert.curso_titulo, porcentaje: cert.porcentaje, fecha: fechaColombia(cert.emitido) });
+}
+
+/* ---------- Encuesta de satisfacción del curso (anónima) ----------
+   POST /api/encuestas { curso, respuestas: { p1: n, p2..p6: [n], p7?: texto, p8?: texto } }  (con sesión, curso aprobado)
+        Guarda la respuesta con quién la dio (usuario_id y hora, solo por contingencia). Una por persona y curso.
+        Las rutas de admin/editor NUNCA devuelven usuario_id ni hora: la revisión es anónima.
+   GET  /api/admin/encuestas?curso=&ver=p7|p8&antes=<id>&exportar=1  (editor y admin) → resumen, comentarios o todas las filas.
+   Las preguntas y opciones viven en app-plataforma/encuesta/preguntas.json; las respuestas guardan índices de opción. */
+let cachePreguntasEncuesta = null;
+async function preguntasEncuesta(env, request) {
+  if (cachePreguntasEncuesta) return cachePreguntasEncuesta;
+  const r = await env.ASSETS.fetch(new Request(new URL('/encuesta/preguntas.json', request.url)));
+  if (!r.ok) throw new Error('preguntas.json ' + r.status);
+  cachePreguntasEncuesta = await r.json();
+  return cachePreguntasEncuesta;
+}
+
+async function guardarEncuesta(request, env, usuario) {
+  const d = await leerJson(request);
+  if (!d || typeof d.curso !== 'string' || d.curso.length > 120 || !d.respuestas || typeof d.respuestas !== 'object') return error(400, 'Faltan datos de la encuesta.');
+  const ev = (await cursosEvaluables(env, request))[d.curso];
+  if (!ev) return error(404, 'Ese curso no tiene evaluación.');
+  if (!(await cursosVigentes(env, usuario)).includes(d.curso)) return error(403, 'Ese curso no está asignado a tu cuenta.');
+  if ((await porcentajeDeCurso(env, usuario, ev)) < UMBRAL_APROBADO) return error(403, 'Aún no has aprobado este curso.');
+
+  const valores = {};
+  for (const p of (await preguntasEncuesta(env, request)).preguntas) {
+    const v = d.respuestas[p.id];
+    if (p.tipo === 'unica') {
+      if (!Number.isInteger(v) || v < 0 || v >= p.opciones.length) return error(400, 'Responde todas las preguntas de selección.');
+      valores[p.id] = v;
+    } else if (p.tipo === 'multiple') {
+      if (!Array.isArray(v) || !v.length || v.length > p.opciones.length) return error(400, 'Responde todas las preguntas de selección.');
+      const set = [...new Set(v)];
+      if (!set.every((i) => Number.isInteger(i) && i >= 0 && i < p.opciones.length)) return error(400, 'Respuesta no válida.');
+      valores[p.id] = JSON.stringify(set.sort((a, b) => a - b));
+    } else {
+      const t = typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 1000) : '';
+      if (!t) return error(400, 'Responde también las preguntas abiertas.');
+      valores[p.id] = t;
+    }
+  }
+  // Una sola respuesta por persona y curso (clave única); si ya contestó, no se duplica.
+  await env.DB.prepare(`INSERT OR IGNORE INTO encuestas (usuario_id, curso_id, p1, p2, p3, p4, p5, p6, p7, p8) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(usuario.id, d.curso, valores.p1, valores.p2, valores.p3, valores.p4, valores.p5, valores.p6, valores.p7, valores.p8).run();
+  return json({ ok: true });
+}
+
+const COMENTARIOS_POR_PAGINA = 30;
+async function rutaEncuestasAdmin(env, request, url) {
+  const evaluables = await cursosEvaluables(env, request);
+  const pregs = (await preguntasEncuesta(env, request)).preguntas;
+  const titulo = (id) => evaluables[id]?.titulo || id;
+  const curso = (url.searchParams.get('curso') || '').trim().slice(0, 120);
+  const donde = curso ? 'WHERE curso_id = ?' : '';
+  const b = curso ? [curso] : [];
+
+  // Todas las respuestas (para descargar).
+  if (url.searchParams.get('exportar')) {
+    const { results } = await env.DB.prepare(`SELECT curso_id, fecha, p1, p2, p3, p4, p5, p6, p7, p8 FROM encuestas ${donde} ORDER BY id DESC LIMIT 20000`).bind(...b).all();
+    return json({ filas: results.map((f) => ({ ...f, curso: titulo(f.curso_id) })) });
+  }
+  // Una página de comentarios de una pregunta abierta, de la más nueva a la más vieja.
+  const ver = url.searchParams.get('ver');
+  if (ver === 'p7' || ver === 'p8') {
+    const antes = Number.parseInt(url.searchParams.get('antes') || '', 10);
+    const cond = [`${ver} IS NOT NULL`]; const bb = [];
+    if (curso) { cond.push('curso_id = ?'); bb.push(curso); }
+    if (Number.isInteger(antes) && antes > 0) { cond.push('id < ?'); bb.push(antes); }
+    const { results } = await env.DB.prepare(`SELECT id, curso_id, fecha, ${ver} AS texto FROM encuestas WHERE ${cond.join(' AND ')} ORDER BY id DESC LIMIT ${COMENTARIOS_POR_PAGINA + 1}`).bind(...bb).all();
+    return json({ comentarios: results.slice(0, COMENTARIOS_POR_PAGINA).map((f) => ({ id: f.id, curso: titulo(f.curso_id), fecha: f.fecha, texto: f.texto })), hayMas: results.length > COMENTARIOS_POR_PAGINA });
+  }
+
+  // Resumen: respuestas por módulo, conteo de cada opción y la primera página de comentarios.
+  const [porCurso, filas, c7, c8] = await Promise.all([
+    env.DB.prepare('SELECT curso_id, COUNT(*) AS n FROM encuestas GROUP BY curso_id').all(),
+    env.DB.prepare(`SELECT p1, p2, p3, p4, p5, p6 FROM encuestas ${donde}`).bind(...b).all(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM encuestas ${donde ? donde + ' AND' : 'WHERE'} p7 IS NOT NULL`).bind(...b).first(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM encuestas ${donde ? donde + ' AND' : 'WHERE'} p8 IS NOT NULL`).bind(...b).first(),
+  ]);
+  const conteos = {};
+  for (const p of pregs) if (p.tipo !== 'abierta') conteos[p.id] = new Array(p.opciones.length).fill(0);
+  for (const f of filas.results) {
+    conteos.p1[f.p1] = (conteos.p1[f.p1] || 0) + 1;
+    for (const id of ['p2', 'p3', 'p4', 'p5', 'p6']) {
+      let lista = [];
+      try { lista = JSON.parse(f[id]); } catch { /* fila dañada: se ignora */ }
+      for (const i of lista) if (conteos[id][i] !== undefined) conteos[id][i]++;
+    }
+  }
+  const primera = async (col) => {
+    const { results } = await env.DB.prepare(`SELECT id, curso_id, fecha, ${col} AS texto FROM encuestas ${donde ? donde + ' AND' : 'WHERE'} ${col} IS NOT NULL ORDER BY id DESC LIMIT ${COMENTARIOS_POR_PAGINA + 1}`).bind(...b).all();
+    return { lista: results.slice(0, COMENTARIOS_POR_PAGINA).map((f) => ({ id: f.id, curso: titulo(f.curso_id), fecha: f.fecha, texto: f.texto })), hayMas: results.length > COMENTARIOS_POR_PAGINA };
+  };
+  const [m7, m8] = await Promise.all([primera('p7'), primera('p8')]);
+  const nPor = Object.fromEntries(porCurso.results.map((f) => [f.curso_id, f.n]));
+  return json({
+    total: filas.results.length,
+    modulos: Object.entries(evaluables).map(([id, v]) => ({ id, titulo: v.titulo, respuestas: nPor[id] || 0 })),
+    conteos,
+    comentarios: { p7: { total: c7.n, ...m7 }, p8: { total: c8.n, ...m8 } },
+  });
 }
 
 async function verificarCertificado(request, env, codigo) {
@@ -1907,6 +2018,7 @@ const enrutar = {
       if (recurso === 'progreso' && request.method === 'POST') return await guardarProgreso(request, env, usuario);
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
       if (recurso === 'certificados' && request.method === 'POST') return await emitirCertificado(request, env, usuario);
+      if (recurso === 'encuestas' && request.method === 'POST') return await guardarEncuesta(request, env, usuario);
       if (recurso === 'sellos' && request.method === 'GET') return json(await misSellos(env, usuario));
       if (recurso === 'sellos' && request.method === 'POST') return await emitirSello(request, env, usuario);
       if (recurso === 'inicio' && request.method === 'GET') return json(await datosDeInicio(env, usuario));
@@ -1928,6 +2040,7 @@ const enrutar = {
       if (seccion === 'zonas' && request.method === 'GET') return json(Object.entries(ZONAS).map(([zona, nombre]) => ({ zona, nombre })));
       if (seccion === 'progreso' && request.method === 'GET') return await rutaProgresoAdmin(env, url);
       if (seccion === 'indicadores' && request.method === 'GET') return await rutaIndicadores(env, request, url);
+      if (seccion === 'encuestas' && request.method === 'GET') return await rutaEncuestasAdmin(env, request, url);
       if (seccion === 'personas') return await rutasPersonas(request, env, usuario, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);
