@@ -3,12 +3,12 @@
 const VIDEOS = 'https://videos-segpaciente.hosusana.com';
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   `img-src 'self' data: blob: ${VIDEOS}`,
   `media-src 'self' blob: ${VIDEOS}`,
-  `connect-src 'self' ${VIDEOS}`,
+  `connect-src 'self' ${VIDEOS} https://cloudflareinsights.com`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
