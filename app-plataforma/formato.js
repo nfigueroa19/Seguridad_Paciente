@@ -62,13 +62,18 @@
     vinetas: '<circle cx="3.4" cy="4" r="1.5"/><circle cx="3.4" cy="9" r="1.5"/><circle cx="3.4" cy="14" r="1.5"/>' + lineas([[7, 3.2, 9], [7, 8.2, 9], [7, 13.2, 9]]),
     numerada: '<text x="1.2" y="5.6" font-size="5.2" font-family="Arial">1</text><text x="1.2" y="10.6" font-size="5.2" font-family="Arial">2</text><text x="1.2" y="15.6" font-size="5.2" font-family="Arial">3</text>' + lineas([[7, 3.2, 9], [7, 8.2, 9], [7, 13.2, 9]]),
     enlace: '<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7.5 10.5l3-3"/><path d="M8.2 5.6l1-1a2.8 2.8 0 0 1 4 4l-1 1"/><path d="M9.8 12.4l-1 1a2.8 2.8 0 0 1-4-4l1-1"/></g>',
-    borrar: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h10M9 4v8"/><path d="M3 15l12-12"/></g>'
+    borrar: '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4h10M9 4v8"/><path d="M3 15l12-12"/></g>',
+    imagen: '<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="3" width="14" height="12" rx="1.5"/><path d="M3 14l4-4 3 3 2-2 3 3"/></g><circle cx="6.5" cy="7.2" r="1.3"/>'
   };
+  // Solo para campos con { anuncio: true }: tipos de letra e imágenes (ver rico.js, que valida lo mismo al guardar y al mostrar).
+  var FUENTES_MENU = ['Arial', 'Georgia', 'Times New Roman', 'Verdana', 'Trebuchet MS', 'Courier New', 'Poppins', 'Inter'];
+  var MAX_LADO_IMG = 1280;
+  var MAX_ARCHIVO_IMG = 15 * 1024 * 1024;
 
   var barra = null, activo = null, guardado = null, ocultarT = null, paletaAbierta = null;
   var botones = {};
   var tamano, filaEnlace, urlEnlace, grupoLista, ultimoColor = '#D64545', ultimoResalte = '#ffff00';
-  var barraColor, barraResalte;
+  var barraColor, barraResalte, grupoExtras = [], filaImagen, imgSel = null;
 
   /* ---------- Selección ---------- */
   function guardarSeleccion() {
@@ -176,6 +181,59 @@
     posicionar();
   }
 
+  /* ---------- Imágenes (solo anuncios) ---------- */
+  // Se reducen a 1280 px de lado mayor antes de subirlas, para que el anuncio cargue rápido también en celular.
+  function prepararImagen(archivo) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(archivo), im = new Image();
+      im.onload = function () {
+        var esc = Math.min(1, MAX_LADO_IMG / Math.max(im.width, im.height));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(im.width * esc)); c.height = Math.max(1, Math.round(im.height * esc));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var png = archivo.type === 'image/png';
+        c.toBlob(function (b) { if (b) ok({ blob: b, nombre: archivo.name.replace(/\.[^.]*$/, '') + (png ? '.png' : '.jpg') }); else mal(new Error('No se pudo preparar la imagen.')); }, png ? 'image/png' : 'image/jpeg', 0.85);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); mal(new Error('No se pudo leer la imagen.')); };
+      im.src = url;
+    });
+  }
+  function subirImagen(archivo) {
+    if (!/^image\/(png|jpeg)$/.test(archivo.type)) { aviso('Usa una imagen PNG o JPG.'); return; }
+    if (archivo.size > MAX_ARCHIVO_IMG) { aviso('La imagen pesa más de 15 MB.'); return; }
+    if (window.Susana && window.Susana.avisar) window.Susana.avisar('Subiendo imagen…', true);
+    prepararImagen(archivo).then(function (p) {
+      return fetch('/api/admin/archivos?tipo=documento&nombre=' + encodeURIComponent(p.nombre), {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': p.blob.type }, body: p.blob
+      }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (d) {
+          if (!r.ok || !d || !d.archivo) throw new Error((d && d.error) || 'No se pudo subir la imagen.');
+          return d.archivo;
+        });
+      });
+    }).then(function (ruta) {
+      var alt = window.prompt('Describe la imagen en pocas palabras (ayuda a quien usa lector de pantalla). Puedes dejarlo vacío.', '') || '';
+      if (!restaurar()) return;
+      document.execCommand('insertHTML', false,
+        '<div style="text-align:center"><img src="' + ruta + '" alt="' + alt.replace(/[<>&"]/g, '').slice(0, 200) + '" style="width:60%"></div><div><br></div>');
+      if (window.Susana) window.Susana.avisar('Imagen insertada. Pulsa sobre ella para cambiar su tamaño.', true);
+    }).catch(function (e) { aviso(e.message); });
+  }
+  // Avisa al campo (evento «input») de un cambio hecho a mano, como el tamaño de una imagen, para que la vista previa se actualice.
+  function avisarCambio() { if (activo) activo.dispatchEvent(new Event('input', { bubbles: true })); }
+  function seleccionarImagen(img) {
+    if (imgSel && imgSel !== img) imgSel.style.outline = '';
+    imgSel = img;
+    if (img) img.style.outline = '3px solid #F2994A';
+    if (filaImagen) { filaImagen.hidden = !img; posicionar(); }
+  }
+  function alClicEditor(ev) {
+    var el = ev.currentTarget;
+    if (!el._formato || !el._formato.anuncio) return;
+    seleccionarImagen(ev.target && ev.target.tagName === 'IMG' && el.contains(ev.target) ? ev.target : null);
+  }
+
   /* ---------- Paletas ---------- */
   function cerrarPaleta() {
     if (paletaAbierta) { paletaAbierta.hidden = true; paletaAbierta = null; }
@@ -225,9 +283,15 @@
   function crearBarra() {
     if (barra) return;
 
-    var menos = boton('menos', '−', 'Reducir tamaño de letra', function () { pasoTamano(-1); }, 'ss-fb-paso');
-    var mas = boton('mas', '+', 'Aumentar tamaño de letra', function () { pasoTamano(1); }, 'ss-fb-paso');
-    tamano = h('input', { type: 'text', inputmode: 'numeric', class: 'ss-fb-tam', title: 'Tamaño de letra', 'aria-label': 'Tamaño de letra', value: '16', maxlength: '3' });
+    var menos = boton('menos', h('span', { class: 'ss-fb-aa' }, h('small', {}, 'A'), '−'), 'Reducir tamaño de letra', function () { pasoTamano(-1); }, 'ss-fb-paso');
+    var mas = boton('mas', h('span', { class: 'ss-fb-aa' }, h('big', {}, 'A'), '+'), 'Aumentar tamaño de letra', function () { pasoTamano(1); }, 'ss-fb-paso');
+    tamano = h('input', { type: 'text', inputmode: 'numeric', class: 'ss-fb-tam', list: 'ss-fb-tamanos', title: 'Tamaño de letra (escribe un número o elige de la lista)', 'aria-label': 'Tamaño de letra', value: '16', maxlength: '3' });
+    var listaTam = h('datalist', { id: 'ss-fb-tamanos' });
+    TAMANOS.forEach(function (n) { listaTam.append(h('option', { value: String(n) })); });
+    tamano.addEventListener('change', function () {
+      var n = parseInt(tamano.value, 10);
+      if (TAMANOS.indexOf(n) >= 0 && hayTextoSeleccionado()) aplicarTamano(n);
+    });
     tamano.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') {
         ev.preventDefault();
@@ -260,24 +324,63 @@
       boton('ol', svg(ICONOS.numerada), 'Lista numerada', function () { ejecutar('insertOrderedList'); })
     ];
 
-    var fila = h('div', { class: 'ss-fb-fila' },
-      menos, tamano, mas, sep(),
-      boton('bold', 'B', 'Negrita (Ctrl+B)', function () { ejecutar('bold'); }, 'ss-fb-n'),
-      boton('italic', 'I', 'Cursiva (Ctrl+I)', function () { ejecutar('italic'); }, 'ss-fb-k'),
-      boton('underline', 'U', 'Subrayado (Ctrl+U)', function () { ejecutar('underline'); }, 'ss-fb-s'),
-      boton('strikeThrough', 'S', 'Tachado', function () { ejecutar('strikeThrough'); }, 'ss-fb-t'),
-      bColor, bResalte, sep(),
-      boton('justifyLeft', svg(ICONOS.izq), 'Alinear a la izquierda', function () { ejecutar('justifyLeft', null, true); }),
-      boton('justifyCenter', svg(ICONOS.centro), 'Centrar', function () { ejecutar('justifyCenter', null, true); }),
-      boton('justifyRight', svg(ICONOS.der), 'Alinear a la derecha', function () { ejecutar('justifyRight', null, true); }),
-      boton('justifyFull', svg(ICONOS.justif), 'Justificar', function () { ejecutar('justifyFull', null, true); }),
-      sep(), grupoLista[0], grupoLista[1], sep(),
-      boton('link', svg(ICONOS.enlace), 'Insertar enlace', abrirEnlace),
-      boton('clear', svg(ICONOS.borrar), 'Borrar formato', function () { ejecutar('removeFormat'); ejecutar('unlink'); }));
+    var fuente = h('select', { class: 'ss-fb-fuente', title: 'Tipo de letra', 'aria-label': 'Tipo de letra' }, h('option', { value: '' }, 'Letra de la plataforma'));
+    FUENTES_MENU.forEach(function (n) { var o = h('option', { value: n }, n); o.style.fontFamily = "'" + n + "'"; fuente.append(o); });
+    fuente.addEventListener('mousedown', guardarSeleccion);
+    fuente.addEventListener('change', function () {
+      var n = fuente.value;
+      if (!n) { fuente.style.fontFamily = ''; return; }
+      if (!restaurar()) return;
+      if (!hayTextoSeleccionado()) { aviso('Selecciona primero el texto al que quieres cambiarle el tipo de letra.'); fuente.value = ''; return; }
+      fuente.style.fontFamily = "'" + n + "'";
+      ejecutar('fontName', n, true);
+    });
+    var archivoImg = h('input', { type: 'file', accept: 'image/png,image/jpeg', hidden: '', 'aria-label': 'Elegir imagen' });
+    archivoImg.addEventListener('change', function () { var f = archivoImg.files[0]; archivoImg.value = ''; if (f) subirImagen(f); });
+    var bImagen = boton('imagen', svg(ICONOS.imagen), 'Insertar imagen', function () { guardarSeleccion(); archivoImg.click(); });
+    grupoExtras = [bImagen];
 
-    barra = h('div', { class: 'ss-formato', role: 'toolbar', 'aria-label': 'Formato del texto', hidden: '' }, fila, filaEnlace, paletaColor, paletaResalte);
-    // Pulsar en la barra no debe quitarle el foco al campo (salvo en sus propios campos de texto).
-    barra.addEventListener('mousedown', function (ev) { if (!ev.target.closest('input')) ev.preventDefault(); });
+    filaImagen = h('div', { class: 'ss-fb-fila ss-fb-fila-enlace', hidden: '' }, h('span', { class: 'ss-fb-rotulo-fila' }, 'Imagen:'));
+    [['Pequeña', '25%'], ['Mediana', '50%'], ['Grande', '75%'], ['Completa', '100%']].forEach(function (t) {
+      filaImagen.append(h('button', { type: 'button', class: 'ss-fb-btn ss-fb-texto', onclick: function () { if (imgSel) { imgSel.style.width = t[1]; posicionar(); avisarCambio(); } } }, t[0]));
+    });
+    filaImagen.append(
+      h('button', { type: 'button', class: 'ss-fb-btn ss-fb-texto', onclick: function () {
+        if (!imgSel) return;
+        var a = window.prompt('Descripción de la imagen (para lectores de pantalla):', imgSel.getAttribute('alt') || '');
+        if (a !== null) { imgSel.setAttribute('alt', a.replace(/[<>&"]/g, '').slice(0, 200)); avisarCambio(); }
+      } }, 'Descripción'),
+      h('button', { type: 'button', class: 'ss-fb-btn ss-fb-texto', onclick: function () { if (imgSel) { var i = imgSel; seleccionarImagen(null); i.remove(); avisarCambio(); } } }, 'Quitar imagen'));
+
+    // Cada grupo lleva su rótulo (se ve solo en la barra fija de los anuncios; en la flotante se oculta).
+    function grupo(rotulo) {
+      var items = h('div', { class: 'ss-fb-items' });
+      for (var i = 1; i < arguments.length; i++) items.append(arguments[i]);
+      return h('div', { class: 'ss-fb-grupo' }, items, h('span', { class: 'ss-fb-cap' }, rotulo));
+    }
+    var grupoLetra = grupo('Letra', fuente);
+    grupoExtras.push(grupoLetra);
+    var fila = h('div', { class: 'ss-fb-fila' },
+      grupoLetra,
+      grupo('Tamaño', menos, tamano, mas),
+      grupo('Estilo',
+        boton('bold', 'B', 'Negrita (Ctrl+B)', function () { ejecutar('bold'); }, 'ss-fb-n'),
+        boton('italic', 'I', 'Cursiva (Ctrl+I)', function () { ejecutar('italic'); }, 'ss-fb-k'),
+        boton('underline', 'U', 'Subrayado (Ctrl+U)', function () { ejecutar('underline'); }, 'ss-fb-s'),
+        boton('strikeThrough', 'S', 'Tachado', function () { ejecutar('strikeThrough'); }, 'ss-fb-t')),
+      grupo('Color', bColor, bResalte),
+      grupo('Alineación',
+        boton('justifyLeft', svg(ICONOS.izq), 'Alinear a la izquierda', function () { ejecutar('justifyLeft', null, true); }),
+        boton('justifyCenter', svg(ICONOS.centro), 'Centrar', function () { ejecutar('justifyCenter', null, true); }),
+        boton('justifyRight', svg(ICONOS.der), 'Alinear a la derecha', function () { ejecutar('justifyRight', null, true); }),
+        boton('justifyFull', svg(ICONOS.justif), 'Justificar', function () { ejecutar('justifyFull', null, true); })),
+      grupo('Listas', grupoLista[0], grupoLista[1]),
+      grupo('Insertar', boton('link', svg(ICONOS.enlace), 'Insertar enlace', abrirEnlace), bImagen,
+        boton('clear', svg(ICONOS.borrar), 'Borrar formato', function () { ejecutar('removeFormat'); ejecutar('unlink'); })));
+
+    barra = h('div', { class: 'ss-formato', role: 'toolbar', 'aria-label': 'Formato del texto', hidden: '' }, fila, filaEnlace, filaImagen, archivoImg, listaTam, paletaColor, paletaResalte);
+    // Pulsar en la barra no debe quitarle el foco al campo (salvo en sus propios campos de texto y listas).
+    barra.addEventListener('mousedown', function (ev) { if (!ev.target.closest('input, select')) ev.preventDefault(); });
     barra.addEventListener('focusin', function () { clearTimeout(ocultarT); });
     barra.addEventListener('focusout', function (ev) { if (!barra.contains(ev.relatedTarget) && ev.relatedTarget !== activo) programarOcultar(); });
     document.body.append(barra);
@@ -292,6 +395,7 @@
   }
 
   function ocultarYa() {
+    if (imgSel) { imgSel.style.outline = ''; imgSel = null; if (filaImagen) filaImagen.hidden = true; }
     if (barra) barra.hidden = true;
     cerrarPaleta();
     activo = null; guardado = null;
@@ -303,7 +407,7 @@
     var n = sel.rangeCount ? sel.anchorNode : null;
     n = n && (n.nodeType === 1 ? n : n.parentElement);
     var campo = n && n.closest && n.closest('.ss-rico');
-    if (campo && campo._formato && campo !== activo) mostrar(campo);
+    if (campo && campo._formato && campo !== activo && document.activeElement === campo) mostrar(campo); // solo si el cursor está de verdad en el campo
     if (activo && (!activo.isConnected || !activo._formato)) ocultarYa();
     if (activo) { guardarSeleccion(); actualizarEstado(); }
   });
@@ -312,9 +416,15 @@
     if (!barra || barra.hidden || !activo) return;
     var r = activo.getBoundingClientRect();
     var alto = barra.offsetHeight, ancho = barra.offsetWidth;
+    // Si el campo está dentro de una zona con desplazamiento (p. ej. el formulario de anuncios), la barra no sale de ella.
+    var lim = activo.parentElement;
+    while (lim && lim.tagName !== 'DIALOG' && !/(auto|scroll)/.test(getComputedStyle(lim).overflowY)) lim = lim.parentElement;
+    var c = lim && lim.tagName !== 'DIALOG' ? lim.getBoundingClientRect() : null;
+    barra.style.visibility = c && (r.bottom < c.top + 4 || r.top > c.bottom - 4) ? 'hidden' : '';
+    var minimo = c ? Math.max(8, c.top) : 8;
     var arriba = r.top - alto - 8;
     barra.style.left = Math.max(8, Math.min(r.left, window.innerWidth - ancho - 8)) + 'px';
-    barra.style.top = (arriba >= 8 ? arriba : Math.min(r.bottom + 8, window.innerHeight - alto - 8)) + 'px';
+    barra.style.top = (arriba >= minimo ? arriba : Math.min(r.bottom + 8, window.innerHeight - alto - 8)) + 'px';
   }
 
   function actualizarEstado() {
@@ -332,22 +442,38 @@
     botones.ul.setAttribute('aria-pressed', ul ? 'true' : 'false');
     botones.ol.setAttribute('aria-pressed', ol ? 'true' : 'false');
     botones.link.setAttribute('aria-pressed', dentro && nodo.closest('a') ? 'true' : 'false');
-    if (dentro && document.activeElement !== tamano) {
-      // El tamaño que se muestra es el del primer carácter de la selección.
+    if (dentro) {
+      // El tamaño y la letra que se muestran son los del primer carácter de la selección.
       var ini = guardado.startContainer;
       if (ini.nodeType === 1 && ini.childNodes[guardado.startOffset]) ini = ini.childNodes[guardado.startOffset];
       ini = ini.nodeType === 1 ? ini : ini.parentElement;
-      var px = ini && Math.round(parseFloat(getComputedStyle(ini).fontSize));
-      if (px) tamano.value = String(px);
+      if (document.activeElement !== tamano) {
+        var px = ini && Math.round(parseFloat(getComputedStyle(ini).fontSize));
+        if (px) tamano.value = String(px);
+      }
+      if (ini && !document.activeElement.classList.contains('ss-fb-fuente')) {
+        var fam = getComputedStyle(ini).fontFamily.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+        var hallada = FUENTES_MENU.filter(function (n) { return n.toLowerCase() === fam; })[0] || '';
+        var sel = barra.querySelector('.ss-fb-fuente');
+        sel.value = hallada; sel.style.fontFamily = hallada ? "'" + hallada + "'" : '';
+      }
     }
   }
 
   function mostrar(el) {
     crearBarra();
+    // Dentro de una ventana modal (<dialog>) el resto de la página queda inerte y por debajo: la barra se mueve a esa ventana.
+    barra.classList.toggle('ss-formato-grande', !!(el._formato && el._formato.anuncio)); // en anuncios: botones grandes con rótulos
+    var contenedor = el.closest('dialog') || document.body;
+    if (barra.parentNode !== contenedor) contenedor.append(barra);
     clearTimeout(ocultarT);
     activo = el;
     var linea = !!(el._formato && el._formato.linea);
     grupoLista.forEach(function (b) { b.hidden = linea; });
+    var conExtras = !!(el._formato && el._formato.anuncio);
+    grupoExtras.forEach(function (b) { b.hidden = !conExtras; });
+    botones.imagen.hidden = !conExtras || !!(el._formato && el._formato.sinImagen); // el título no lleva imágenes
+    if (!conExtras || (imgSel && !el.contains(imgSel))) seleccionarImagen(null);
     barra.hidden = false;
     filaEnlace.hidden = true;
     cerrarPaleta();
@@ -370,7 +496,7 @@
     var datos = ev.clipboardData || window.clipboardData;
     var html = datos.getData('text/html');
     if (html && !(el._formato && el._formato.linea)) {
-      document.execCommand('insertHTML', false, Rico.limpiar(html));
+      document.execCommand('insertHTML', false, Rico.limpiar(html, el._formato));
     } else {
       var texto = datos.getData('text');
       if (el._formato && el._formato.linea) texto = texto.replace(/\s*\n\s*/g, ' ');
@@ -389,12 +515,14 @@
     el.spellcheck = true;
     el.classList.add('ss-rico');
     el.addEventListener('paste', alPegar);
+    el.addEventListener('click', alClicEditor);
     el.addEventListener('focus', alEnfocar);
     el.addEventListener('blur', alDesenfocar);
     if (document.activeElement === el) mostrar(el);
   }
   function desactivar(el) {
     el.removeEventListener('paste', alPegar);
+    el.removeEventListener('click', alClicEditor);
     el.removeEventListener('focus', alEnfocar);
     el.removeEventListener('blur', alDesenfocar);
     el.removeAttribute('contenteditable');
@@ -405,8 +533,12 @@
 
   /** HTML limpio del campo, listo para guardar ('' si no hay texto). */
   function valor(el) {
-    var html = Rico.limpiar(el.innerHTML.replace(/&nbsp;/g, ' ').replace(/(<br\s*\/?>\s*)+$/i, ''));
-    return Rico.vacio(html) ? '' : html.trim();
+    // Sin tocar el campo: se limpia una copia (el contorno naranja de la imagen elegida no se guarda).
+    var copia = el.cloneNode(true);
+    [].forEach.call(copia.querySelectorAll('img'), function (i) { i.style.outline = ''; });
+    var html = Rico.limpiar(copia.innerHTML.replace(/&nbsp;/g, ' ').replace(/(<br\s*\/?>\s*)+$/i, ''), el._formato);
+    // Un anuncio de solo imagen no es «vacío».
+    return Rico.vacio(html) && !(el._formato && el._formato.anuncio && /<img\b/i.test(html)) ? '' : html.trim();
   }
 
   /** ¿El cursor está dentro de una lista? (para que Enter cree otro punto y no guarde). */

@@ -15,6 +15,27 @@
   // Etiquetas cuyo contenido se descarta por completo (el resto de las no permitidas conserva su texto).
   var ELIMINAR = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, NOSCRIPT: 1, TEMPLATE: 1, SVG: 1, MATH: 1, TEXTAREA: 1, TITLE: 1, HEAD: 1, SELECT: 1, BUTTON: 1, FORM: 1, INPUT: 1, AUDIO: 1, VIDEO: 1, CANVAS: 1 };
 
+  // Solo en anuncios (limpiar(html, {anuncio:true})): imágenes subidas por el equipo, títulos pequeños, cita, línea y tipos de letra.
+  // La lista de tipos de letra debe ser IGUAL a FUENTES_ANUNCIO del Worker.
+  var PERMITIDAS_ANUNCIO = { IMG: 1, H2: 1, H3: 1, BLOCKQUOTE: 1, HR: 1 };
+  var FUENTES = {
+    'arial': 'Arial,Helvetica,sans-serif',
+    'georgia': "Georgia,'Times New Roman',serif",
+    'times new roman': "'Times New Roman',Times,serif",
+    'verdana': 'Verdana,Geneva,sans-serif',
+    'trebuchet ms': "'Trebuchet MS',Helvetica,sans-serif",
+    'courier new': "'Courier New',Courier,monospace",
+    'poppins': 'Poppins,Inter,system-ui,sans-serif',
+    'inter': 'Inter,system-ui,sans-serif'
+  };
+  var SRC_IMG = /^media\/documentos\/[A-Za-z0-9_\-./%]+\.(png|jpe?g)$/i;
+  var ANCHO_IMG = /^(\d{1,3}%|\d{2,4}px)$/;
+  function anchoImgValido(v) {
+    if (!ANCHO_IMG.test(v)) return false;
+    var n = parseInt(v, 10);
+    return v.slice(-1) === '%' ? n >= 5 && n <= 100 : n >= 20 && n <= 1600;
+  }
+
   var COLOR = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+)\s*)?\))$/i;
   var TAMANO = /^(\d{1,3}(\.\d{1,2})?)(px|pt|em|rem)$/i;
   var ALINEACION = /^(left|right|center|justify)$/i;
@@ -29,7 +50,8 @@
   }
 
   // Deja solo color, tamaño y alineación, con valores comprobados.
-  function estiloSeguro(texto) {
+  // extras (solo anuncios): { fuente: true, ancho: true }.
+  function estiloSeguro(texto, extras) {
     var salida = [];
     String(texto || '').split(';').forEach(function (decl) {
       var i = decl.indexOf(':');
@@ -40,38 +62,51 @@
       else if (prop === 'background-color' && (COLOR.test(val) || /^transparent$/i.test(val))) salida.push('background-color:' + val);
       else if (prop === 'font-size' && tamanoValido(val)) salida.push('font-size:' + val);
       else if (prop === 'text-align' && ALINEACION.test(val)) salida.push('text-align:' + val.toLowerCase());
+      else if (extras && extras.fuente && prop === 'font-family') {
+        var primera = val.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase();
+        if (FUENTES.hasOwnProperty(primera)) salida.push('font-family:' + FUENTES[primera]);
+      } else if (extras && extras.ancho && prop === 'width' && anchoImgValido(val)) salida.push('width:' + val);
     });
     return salida.join(';');
   }
 
-  function copiar(origen, destino) {
+  function copiar(origen, destino, anuncio) {
     for (var n = origen.firstChild; n; n = n.nextSibling) {
       if (n.nodeType === 3) { destino.appendChild(document.createTextNode(n.nodeValue)); continue; }
       if (n.nodeType !== 1) continue; // comentarios y demás: fuera
       var tag = n.tagName.toUpperCase();
       if (ELIMINAR[tag]) continue;
-      if (!PERMITIDAS[tag]) { copiar(n, destino); continue; } // se quita la etiqueta, se conserva el texto
+      if (!PERMITIDAS[tag] && !(anuncio && PERMITIDAS_ANUNCIO[tag])) { copiar(n, destino, anuncio); continue; } // se quita la etiqueta, se conserva el texto
       var nuevo = document.createElement(tag.toLowerCase());
-      var estilo = estiloSeguro(n.getAttribute('style'));
+      var estilo = estiloSeguro(n.getAttribute('style'), anuncio ? { fuente: true, ancho: tag === 'IMG' } : null);
       if (estilo) nuevo.setAttribute('style', estilo);
+      if (tag === 'IMG') {
+        var src = (n.getAttribute('src') || '').trim();
+        if (!SRC_IMG.test(src) || src.indexOf('..') >= 0) continue;
+        nuevo.setAttribute('src', src);
+        nuevo.setAttribute('alt', (n.getAttribute('alt') || '').slice(0, 200));
+        destino.appendChild(nuevo);
+        continue;
+      }
       if (tag === 'A') {
         var href = (n.getAttribute('href') || '').trim();
-        if (!ENLACE.test(href)) { copiar(n, destino); continue; } // enlace no permitido: queda el texto
+        if (!ENLACE.test(href)) { copiar(n, destino, anuncio); continue; } // enlace no permitido: queda el texto
         nuevo.setAttribute('href', href);
         if (/^https?:/i.test(href)) { nuevo.setAttribute('target', '_blank'); nuevo.setAttribute('rel', 'noopener noreferrer'); }
       }
-      copiar(n, nuevo);
+      copiar(n, nuevo, anuncio);
       destino.appendChild(nuevo);
     }
   }
 
   /** HTML (como texto) → HTML seguro (como texto). */
-  function limpiar(html) {
+  function limpiar(html, opciones) {
+    var anuncio = !!(opciones && opciones.anuncio);
     var texto = String(html == null ? '' : html);
     if (texto.indexOf('<') < 0) return texto; // sin etiquetas: nada que limpiar
     var doc = new DOMParser().parseFromString('<!doctype html><body>' + texto, 'text/html');
     var caja = document.createElement('div');
-    copiar(doc.body, caja);
+    copiar(doc.body, caja, anuncio);
     return caja.innerHTML;
   }
 
@@ -86,8 +121,8 @@
   function vacio(html) { return aTexto(html) === ''; }
 
   /** Pinta un valor con formato dentro de un elemento. */
-  function poner(el, valor) {
-    var limpio = limpiar(valor);
+  function poner(el, valor, opciones) {
+    var limpio = limpiar(valor, opciones);
     if (limpio.indexOf('<') < 0 && limpio.indexOf('&') < 0) el.textContent = limpio;
     else el.innerHTML = limpio;
     el.classList.add('rico');
@@ -156,5 +191,5 @@
     return caja;
   }
 
-  window.SusanaRico = { limpiar: limpiar, aTexto: aTexto, vacio: vacio, poner: poner, ENLACE: ENLACE, iconoArchivo: iconoArchivo, extensionDe: extensionDe };
+  window.SusanaRico = { FUENTES: FUENTES, limpiar: limpiar, aTexto: aTexto, vacio: vacio, poner: poner, ENLACE: ENLACE, iconoArchivo: iconoArchivo, extensionDe: extensionDe };
 })();

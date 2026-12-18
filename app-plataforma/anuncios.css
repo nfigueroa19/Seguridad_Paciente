@@ -1,0 +1,65 @@
+/* =====================================================================
+   SUSANA SEGURA: anuncios (ventana en carrusel, banner y vista previa del editor). Prefijo .an- para no chocar con otras hojas.
+   ===================================================================== */
+.an-t-info{--an-c:#3C78B4;--an-f:#E8F1FA}
+.an-t-novedad{--an-c:var(--verde,#2E7D5B);--an-f:var(--verde-claro,#E6F4EC)}
+.an-t-mantenimiento{--an-c:#C76B12;--an-f:#FFF1DE}
+.an-t-importante{--an-c:var(--rojo,#D64545);--an-f:#FCE9E9}
+
+/* ---------- Ventana ---------- */
+/* En pantallas grandes la interfaz se amplía con «html{zoom}» (styles.css): vh/vw se dividen entre --zui para que la ventana quepa completa. */
+.an-ventana{--uvh:calc(1vh / var(--zui,1));--uvw:calc(1vw / var(--zui,1));width:min(620px,calc(94 * var(--uvw)));max-height:calc(90 * var(--uvh));margin:auto;padding:0;border:0;border-radius:var(--radio,16px);background:var(--blanco,#fff);color:var(--texto,#1F2A24);box-shadow:0 20px 60px rgba(20,40,30,.4);overflow:hidden}
+.an-ventana[open]{display:flex;flex-direction:column}
+.an-ventana::backdrop{background:rgba(20,40,30,.55)}
+.an-caja{position:relative;display:flex;flex-direction:column;min-height:0;max-height:inherit;flex:1 1 auto}
+.an-x{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:var(--texto-suave,#52605A);font-size:1rem;cursor:pointer}
+.an-x:hover{background:#fff;color:var(--texto,#1F2A24)}
+.an-host{flex:1 1 auto;min-height:0;overflow-y:auto}
+.an-slide{padding:0 0 4px}
+.an-slide::before{content:"";display:block;height:8px;background:var(--an-c)}
+.an-etq{display:inline-flex;align-items:center;gap:4px;margin:20px 22px 0;padding:4px 12px;border-radius:999px;background:var(--an-f);color:var(--an-c);font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.an-titulo{margin:12px 56px 10px 22px;font-size:1.35rem;line-height:1.25}
+.an-cuerpo{margin:0 22px 18px;line-height:1.55;overflow-wrap:anywhere}
+.an-cuerpo img{display:block;max-width:100%;height:auto;margin:6px auto;border-radius:10px}
+.an-cuerpo h2,.an-cuerpo h3{margin:.6em 0 .3em}
+.an-cuerpo blockquote{margin:.6em 0;padding:.2em 1em;border-left:4px solid var(--an-c);background:var(--an-f);border-radius:0 8px 8px 0}
+.an-cuerpo hr{border:0;border-top:1px solid var(--borde,#D8E3DC);margin:1em 0}
+.an-accion{display:inline-block;margin:0 22px 18px;text-decoration:none}
+.an-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--borde,#D8E3DC);background:var(--blanco,#fff)}
+.an-pie [hidden]{display:none}
+.an-pie>.btn:last-child,.an-pie>.an-ok{margin-left:auto}
+.an-puntos{display:flex;gap:8px;align-items:center}
+.an-punto{width:12px;height:12px;padding:0;border:2px solid var(--verde,#2E7D5B);border-radius:50%;background:transparent;cursor:pointer}
+.an-punto-act{background:var(--verde,#2E7D5B)}
+.an-x:focus-visible,.an-punto:focus-visible,.an-b-flecha:focus-visible,.an-b-x:focus-visible{outline:3px solid var(--naranja,#F2994A);outline-offset:2px}
+@media (max-width:520px){.an-titulo{font-size:1.15rem}.an-pie{padding:10px 12px}.an-pie .btn{padding-inline:12px}}
+
+/* ---------- Banner ---------- */
+#anuncios-banner:empty{display:none}
+.an-banner{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;background:var(--an-f);color:var(--texto,#1F2A24);border-bottom:3px solid var(--an-c)}
+.an-b-ico{flex:none;font-size:1.3rem;line-height:1.4}
+.an-b-texto{flex:1 1 auto;min-width:0;line-height:1.45}
+.an-b-titulo{margin-right:6px;color:var(--an-c)}
+.an-b-texto .an-cuerpo{display:inline;margin:0}
+.an-b-texto .an-cuerpo>p,.an-b-texto .an-cuerpo>div{display:inline;margin:0}
+.an-b-texto .an-cuerpo img{display:inline-block;max-height:72px;width:auto!important;margin:2px 6px 2px 0}
+.an-b-accion{margin:6px 0 0!important;padding:5px 14px;font-size:.85rem}
+.an-b-nav{flex:none;display:flex;align-items:center;gap:4px;font-size:.82rem;font-weight:700;color:var(--an-c)}
+.an-b-flecha,.an-b-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.7);color:var(--an-c);font-size:1.05rem;font-weight:700;cursor:pointer}
+.an-b-flecha:hover,.an-b-x:hover{background:#fff}
+@media (max-width:640px){.an-banner{padding:8px 10px;gap:8px}.an-b-nav{flex-direction:row}}
+
+/* ---------- Vista previa del editor ---------- */
+.an-marco{margin:0 auto;border:1px solid var(--borde,#D8E3DC);border-radius:14px;background:#F2F5F3;overflow:hidden;box-shadow:var(--sombra,0 2px 8px rgba(0,0,0,.08))}
+.an-marco-pc{width:100%}
+.an-marco-cel{width:min(100%,360px);border:8px solid #1F2A24;border-radius:26px}
+.an-pagina{position:relative;min-height:340px;padding-bottom:16px}
+.an-pagina-barra{padding:10px 14px;background:var(--verde-osc,#1F5C41);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+.an-pagina-linea{height:14px;margin:14px 16px 0;border-radius:7px;background:#DCE4DF}
+.an-pagina-linea:nth-child(odd){width:70%}
+.an-velo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(20,40,30,.55)}
+.an-ventana-sim{position:static;display:flex;flex-direction:column;width:min(100%,560px);max-height:calc(100% - 4px);margin:0;background:var(--blanco,#fff);border-radius:var(--radio,16px);box-shadow:0 12px 36px rgba(20,40,30,.4);overflow:hidden}
+.an-marco-cel .an-ventana-sim{max-height:300px}
+.an-ventana-sim .an-caja{max-height:100%}
+.an-ventana-sim .an-host{max-height:300px}
+.an-marco-pc .an-ventana-sim .an-host{max-height:380px}

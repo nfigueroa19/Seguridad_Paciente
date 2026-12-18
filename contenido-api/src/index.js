@@ -9,7 +9,8 @@
    Sin sesión: GET /api/certificados/<codigo> (verificar un certificado impreso) y la página /verificar/<codigo>.
    Cualquier usuario con sesión: POST /api/certificados (emitir su certificado); GET /api/yo /api/contenido /api/cursos /api/videos /api/textos,
                                  POST /api/clave (cambio de clave propio)
-   Editores y admin:  /api/admin/indicadores, /cursos, /textos, /tarjetas, /zonas, /videos, /archivos (subida a R2)
+   Cualquier usuario con sesión: GET /api/anuncios y POST /api/anuncios/cerrar (avisos para todo el personal)
+   Editores y admin:  /api/admin/anuncios, /api/admin/indicadores, /cursos, /textos, /tarjetas, /zonas, /videos, /archivos (subida a R2)
    Solo admin:        /api/admin/usuarios (incluye /lote)
    ===================================================================== */
 
@@ -331,7 +332,26 @@ function tamanoCssValido(v) {
   return px >= 6 && px <= 200;
 }
 
-function estiloSeguro(texto) {
+// Tipos de letra permitidos en los anuncios (nombre → familia completa). El cliente (rico.js) usa la MISMA lista.
+const FUENTES_ANUNCIO = {
+  'arial': "Arial,Helvetica,sans-serif",
+  'georgia': "Georgia,'Times New Roman',serif",
+  'times new roman': "'Times New Roman',Times,serif",
+  'verdana': "Verdana,Geneva,sans-serif",
+  'trebuchet ms': "'Trebuchet MS',Helvetica,sans-serif",
+  'courier new': "'Courier New',Courier,monospace",
+  'poppins': "Poppins,Inter,system-ui,sans-serif",
+  'inter': "Inter,system-ui,sans-serif",
+};
+const ANCHO_IMG = /^(\d{1,3}%|\d{2,4}px)$/;
+function anchoImgValido(v) {
+  if (!ANCHO_IMG.test(v)) return false;
+  const n = parseInt(v, 10);
+  return v.endsWith('%') ? n >= 5 && n <= 100 : n >= 20 && n <= 1600;
+}
+
+// extras (solo anuncios): { fuente: true, ancho: true } habilita font-family y width (este último solo en imágenes).
+function estiloSeguro(texto, extras = null) {
   const salida = [];
   for (const decl of String(texto || '').split(';')) {
     const i = decl.indexOf(':');
@@ -342,23 +362,39 @@ function estiloSeguro(texto) {
     else if (prop === 'background-color' && (CSS_COLOR.test(val) || /^transparent$/i.test(val))) salida.push(`background-color:${val}`);
     else if (prop === 'font-size' && tamanoCssValido(val)) salida.push(`font-size:${val}`);
     else if (prop === 'text-align' && CSS_ALINEACION.test(val)) salida.push(`text-align:${val.toLowerCase()}`);
+    else if (extras?.fuente && prop === 'font-family') {
+      const primera = val.split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase();
+      if (FUENTES_ANUNCIO[primera]) salida.push(`font-family:${FUENTES_ANUNCIO[primera]}`);
+    } else if (extras?.ancho && prop === 'width' && anchoImgValido(val)) salida.push(`width:${val}`);
   }
   return salida.join(';');
 }
 
-async function limpiarHtml(texto) {
+const HTML_PERMITIDAS_ANUNCIO = new Set([...HTML_PERMITIDAS, 'img', 'h2', 'h3', 'blockquote', 'hr']);
+const SRC_IMG_ANUNCIO = /^media\/documentos\/[A-Za-z0-9_\-./%]+\.(png|jpe?g)$/i;
+
+// anuncio = true: además de lo de siempre admite imágenes subidas por el equipo, títulos pequeños, cita, línea y tipos de letra.
+async function limpiarHtml(texto, anuncio = false) {
   if (typeof texto !== 'string' || !texto.includes('<')) return texto; // sin etiquetas: nada que limpiar
   const lluvia = new HTMLRewriter()
     .on('*', {
       element(el) {
         const tag = el.tagName.toLowerCase();
         if (HTML_ELIMINAR.has(tag)) return el.remove();
-        if (!HTML_PERMITIDAS.has(tag)) return el.removeAndKeepContent(); // se quita la etiqueta, se conserva el texto
+        if (!(anuncio ? HTML_PERMITIDAS_ANUNCIO : HTML_PERMITIDAS).has(tag)) return el.removeAndKeepContent(); // se quita la etiqueta, se conserva el texto
+        if (tag === 'img') {
+          const src = (el.getAttribute('src') || '').trim();
+          if (!SRC_IMG_ANUNCIO.test(src) || src.includes('..')) return el.remove();
+        }
         for (const [nombre, valor] of [...el.attributes]) {
           if (nombre === 'style') {
-            const estilo = estiloSeguro(valor);
+            const estilo = estiloSeguro(valor, anuncio ? { fuente: true, ancho: tag === 'img' } : null);
             if (estilo) el.setAttribute('style', estilo); else el.removeAttribute('style');
-          } else if (!(tag === 'a' && nombre === 'href')) {
+          } else if (tag === 'a' && nombre === 'href') {
+            // se valida más abajo
+          } else if (tag === 'img' && (nombre === 'src' || nombre === 'alt')) {
+            if (nombre === 'alt') el.setAttribute('alt', valor.slice(0, 200));
+          } else {
             el.removeAttribute(nombre);
           }
         }
@@ -689,8 +725,11 @@ const videosListosPara = (env, usuario) => conCache('videos', usuario, async () 
 
 // Arranque de la aplicación en una sola llamada: quién es, contenido y avance (antes eran tres peticiones).
 async function datosDeInicio(env, usuario) {
-  const [contenido, progreso] = await Promise.all([contenidoPara(env, usuario), progresoDe(env, usuario)]);
-  return { yo: usuario, contenido, progreso };
+  const [contenido, progreso, anuncios] = await Promise.all([
+    contenidoPara(env, usuario), progresoDe(env, usuario),
+    anunciosVigentes(env, usuario).catch(() => []), // si falla, la aplicación abre igual, sin anuncios
+  ]);
+  return { yo: usuario, contenido, progreso, anuncios };
 }
 
 // Vista Curso en una sola llamada: sus cursos y SOLO los videos que esos cursos usan (editor y admin reciben todos).
@@ -1974,6 +2013,179 @@ async function rutaIndicadores(env, request, url) {
   });
 }
 
+/* ---------- Anuncios ----------
+   Con sesión (cualquier rol):
+     GET  /api/anuncios         → anuncios vigentes para esta persona que aún no ha cerrado (también viajan en /api/inicio)
+     POST /api/anuncios/cerrar  { ids: [..] } → marca como cerrados los anuncios que la persona ya vio
+   Editores y admin:
+     GET /api/admin/anuncios · POST /api/admin/anuncios · PUT /api/admin/anuncios/<id> · DELETE /api/admin/anuncios/<id>
+     PUT /api/admin/anuncios/orden { ids: [..] }
+   Vigente = activo, dentro de sus fechas (hora de Colombia, reloj del servidor) y, si tiene grupos, la persona pertenece a uno. */
+const TIPOS_ANUNCIO = ['info', 'novedad', 'mantenimiento', 'importante'];
+const FORMATOS_ANUNCIO = ['ventana', 'banner'];
+const RE_FECHA_ANUNCIO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
+const AHORA_CO = "strftime('%Y-%m-%dT%H:%M', 'now', '-5 hours')"; // SQLITE: strftime
+const MAX_ANUNCIOS_VIGENTES = 20;
+
+const formaAnuncio = (a) => ({
+  id: a.id, titulo: a.titulo, titulo_html: a.titulo_html || null, cuerpo: a.cuerpo, tipo: a.tipo, formato: a.formato, cerrable: a.formato === 'ventana' || a.cerrable === 1,
+  boton: a.boton_texto && a.boton_enlace ? { texto: a.boton_texto, enlace: a.boton_enlace } : null,
+});
+
+async function anunciosVigentes(env, usuario) {
+  const { results } = await env.DB.prepare(
+    `SELECT a.id, a.titulo, a.titulo_html, a.cuerpo, a.tipo, a.formato, a.cerrable, a.boton_texto, a.boton_enlace
+       FROM anuncios a
+      WHERE a.activo = 1
+        AND (a.desde IS NULL OR a.desde <= ${AHORA_CO})
+        AND (a.hasta IS NULL OR a.hasta > ${AHORA_CO})
+        AND (NOT EXISTS (SELECT 1 FROM anuncio_grupos ag WHERE ag.anuncio_id = a.id)
+             OR EXISTS (SELECT 1 FROM anuncio_grupos ag JOIN usuarios u ON u.grupo_id = ag.grupo_id WHERE ag.anuncio_id = a.id AND u.id = ?))
+        AND NOT EXISTS (SELECT 1 FROM anuncios_vistos v WHERE v.anuncio_id = a.id AND v.usuario_id = ?)
+      ORDER BY a.orden, a.id
+      LIMIT ${MAX_ANUNCIOS_VIGENTES}`,
+  ).bind(usuario.id, usuario.id).all();
+  return results.map(formaAnuncio);
+}
+
+async function cerrarAnuncios(request, env, usuario) {
+  const d = await leerJson(request);
+  if (!d || !Array.isArray(d.ids) || d.ids.length > MAX_ANUNCIOS_VIGENTES || d.ids.some((x) => !Number.isInteger(x))) return error(400, 'Lista inválida.');
+  const ids = [...new Set(d.ids)];
+  if (ids.length) {
+    await env.DB.batch(ids.map((id) => env.DB.prepare(
+      `INSERT OR IGNORE INTO anuncios_vistos (anuncio_id, usuario_id)
+       SELECT id, ? FROM anuncios WHERE id = ? AND (formato = 'ventana' OR cerrable = 1)`,
+    ).bind(usuario.id, id)));
+  }
+  return json({ ok: true });
+}
+
+// Valida y limpia el cuerpo de un anuncio. Devuelve { error } o { datos, grupos }.
+async function leerAnuncio(env, d) {
+  if (!d || typeof d !== 'object') return { error: 'Datos inválidos.' };
+  // El título admite formato en línea (negrita, color, tamaño, tipo de letra…), nunca imágenes ni bloques.
+  const escapar = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const crudo = typeof d.titulo_html === 'string' && d.titulo_html.trim() ? d.titulo_html : typeof d.titulo === 'string' ? escapar(d.titulo) : '';
+  if (crudo.length > 4000) return { error: 'El título es demasiado largo.' };
+  const tituloHtml = (await limpiarHtml(crudo, true)).replace(/<\/?(img|h2|h3|blockquote|hr|p|div|ul|ol|li)\b[^>]*>/gi, '').trim();
+  const titulo = tituloHtml.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  if (!titulo || titulo.length > 120) return { error: 'El título es obligatorio (máximo 120 caracteres).' };
+  const cuerpo = typeof d.cuerpo === 'string' ? await limpiarHtml(d.cuerpo, true) : '';
+  if (!cuerpo.replace(/<(?!img\b)[^>]*>|&nbsp;|\s/gi, '')) return { error: 'Escribe el mensaje del anuncio.' };
+  if (cuerpo.length > 30000) return { error: 'El mensaje es demasiado largo.' };
+  if (!TIPOS_ANUNCIO.includes(d.tipo)) return { error: 'Tipo de anuncio inválido.' };
+  if (!FORMATOS_ANUNCIO.includes(d.formato)) return { error: 'Formato inválido.' };
+  const texto = typeof d.boton_texto === 'string' ? d.boton_texto.trim() : '';
+  const enlace = typeof d.boton_enlace === 'string' ? d.boton_enlace.trim() : '';
+  if ((texto && !enlace) || (!texto && enlace)) return { error: 'El botón necesita texto y dirección, o ninguno de los dos.' };
+  if (texto.length > 40) return { error: 'El texto del botón admite hasta 40 caracteres.' };
+  if (enlace && (enlace.length > 500 || !ENLACE_PERMITIDO.test(enlace))) return { error: 'La dirección del botón no es válida. Usa https://…, #seccion o un correo.' };
+  const fecha = (v) => (v === '' || v == null ? null : v);
+  const desde = fecha(d.desde), hasta = fecha(d.hasta);
+  if ((desde && !RE_FECHA_ANUNCIO.test(desde)) || (hasta && !RE_FECHA_ANUNCIO.test(hasta))) return { error: 'Fecha inválida.' };
+  if (!desde || !hasta) return { error: 'Indica la fecha y hora de inicio y de fin.' };
+  if (hasta <= desde) return { error: 'La fecha final debe ser posterior a la inicial.' };
+  const grupos = Array.isArray(d.grupos) ? [...new Set(d.grupos)] : [];
+  if (grupos.length > 100 || grupos.some((x) => !Number.isInteger(x))) return { error: 'Lista de grupos inválida.' };
+  if (grupos.length) {
+    const validos = new Set((await env.DB.prepare('SELECT id FROM grupos').all()).results.map((g) => g.id));
+    if (grupos.some((g) => !validos.has(g))) return { error: 'Uno de los grupos no existe.' };
+  }
+  return {
+    grupos,
+    datos: {
+      titulo, titulo_html: /<[a-z]/i.test(tituloHtml) ? tituloHtml : null, cuerpo, tipo: d.tipo, formato: d.formato,
+      cerrable: d.formato === 'ventana' || d.cerrable !== false ? 1 : 0,
+      boton_texto: texto || null, boton_enlace: enlace || null, desde, hasta, activo: d.activo === false ? 0 : 1,
+    },
+  };
+}
+
+function estadoAnuncio(a, ahora) {
+  if (!a.activo) return 'pausado';
+  if (a.desde && a.desde > ahora) return 'programado';
+  if (a.hasta && a.hasta <= ahora) return 'vencido';
+  return 'vigente';
+}
+
+async function rutasAnuncios(request, env, usuario, partes) {
+  const metodo = request.method;
+  if (partes.length === 0 && metodo === 'GET') {
+    const [lista, grupos, nombres] = await env.DB.batch([
+      env.DB.prepare(`SELECT *, ${AHORA_CO} AS ahora FROM anuncios ORDER BY orden, id`),
+      env.DB.prepare('SELECT anuncio_id, grupo_id FROM anuncio_grupos'),
+      env.DB.prepare('SELECT id, nombre FROM grupos ORDER BY orden, id'),
+    ]);
+    const porAnuncio = new Map();
+    for (const g of grupos.results) (porAnuncio.get(g.anuncio_id) || porAnuncio.set(g.anuncio_id, []).get(g.anuncio_id)).push(g.grupo_id);
+    return json({
+      grupos: nombres.results,
+      anuncios: lista.results.map((a) => ({
+        ...formaAnuncio(a), desde: a.desde, hasta: a.hasta, activo: a.activo === 1, orden: a.orden,
+        estado: estadoAnuncio(a, a.ahora), grupos: porAnuncio.get(a.id) || [], actualizado: a.actualizado,
+      })),
+    });
+  }
+  if (partes.length === 0 && metodo === 'POST') {
+    const r = await leerAnuncio(env, await leerJson(request));
+    if (r.error) return error(400, r.error);
+    const x = r.datos;
+    const { meta } = await env.DB.prepare(
+      `INSERT INTO anuncios (titulo, titulo_html, cuerpo, tipo, formato, cerrable, boton_texto, boton_enlace, desde, hasta, activo, orden, creado_por)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, (SELECT COALESCE(MAX(orden), 0) + 1 FROM anuncios), ?)`,
+    ).bind(x.titulo, x.titulo_html, x.cuerpo, x.tipo, x.formato, x.cerrable, x.boton_texto, x.boton_enlace, x.desde, x.hasta, x.activo, usuario.id).run();
+    const id = meta.last_row_id;
+    await env.DB.batch([
+      ...r.grupos.map((g) => env.DB.prepare('INSERT INTO anuncio_grupos (anuncio_id, grupo_id) VALUES (?, ?)').bind(id, g)),
+      stmtAuditoria(env, usuario.id, 'crear', 'anuncio', String(id), x.titulo),
+    ]);
+    return json({ id }, 201);
+  }
+  if (partes.length === 1 && partes[0] === 'orden' && metodo === 'PUT') {
+    const d = await leerJson(request);
+    if (!d || !Array.isArray(d.ids) || d.ids.length > 200 || d.ids.some((x) => !Number.isInteger(x))) return error(400, 'Lista inválida.');
+    await env.DB.batch([
+      ...d.ids.map((id, i) => env.DB.prepare('UPDATE anuncios SET orden = ? WHERE id = ?').bind(i + 1, id)),
+      stmtAuditoria(env, usuario.id, 'editar', 'anuncio', null, 'orden'),
+    ]);
+    return json({ ok: true });
+  }
+  if (partes.length === 1 && /^\d+$/.test(partes[0])) {
+    const id = Number(partes[0]);
+    const actual = await env.DB.prepare('SELECT id, titulo FROM anuncios WHERE id = ?').bind(id).first();
+    if (!actual) return error(404, 'Anuncio no encontrado.');
+    if (metodo === 'PUT') {
+      const d = await leerJson(request);
+      const r = await leerAnuncio(env, d);
+      if (r.error) return error(400, r.error);
+      const x = r.datos;
+      await env.DB.batch([
+        env.DB.prepare(
+          `UPDATE anuncios SET titulo = ?, titulo_html = ?, cuerpo = ?, tipo = ?, formato = ?, cerrable = ?, boton_texto = ?, boton_enlace = ?,
+                  desde = ?, hasta = ?, activo = ?, actualizado = datetime('now') WHERE id = ?`, // SQLITE: datetime
+        ).bind(x.titulo, x.titulo_html, x.cuerpo, x.tipo, x.formato, x.cerrable, x.boton_texto, x.boton_enlace, x.desde, x.hasta, x.activo, id),
+        env.DB.prepare('DELETE FROM anuncio_grupos WHERE anuncio_id = ?').bind(id),
+        ...r.grupos.map((g) => env.DB.prepare('INSERT INTO anuncio_grupos (anuncio_id, grupo_id) VALUES (?, ?)').bind(id, g)),
+        // «Volver a mostrar»: quien ya lo había cerrado lo ve otra vez.
+        ...(d.reabrir === true ? [env.DB.prepare('DELETE FROM anuncios_vistos WHERE anuncio_id = ?').bind(id)] : []),
+        stmtAuditoria(env, usuario.id, 'editar', 'anuncio', String(id), x.titulo),
+      ]);
+      return json({ ok: true });
+    }
+    if (metodo === 'DELETE') {
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM anuncios_vistos WHERE anuncio_id = ?').bind(id),
+        env.DB.prepare('DELETE FROM anuncio_grupos WHERE anuncio_id = ?').bind(id),
+        env.DB.prepare('DELETE FROM anuncios WHERE id = ?').bind(id),
+        stmtAuditoria(env, usuario.id, 'eliminar', 'anuncio', String(id), actual.titulo),
+      ]);
+      return json({ ok: true });
+    }
+  }
+  return error(404, 'No encontrado.');
+}
+
 /* ---------- Enrutador ---------- */
 const redirigir = (destino) => new Response(null, { status: 302, headers: { location: destino, 'cache-control': 'no-store' } });
 
@@ -2039,6 +2251,8 @@ const enrutar = {
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
       if (recurso === 'certificados' && request.method === 'POST') return await emitirCertificado(request, env, usuario);
       if (recurso === 'encuestas' && request.method === 'POST') return await guardarEncuesta(request, env, usuario);
+      if (recurso === 'anuncios' && partes[0] === 'cerrar' && request.method === 'POST') return await cerrarAnuncios(request, env, usuario);
+      if (recurso === 'anuncios' && !partes.length && request.method === 'GET') return json(await anunciosVigentes(env, usuario));
       if (recurso === 'video-introduccion' && request.method === 'GET') return json(await datosVideoIntroduccion(env, usuario));
       if (recurso === 'video-introduccion' && request.method === 'POST') return await marcarVideoIntroduccion(env, usuario);
       if (recurso === 'sellos' && request.method === 'GET') return json(await misSellos(env, usuario));
@@ -2063,6 +2277,7 @@ const enrutar = {
       if (seccion === 'progreso' && request.method === 'GET') return await rutaProgresoAdmin(env, url);
       if (seccion === 'indicadores' && request.method === 'GET') return await rutaIndicadores(env, request, url);
       if (seccion === 'encuestas' && request.method === 'GET') return await rutaEncuestasAdmin(env, request, url);
+      if (seccion === 'anuncios') return await rutasAnuncios(request, env, usuario, partes);
       if (seccion === 'personas') return await rutasPersonas(request, env, usuario, url, partes);
       if (seccion === 'usuarios') return await rutasUsuarios(request, env, usuario, partes);
       if (seccion === 'archivos') return await subirArchivo(request, env, usuario, url);

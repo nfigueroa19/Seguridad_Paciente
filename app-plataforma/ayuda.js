@@ -77,6 +77,9 @@
       video.pause();
       dlg.remove();
       abierta = false;
+      // Los anuncios en ventana (anuncios.js) esperan a que termine el video obligatorio.
+      if (window.SusanaAyuda) window.SusanaAyuda.pendiente = false;
+      document.dispatchEvent(new Event('ayuda:video-cerrado'));
     }
     function cierre() { if (dlg.open) dlg.close(); }
     dlg.addEventListener('close', function () {
@@ -220,7 +223,7 @@
       if (!datos.video) return;
       itemVideo.hidden = false;
       // Solo el personal (rol «usuario») está obligado; admin y editor lo ven cuando quieran desde el menú.
-      if (yo.rol === 'usuario' && !datos.visto) despuesDelSplash(function () { abrirVideo(true); });
+      if (yo.rol === 'usuario' && !datos.visto) { window.SusanaAyuda.pendiente = true; despuesDelSplash(function () { abrirVideo(true); }); }
     }).catch(function () { /* sin conexión o sin sesión: el menú queda solo con WhatsApp */ })
       .then(terminarConsulta);
   }
