@@ -69,7 +69,7 @@
         continuar));
     document.body.append(dlg);
 
-    var hls = null, plyr = null, maximo = 0;
+    var hls = null, plyr = null, maximo = 0, completo = !obligatorio;
 
     function liberar() {
       if (hls) { hls.destroy(); hls = null; }
@@ -79,20 +79,29 @@
       abierta = false;
     }
     function cierre() { if (dlg.open) dlg.close(); }
-    dlg.addEventListener('close', liberar);
-    // Esc no cierra la ventana obligatoria.
+    dlg.addEventListener('close', function () {
+      // Un segundo Esc seguido hace que el navegador cierre el <dialog> aunque se haya cancelado el primero:
+      // si el video no se vio completo, la ventana se vuelve a abrir en el mismo punto.
+      if (obligatorio && !completo) { dlg.showModal(); return; }
+      liberar();
+    });
     dlg.addEventListener('cancel', function (e) { if (obligatorio) e.preventDefault(); });
+    dlg.addEventListener('keydown', function (e) { if (obligatorio && e.key === 'Escape') e.preventDefault(); });
     if (cerrar) cerrar.addEventListener('click', cierre);
 
     if (obligatorio) {
-      // Solo se avanza hasta donde ya se vio (con un pequeño margen para el avance normal).
+      // Solo se avanza hasta donde ya se vio, y solo cuenta lo visto a velocidad normal (1x).
       video.addEventListener('timeupdate', function () {
-        if (!video.seeking && video.currentTime > maximo && video.currentTime - maximo < 1.5) maximo = video.currentTime;
+        if (video.playbackRate === 1 && !video.seeking && video.currentTime > maximo && video.currentTime - maximo < 1.5) maximo = video.currentTime;
       });
+      video.addEventListener('ratechange', function () { if (video.playbackRate !== 1) video.playbackRate = 1; });
       video.addEventListener('seeking', function () {
         if (video.currentTime > maximo + 0.6) video.currentTime = maximo;
       });
       video.addEventListener('ended', function () {
+        // Cuenta como visto solo si el recorrido de principio a fin fue continuo y a 1x.
+        if (!(maximo >= video.duration - 2)) { maximo = 0; video.currentTime = 0; estado.textContent = 'Para continuar, mira el video completo sin adelantarlo.'; return; }
+        completo = true;
         continuar.disabled = false;
         continuar.focus();
       });
@@ -104,6 +113,30 @@
     } else {
       continuar.addEventListener('click', cierre);
     }
+
+    /* Pantalla completa: la nativa del navegador y, si este no la concede (p. ej. el navegador integrado o un visor
+       incrustado), una de respaldo que ocupa toda la ventana con el estilo de Plyr. */
+    var CLASE_RESPALDO = 'plyr--fullscreen-fallback';
+    function contenedor() { return dlg.querySelector('.plyr'); }
+    function salirDePantallaCompleta() {
+      var c = contenedor();
+      if (c) c.classList.remove(CLASE_RESPALDO);
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    }
+    dlg.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-plyr="fullscreen"]')) return;
+      var c = contenedor();
+      if (!c) return;
+      if (c.classList.contains(CLASE_RESPALDO)) { e.stopImmediatePropagation(); e.preventDefault(); c.classList.remove(CLASE_RESPALDO); return; }
+      if (document.fullscreenElement) return; // Plyr sale de la nativa
+      setTimeout(function () { if (!document.fullscreenElement && dlg.isConnected) c.classList.add(CLASE_RESPALDO); }, 600);
+    }, true);
+    dlg.addEventListener('keydown', function (e) {
+      var c = contenedor();
+      if (e.key === 'Escape' && c && c.classList.contains(CLASE_RESPALDO)) { e.preventDefault(); c.classList.remove(CLASE_RESPALDO); }
+    });
+    // Al terminar, se sale de pantalla completa para que se vea el botón «Continuar».
+    video.addEventListener('ended', salirDePantallaCompleta);
 
     dlg.showModal();
 
@@ -123,6 +156,7 @@
           iconUrl: ICONOS,
           blankVideo: '',
           ratio: '16:9',
+          clickToPlay: false, // el clic sobre el video lo maneja clicSobreElVideo() más abajo, por coordenadas
           keyboard: { focused: true, global: false },
           i18n: {
             rewind: 'Retroceder {seektime} s', play: 'Reproducir', pause: 'Pausa', fastForward: 'Avanzar {seektime} s',
@@ -133,6 +167,18 @@
           }
         });
         plyr.poster = datos.video.poster;
+        // Clic en cualquier parte del video: pausa o reanuda. Se decide por las coordenadas del clic (no por el elemento
+        // sobre el que cae) para que funcione igual con el zoom de la interfaz en pantallas grandes.
+        dlg.addEventListener('click', function (e) {
+          if (e.target.closest && e.target.closest('button, input, label, a, .plyr__controls, .plyr__menu')) return;
+          var cont = dlg.querySelector('.plyr__video-wrapper');
+          if (!cont || !plyr) return;
+          var r = cont.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+          var barra = dlg.querySelector('.plyr__controls');
+          if (barra && barra.getBoundingClientRect().height && e.clientY >= barra.getBoundingClientRect().top && barra.getBoundingClientRect().top < r.bottom && getComputedStyle(barra).opacity !== '0') return;
+          plyr.togglePlay();
+        });
       }).catch(function () { video.controls = true; /* sin Plyr, controles nativos */ });
     }
 
@@ -164,14 +210,26 @@
   }
 
   /* ---------- Arranque: consulta al servidor cuando ya se sabe quién entró ---------- */
+  // El splash espera a esta promesa (máx. 2,5 s) para saber si debe ceder el paso al video apenas se retire.
+  var terminarConsulta;
+  window.SusanaAyuda = { listo: new Promise(function (ok) { terminarConsulta = ok; }) };
+
   function iniciar(yo) {
     window.Susana.api('GET', 'video-introduccion').then(function (d) {
       datos = d || datos;
       if (!datos.video) return;
       itemVideo.hidden = false;
       // Solo el personal (rol «usuario») está obligado; admin y editor lo ven cuando quieran desde el menú.
-      if (yo.rol === 'usuario' && !datos.visto) abrirVideo(true);
-    }).catch(function () { /* sin conexión o sin sesión: el menú queda solo con WhatsApp */ });
+      if (yo.rol === 'usuario' && !datos.visto) despuesDelSplash(function () { abrirVideo(true); });
+    }).catch(function () { /* sin conexión o sin sesión: el menú queda solo con WhatsApp */ })
+      .then(terminarConsulta);
+  }
+
+  // El video no se abre encima de los créditos del splash: espera a que empiece a retirarse y entra de una, sin pasar por Inicio.
+  function despuesDelSplash(hacer) {
+    var sp = document.getElementById('splash');
+    if (!sp || !sp.classList.contains('show')) hacer();
+    else document.addEventListener('splash:ocultando', hacer, { once: true });
   }
 
   if (window.Susana && window.Susana.yo) iniciar(window.Susana.yo);
