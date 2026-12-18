@@ -25,6 +25,13 @@
   const errorClave = document.getElementById('error-clave');
   const guardarClave = document.getElementById('guardar-clave');
 
+  const autorizo = document.getElementById('autorizo');
+  const autoriza = document.getElementById('autoriza');
+  autorizo.addEventListener('change', () => {
+    autoriza.classList.remove('invalida');
+    if (autorizo.checked && errorEl.textContent.includes('autorizar')) errorEl.hidden = true;
+  });
+
   let paso = 'usuario';      // 'usuario' | 'clave' | 'registro'
   let claveMin = 10;
 
@@ -146,6 +153,11 @@
     errorEl.hidden = true;
     const usuario = usuarioEl.value.trim();
     if (!usuario) return mostrarError('Ingresa tu cédula.', usuarioEl);
+    if (!autorizo.checked) {
+      mostrarError('Para continuar debes autorizar el tratamiento de tus datos personales.');
+      autoriza.classList.add('invalida');
+      return autorizo.focus();
+    }
 
     if (paso === 'registro') {
       if (!grupoEl.value) return mostrarError('Elige tu perfil.', grupoEl);

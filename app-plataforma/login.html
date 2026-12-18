@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./login.css?v=wa1">
-<script src="./login.js?v=cedula1" defer></script>
+<link rel="stylesheet" href="./login.css?v=datos2">
+<script src="./login.js?v=datos1" defer></script>
 </head>
 <body>
 <main class="login">
@@ -52,6 +52,18 @@
             <span class="entrada-icono" aria-hidden="true">👤</span>
             <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
           </div>
+        </div>
+
+        <!-- Autorización de tratamiento de datos (Ley 1581 de 2012 y Decreto 1377 de 2013): obligatoria -->
+        <div class="autoriza" id="autoriza">
+          <div class="autoriza-texto" id="autoriza-texto">
+            <p>El <strong>HOSPITAL SUSANA LÓPEZ DE VALENCIA E.S.E.</strong>, identificado con NIT 891501676-1, con domicilio en la ciudad de Popayán, ubicado en la Calle 15 No. 17A-196, barrio La Ladera, teléfono (03) 8211721, como responsable y encargado del tratamiento de datos personales, de acuerdo con lo establecido en la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013, solicita autorización para continuar con el tratamiento de sus datos personales conforme a las políticas de tratamiento de la información contenidas en el manual de tratamiento de datos de la institución, el cual puede ser consultado en <a href="https://www.hosusana.gov.co/" target="_blank" rel="noopener noreferrer">www.hosusana.gov.co</a>.</p>
+            <p>El HOSPITAL SUSANA LÓPEZ DE VALENCIA E.S.E. se compromete a utilizar ética y responsablemente la información que posee, evitando que los datos comerciales y/o personales sean consultados por terceros o filtrados y adulterados por personas fraudulentas, y manteniendo la reserva legal de conformidad con lo establecido en la ley.</p>
+          </div>
+          <label class="autoriza-fila" for="autorizo">
+            <input type="checkbox" id="autorizo" name="autorizo" required aria-describedby="autoriza-texto">
+            <span>He leído y autorizo el tratamiento de mis datos personales.</span>
+          </label>
         </div>
 
         <!-- Aparece cuando se valida la cédula -->

@@ -140,6 +140,18 @@ body{margin:0;font-family:var(--fuente-texto);font-size:16px;line-height:1.5;col
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 
+/* Autorización de tratamiento de datos */
+.autoriza{margin:0 0 18px;padding:14px;border:1.5px solid var(--borde);border-radius:var(--radio-md);background:#FBFDFC;transition:border-color .15s,background-color .15s}
+.autoriza.invalida{border-color:var(--rojo);background:var(--rojo-claro)}
+.autoriza-texto{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--borde);font-size:.76rem;line-height:1.5;color:var(--texto-suave);text-align:justify;hyphens:auto;overflow-wrap:anywhere}
+.autoriza-texto p{margin:0 0 8px}
+.autoriza-texto p:last-child{margin:0}
+.autoriza-texto strong{color:var(--texto)}
+.autoriza-texto a{color:var(--verde-osc);font-weight:600}
+.autoriza-fila{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:.88rem;font-weight:600;line-height:1.45;color:var(--texto)}
+.autoriza-fila input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--verde);cursor:pointer}
+@media (max-width:380px){.autoriza{padding:12px}.autoriza-texto{text-align:left}}
+
 /* Contacto por WhatsApp */
 .wa-ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
 .wa-linea{margin:0 0 8px;text-align:center;font-size:.85rem;line-height:1.5;color:#33413a}
