@@ -1573,6 +1573,26 @@ async function emitirSello(request, env, usuario) {
   return json({ escenario: d.escenario });
 }
 
+/* ---------- Video introductorio ----------
+   GET  /api/video-introduccion → { video: {id,titulo,master,poster} | null, visto: bool }  (con sesión)
+        `video` es null mientras la fila `videos` con id 'introduccion' no exista o no esté 'listo': sin video no se exige nada.
+   POST /api/video-introduccion → marca que la persona ya lo vio (una vez por cuenta, en cualquier equipo). */
+const ID_VIDEO_INTRO = 'introduccion';
+
+async function datosVideoIntroduccion(env, usuario) {
+  const [v, visto] = await Promise.all([
+    env.DB.prepare(`SELECT id, titulo, estado, en_nube FROM videos WHERE id = ?`).bind(ID_VIDEO_INTRO).first(),
+    env.DB.prepare('SELECT 1 AS ok FROM video_introduccion_visto WHERE usuario_id = ?').bind(usuario.id).first(),
+  ]);
+  const f = v && v.estado === 'listo' ? formaVideo(v, env) : null;
+  return { video: f && { id: f.id, titulo: f.titulo, master: f.master, poster: f.poster }, visto: !!visto };
+}
+
+async function marcarVideoIntroduccion(env, usuario) {
+  await env.DB.prepare('INSERT OR IGNORE INTO video_introduccion_visto (usuario_id) VALUES (?)').bind(usuario.id).run();
+  return json({ ok: true });
+}
+
 /* ---------- Certificados de aprobación ----------
    POST /api/certificados { curso }  (con sesión) → registra (o reutiliza) el certificado y devuelve los datos para armar el PDF.
    GET  /api/certificados/<codigo>   (público)    → datos para comprobar un certificado impreso (cédula parcial).
@@ -2019,6 +2039,8 @@ const enrutar = {
       if (recurso === 'progreso' && request.method === 'GET') return json(await progresoDe(env, usuario));
       if (recurso === 'certificados' && request.method === 'POST') return await emitirCertificado(request, env, usuario);
       if (recurso === 'encuestas' && request.method === 'POST') return await guardarEncuesta(request, env, usuario);
+      if (recurso === 'video-introduccion' && request.method === 'GET') return json(await datosVideoIntroduccion(env, usuario));
+      if (recurso === 'video-introduccion' && request.method === 'POST') return await marcarVideoIntroduccion(env, usuario);
       if (recurso === 'sellos' && request.method === 'GET') return json(await misSellos(env, usuario));
       if (recurso === 'sellos' && request.method === 'POST') return await emitirSello(request, env, usuario);
       if (recurso === 'inicio' && request.method === 'GET') return json(await datosDeInicio(env, usuario));

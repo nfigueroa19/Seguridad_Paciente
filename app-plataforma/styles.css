@@ -379,13 +379,9 @@ body.ss-editando .module-card[data-largo]{cursor:auto;}
 .wa-linea a{color:#128c4a;font-weight:700;text-decoration:none;white-space:nowrap}
 .wa-linea a:hover{text-decoration:underline}
 .wa-linea .wa-ico{margin-right:4px}
-.wa-top{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#0b3d20;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.wa-top:hover{background:#1ebe5a}
-.wa-top .wa-ico{width:1.3em;height:1.3em}
 .wa-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;margin:0 0 16px;color:#fff}
 .wa-card b{display:block;font-size:.88rem}
 .wa-card p{margin:4px 0 6px;font-size:.78rem;line-height:1.4;color:var(--sidebar-tenue)}
 .wa-num{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px;letter-spacing:.2px}
 .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#0b3d20;font-weight:700;font-size:.82rem;padding:8px 10px;border-radius:8px;text-decoration:none}
 .wa-btn:hover{background:#1ebe5a}
-@media (max-width:640px){.wa-top span{display:none}.wa-top{padding:8px 10px}.wa-top .wa-ico{width:1.5em;height:1.5em}}

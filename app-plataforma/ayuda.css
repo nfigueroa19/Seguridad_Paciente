@@ -1,0 +1,32 @@
+/* =====================================================================
+   SUSANA SEGURA: menú «Ayuda» de la barra superior y ventana del video introductorio
+   ===================================================================== */
+.ayuda{position:relative;}
+.ayuda-btn{display:inline-flex;align-items:center;gap:6px;background:var(--verde-claro);color:var(--verde-osc);border:1px solid var(--borde);font:inherit;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ayuda-btn:hover,.ayuda-btn[aria-expanded="true"]{background:#d6eee1}
+.ayuda-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(340px,92vw);background:var(--blanco);border:1px solid var(--borde);border-radius:14px;box-shadow:0 12px 36px rgba(20,40,30,.22);padding:6px}
+.ayuda-menu[hidden]{display:none}
+.ayuda-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;font:inherit;color:var(--texto);text-decoration:none;cursor:pointer}
+.ayuda-item[hidden]{display:none}
+.ayuda-item:hover,.ayuda-item:focus-visible{background:var(--verde-claro)}
+.ayuda-item b{display:block;font-size:.92rem}
+.ayuda-item small{display:block;margin-top:2px;font-size:.78rem;line-height:1.35;color:var(--texto-suave)}
+.ayuda-ico{flex:none;width:1.6rem;font-size:1.25rem;text-align:center}
+.ayuda-wa .ayuda-ico{color:#128c4a;width:1.6rem;height:1.6rem}
+@media (max-width:640px){.ayuda-btn-txt{display:none}.ayuda-btn{padding:8px 11px}.ayuda-menu{position:fixed;top:68px;right:10px}}
+
+/* Ventana del video */
+.ayuda-video{width:min(960px,96vw);max-height:96vh;padding:0;border:0;border-radius:var(--radio);background:var(--blanco);color:var(--texto);box-shadow:0 20px 60px rgba(20,40,30,.4);overflow:hidden}
+.ayuda-video[open]{display:flex;flex-direction:column}
+.ayuda-video::backdrop{background:rgba(15,35,25,.78)}
+.ayuda-video-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--verde-claro);border-bottom:1px solid var(--borde)}
+.ayuda-video-cab h2{margin:0;font-size:1.1rem}
+.ayuda-video-cab .ss-cerrar{flex:none}
+.ayuda-video-cuerpo{padding:14px 20px 4px;overflow-y:auto}
+.ayuda-video-cuerpo video{display:block;width:100%;max-height:68vh;background:#000;border-radius:10px}
+.ayuda-video-cuerpo .plyr{border-radius:10px;--plyr-color-main:var(--verde)}
+.ayuda-video-estado{min-height:1.4em;margin:8px 0 0;font-size:.88rem;color:var(--texto-suave)}
+.ayuda-video-pie{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:10px 20px 16px}
+.ayuda-video-pie p{margin:0;font-size:.88rem;color:var(--texto-suave);flex:1 1 220px}
+.ayuda-video-pie .btn{margin-left:auto}
+.ayuda-video-pie .btn[disabled]{opacity:.5;cursor:not-allowed}

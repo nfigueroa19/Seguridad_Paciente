@@ -125,6 +125,7 @@
       if (!yo) return;
       Susana.yo = yo;
       pintarChip(yo);
+      document.dispatchEvent(new CustomEvent('susana:yo', { detail: yo }));
       if (yo.rol === 'admin' || yo.rol === 'editor') {
         // El Panel Admin (menú y sección) es solo de admin y editor; el servidor además rechaza sus rutas a un usuario.
         ['barra-admin-titulo', 'barra-admin'].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = false; });
